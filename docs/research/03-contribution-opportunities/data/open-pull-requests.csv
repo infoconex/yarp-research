@@ -1,0 +1,11 @@
+number,title,created_utc,updated_utc,draft,author_association,labels,milestone,head_sha,url
+"3084","[main] Update dependencies from dotnet/arcade","2026-11-30T05:06:09Z","2026-11-30T05:06:10Z","false","CONTRIBUTOR","","","770627a9aae8250447af6c0b8e8afb4dbdceac7e","https://github.com/dotnet/yarp/pull/3084"
+"3073","Preserve HTTP methods when proxying upgrade requests","2026-11-18T04:33:27Z","2026-11-23T10:19:04Z","false","MEMBER","","YARP 3.0","402881c34d0a505dd9548f674a55d39def1abdfb","https://github.com/dotnet/yarp/pull/3073"
+"3058","[1st PR of Certificate Selector] Support parsing Kubernetes secrets containing intermediate certificates","2026-10-06T19:03:40Z","2026-11-09T10:11:09Z","false","CONTRIBUTOR","","","29139cb53db8eb22acc13c4b84ec53682849e46e","https://github.com/dotnet/yarp/pull/3058"
+"3057","Improve container request logging and proxy error output","2026-10-01T04:03:14Z","2026-11-30T04:58:25Z","false","NONE","","","59da81f85b7bf0570d30b4e1ec82efcec52fcd3b","https://github.com/dotnet/yarp/pull/3057"
+"3041","Avoid request transform context allocation","2026-07-13T11:34:56Z","2026-07-20T02:05:42Z","true","MEMBER","","","43911dfd95adf7bd45e2d7cbcb768a24c8c14a18","https://github.com/dotnet/yarp/pull/3041"
+"3040","Eliminate passive-health async frame from the default proxy pipeline","2026-07-13T10:32:08Z","2026-07-20T01:56:12Z","true","MEMBER","","","71d1ad10bd06d64132795a79ca6eee4afe8f04b3","https://github.com/dotnet/yarp/pull/3040"
+"3022","Add routing rules to the YARP application","2026-04-28T07:32:05Z","2026-05-30T05:36:34Z","false","MEMBER","","","17db4d5bfdbf24dc1087bcaaa02761f5b6cd242e","https://github.com/dotnet/yarp/pull/3022"
+"2995","Add QueryParameter template transform","2026-02-09T13:02:42Z","2026-02-09T13:09:54Z","false","NONE","","","b9d6e33802a50a8bc0d176926a3bfa5cd70f92e3","https://github.com/dotnet/yarp/pull/2995"
+"2870","Add devcontainer configuration files","2025-06-05T05:30:15Z","2025-06-05T05:30:59Z","false","NONE","","","bde79d80f1bff6e769278ee886ed9cdb54d9352d","https://github.com/dotnet/yarp/pull/2870"
+"2815","Implement a fast lookup for wildcard certificates","2025-04-04T07:59:49Z","2026-08-31T12:36:06Z","true","NONE","","","d5a7a079bbe92b40c548dc7f8ad817e4ca700479","https://github.com/dotnet/yarp/pull/2815"

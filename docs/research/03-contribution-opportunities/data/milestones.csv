@@ -1,0 +1,5 @@
+query,count,incomplete,milestone_title,due_on,open_items,closed_items
+"is:issue is:open milestone:""3.0""","0","false","","","",""
+"is:issue is:closed milestone:""3.0""","0","false","","","",""
+"is:pr is:open milestone:""3.0""","0","false","","","",""
+"is:pr is:merged milestone:""3.0""","0","false","","","",""
