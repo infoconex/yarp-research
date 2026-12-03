@@ -45,3 +45,40 @@ E1 documented; E2 source inspected; E3 relevant tests inspected; ? unknown, not 
 - YarpAdmin: `YarpAdmin/Controllers/YarpAdminController.cs` exposes route/cluster CRUD, apply and import. Controller itself has no Authorize attribute; host or global filters may enforce authorization. No vulnerability claim; authentication must be demonstrated in intended integration before use. Multi-operation import and persistence atomicity require verification.
 
 Shortlist remains P01/P03/P10/P12, with P02 policy comparison. P03 is strongest inspected revision/authorization pattern, P01/P10 strongest embedded-editor candidates, P12 useful commit-confirm and certificate workflow. None demonstrated an independently deployable, highly available fleet management plane in inspected configuration.
+
+## Final shortlist disposition and acceptance boundary
+
+The following is the controlling screening comparison, not an adoption ranking. FastGateway joins the shortlist following source verification. E2/E3 apply only to the inspected claims, not the whole product.
+
+| ID | Routes | Clusters/destinations | Policies | Dynamic config | Validation/recovery | Health | Metrics/logs | Deployment/revisions | Audit | Auth | Multi-instance | Independent management plane |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| P01 | E3 | E3 | E2 | E2 | E1 | E1 | ? | E1 | ? | E3 | ? | No evidence |
+| P02 | E1 | E1 | E1 | E1 | E1 | E1 | E1 | E1 | ? | E2 partial | E1 | ? |
+| P03 | E3 | E3 | E1 | E3 | E3 | E1 | E1 | E2 | E2 | E2 | E2 | Shared host in sample |
+| P04 | E2 | E2 | ? | E2 | ? | ? | ? | ? | ? | ? | ? | ? |
+| P10 | E2 | E2 | E1 | E2 | ? | ? | E1 | ? | ? | E1 optional | ? | ? |
+| P11 | E2 | E2 | E1 | E2 | E1 | E1 DB only | E1 | E1 | E1 | E1 | ? | ? |
+| P12 | E1 | E1 | E1 | E2 | E2 confirm/revert | ? | ? | E2 | ? | E2 roles | ? | ? |
+| P13 | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| P16 | E1 | E1 | ? | E1 | ? | ? | ? | ? | ? | ? | ? | ? |
+| P18 | E1 | E1 | E2 | E2 | ? | ? | E1 | E2 | ? | E1 | E2 | Shared gateway host |
+
+
+| Candidate | Strongest inspected pattern | Important constraint | Activity 5 next question |
+| --- | --- | --- | --- |
+| P01 YA-RP-UI | Existing host attach mode; file-backed edits; validation; auth scenarios | Custom provider items read-only, local file persistence; fleet state not demonstrated | Could its UI be adapted to a remote revision API while preserving host extension points? |
+| P03 ReverseProxy.Store | Immutable revisions, PostgreSQL transaction/outbox, Redis notification/reconciliation, roles | 3.0 preview; stable 2.3.0 is mutable net9 store; preview host maps proxy and API together | Can a separately hosted runtime consume a validated snapshot and report actual active revision without database connectivity on every startup? |
+| P12 ByProxy | Commit-confirm, timeout reversion, certificate operations | Single host with admin port; soft restart, script execution boundary | Can the confirm/revert workflow be reused without coupling certificate scripts to traffic handling? |
+| P10 YarpAdmin | Embedded REST/React UI; custom store interface | Default RequireAuthentication false; inspected endpoint mapping does not apply explicit authorization; host policy may protect. Initial async load and change events; remote unpinned scripts | Can API authorization, atomic validated snapshot activation and frontend supply chain be hardened without duplicating the library? |
+| P18 FastGateway | Master/worker snapshot apply and version ACK | Shared management/runtime host; some changes restart gateway; secret-bearing snapshots; no master HA proof | Are ACKs actual validated runtime receipts, and how are disconnected/stale workers handled? |
+| P02 Aneiang.Yarp | Modular policies and Redis rate limiting | Request-time Redis, fail-open, route/client-IP keys; distributed cache issue | Can individual plugins be reused without introducing full gateway or an unbounded failure mode? |
+
+FastGateway source at 85c589b8456098a5c761cd2833fdc0038ede09af: ClusterNodeAgentService applies a snapshot then records SyncedVersion and ACKs. ClusterConfigApplier writes certificate files, replaces persisted config and reconciles individual servers/streams sequentially; some changes close/restart a gateway. No all-or-nothing fleet update or zero downtime established. ClusterProtocolTests exercises serialization of policy and secret-bearing settings, not rollout recovery. Review secure peer identity, transport and secret rotation. See catalog.
+
+### Control-plane acceptance criteria for later assessment (not implementation authorization)
+
+- Authorized operations must be distinguishable from public traffic; least privilege, audit, secret redaction, CSRF or appropriate token protection, destination/transform allowlists, no arbitrary execution by default.
+- Validate with runtime-equivalent DI and policies; commit a whole revision; distinguish persisted, distributed, provider-loaded, applied and healthy states. An ACK or IChangeToken is not proof of complete activation. Protect against concurrent edits, rollback and stale updates.
+- Warm data plane should continue a validated configuration if management is unavailable; explicitly decide cold-start behavior and recovery, bounded stale policy, connectivity and storage failures; prove rather than assume restart isolation.
+- Show actual health by node (active/passive/unknown/eligible), in-flight drain status, config revision and policy compatibility. Avoid relying on shared counters or a global health flag as a capacity guarantee.
+- Compare existing projects using the same vendor-neutral requirements before selecting an architecture; Activity 5 approval separate. No implementation or product selection in Activity 4.

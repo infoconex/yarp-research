@@ -14,3 +14,6 @@
 "Observability","P09; OpenTelemetry; P01/P02","E1","Trace propagation, sensitive bodies, overhead, cardinality"
 "Kubernetes and containers","P05 P07 P14; P12 Docker","E1/E2","Ingress vs Gateway API; image support and manifests"
 "Geographic redundancy","External traffic steering; adjacent control planes","E0 design lead","No reviewed YARP integration establishes partition-safe global routing"
+"Distributed configuration synchronization","P03 P18 P19","E2/E3 scoped","ACK/provider-loaded not actual healthy revision; restart and partition behavior unverified"
+"Session admission and external policy","P21 P22","E2 sample","Session admission not request concurrency; OPA policy evaluation not budget coordination"
+"gRPC reflection aggregation","P23","E1 behavior/E2 references","Not SOAP content classification; license and compatibility gate"

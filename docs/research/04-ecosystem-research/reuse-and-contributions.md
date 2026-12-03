@@ -13,3 +13,7 @@
 | Independent extension hypothesis | Bounded body classification; coordinated local admission; independent control plane | Only if Activity 5–8 establish value and missing capabilities |
 
 Prioritize existing public extension seams. Do not propose a generic new UI merely because it can be built. A revision provider and an administration UI may be composable, but no compatibility or integration has been tested. Avoid distributed complexity until failure requirements justify it. No implementation, fork, PR or issue authorized in this activity.
+
+## Accepted Activity 3 reconciliation
+
+At research HEAD 13bd620f9be3c1e50ec1027f38d7ec28549b37cb, both parallel activity READMEs record formal acceptance. Activity 3 recommends #3083 and #1750 validation first; diagnostic clarity (#1683/#1096/#1598/#2721), privacy #2855, response rewrite #2986/#1548/#1109, health metrics #2255 and discovery documentation #2838 are distinct contribution candidates. Do not duplicate #2291 or overlapping existing work #3060/#3073. Activity 4 adds no upstream submission proposal. Reuse P06 before inventing a discovery layer; align docs with #2838. Body routing, admission, shared health/drain proposals (#393/#394/#470/#210/#2405/#2225) already exist; investigation of independent extensions is not a claim of novelty. Prefer upstream fixes for correctness, supported extension APIs for domain-neutral needs. P18 joins shortlist; P19 conditional Nacos use, P20/P21/P22/P23 learn or licensing gate.

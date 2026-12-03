@@ -18,3 +18,7 @@ The ecosystem has embedded administration libraries, complete gateway applicatio
 | Adjacent | Envoy, Kong, Traefik, HAProxy, NGINX | Patterns, not YARP dependencies |
 
 See [catalog](project-catalog.md) and [inventory](data/ecosystem-inventory.csv). No production adoption inferred from downloads/stars.
+
+## Final discovery expansion
+
+P18 FastGateway adds a complete management/gateway application with master/worker configuration synchronization; P19 Nacos provider, P20 SPA dev proxy, P21 session admission PoC, P22 external policy integration, P23 gRPC reflection. These are six additional catalog records; 23 total. See current [inventory](data/ecosystem-inventory.csv). The original layer diagram is a conceptual layer summary, not an exhaustive list of all IDs. Additional package leads in discovery log do not imply verified integration or a separate product count.
