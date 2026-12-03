@@ -1,0 +1,6 @@
+"id","alternative","isolation","relative_cost","relative_ops","shared_failure","evidence","status"
+"A","Shared deployment","Logical clusters","Low","Low","Process/node/edge","E21;E36;A2","Reference"
+"B","Independent deployments shared nodes","Process/container","Medium","Medium","Node/edge/CNI","E21;E27;A2","Candidate"
+"C","Dedicated node pools","Node plus container","Medium-high","Medium-high","Cluster/physical host","E16;E22","Candidate"
+"D","Independent clusters or cells","Control plane and selected physical domains","High","High","Shared services if not partitioned","E17;E18","Candidate"
+"E","Independent VM proxies","VM/process","Variable","Medium-high","LB/physical host","E05;E08","Comparator"
