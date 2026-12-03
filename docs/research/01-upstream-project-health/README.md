@@ -1,6 +1,6 @@
 # Activity 1 — Upstream project health and sustainability
 
-**Status:** Research and consolidation complete — awaiting owner acceptance. Assessment date 2026-12-03. Upstream main [6ec4b30efe64088fc6861da0f27e5e69addc8221](https://github.com/dotnet/yarp/commit/6ec4b30efe64088fc6861da0f27e5e69addc8221).
+**Status:** Complete — owner accepted and formally closed 2026-12-03. Assessment date 2026-12-03. Upstream main [6ec4b30efe64088fc6861da0f27e5e69addc8221](https://github.com/dotnet/yarp/commit/6ec4b30efe64088fc6861da0f27e5e69addc8221).
 
 ## Executive summary
 
@@ -47,4 +47,15 @@
 
 All planned assessment deliverables prepared at bounded research depth. Explicit open limitations include current exact staffing and affiliations, private CI/release approval, daily artifact version, complete security scan, exhaustive semantic diff and historical response timelines, and workload validation. No assumption is made that these unknowns are resolved. No later activity, experiment, implementation, new repo or upstream submission authorized.
 
-Owner acceptance required before marking Activity 1 complete. Recommended next activity after acceptance and separate approval: Activity 2 — Source code architecture and extension points. Activity 3 may investigate the shortlisted candidates, without duplication or implementation until separately approved.
+### Owner acceptance and formal closure
+
+- **Decision date:** 2026-12-03.
+- **Accepted assessment revision:** [37bc34e868d6cc5595d2232ccbc6e169486cfdde](https://github.com/infoconex/yarp-research/commit/37bc34e868d6cc5595d2232ccbc6e169486cfdde).
+- **Disposition:** Approved and closed, including the recommendations and documented limitations.
+- **Scope:** Bounded research findings only; no production readiness or implementation approval.
+
+Owner instruction:
+
+> I approve the final Activity 1 assessment, recommendations and documented limitations. Record acceptance, commit and verify formal closure. Do not begin Activity 2.
+
+The unresolved questions and risks remain documented; acceptance does not establish that they have been resolved. Activity 2 — Source code architecture and extension points — remains planned, unstarted and unauthorized. All other subsequent activities, experiments, implementation and upstream submissions remain subject to separate approval.

@@ -14,7 +14,7 @@ This is a living research plan for an independent, vendor-neutral and industry-i
 
 | # | Activity | Objective | Status |
 | --- | --- | --- | --- |
-| 1 | Upstream project health and sustainability | Assess maintenance, support, development direction, community engagement and long-term viability. | Research complete — awaiting owner acceptance |
+| 1 | Upstream project health and sustainability | Assess maintenance, support, development direction, community engagement and long-term viability. | Complete — owner accepted 2026-12-03 |
 | 2 | Source code architecture and extension points | Understand the request pipeline, configuration model, implementation, tests and supported customization mechanisms. | Planned |
 | 3 | Open issues, pull requests and contribution opportunities | Investigate unresolved defects, proposed features and practical upstream contributions in depth. | Planned |
 | 4 | Existing YARP ecosystem and extensions | Identify existing libraries, tools, integrations and management solutions; assess compatibility, maintenance and gaps. | Planned |
@@ -27,7 +27,7 @@ The sequence is provisional and may be refined as evidence emerges. Activity 1 i
 
 ## Activity 1 — Upstream project health and sustainability
 
-**Status:** Research and consolidation complete 2026-12-03; awaiting owner acceptance. See [Activity 1 final assessment](research/01-upstream-project-health/README.md). No subsequent activity authorized.
+**Status:** Complete — owner accepted and formally closed 2026-12-03. See the [accepted Activity 1 assessment and closure record](research/01-upstream-project-health/README.md). The acceptance covers the bounded assessment, recommendations and documented limitations; it does not authorize production deployment, experiments, implementation, upstream submissions or subsequent activities.
 
 ### Objective
 

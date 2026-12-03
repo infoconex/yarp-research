@@ -40,7 +40,7 @@ Where practical, improvements that benefit the broader community should be contr
 
 ## Project status
 
-Early-stage research and exploration. This repository does not yet provide a production-ready proxy or management interface.
+Activity 1 — Upstream project health and sustainability — is complete and owner-accepted as of 2026-12-03. Activities 2–8 remain planned and unstarted, subject to separate authorization. This repository does not yet provide a production-ready proxy or management interface.
 
 ## Research documentation
 
