@@ -17,3 +17,7 @@ Activity 1 recommends conditional, extension-first investment, not production ap
 Unless otherwise indicated, source references and findings in this directory are pinned to the stable commit above. Main comparisons are explicitly identified. Current documentation may describe newer functionality; stable source takes precedence. Evidence categories: **source-verified** (read implementation or contract), **test evidence** (read upstream test source, not execution), **inference** (consequences reasoned from code), **hypothesis** (requires validation), **recommendation** (engineering judgment).
 
 Research only. No build, test execution, experiments, extensions, upstream issues/PRs or subsequent activities authorized. Parallel Activities 3 and 4 may update main independently; all Activity 2 writes stay in this directory, use current tree and non-force guarded ref updates, and are verified after commit.
+
+## Closure
+
+Owner accepted the bounded assessment on 2026-12-03; Activity 2 is formally closed. See [owner acceptance and formal closure](README.md#owner-acceptance-and-formal-closure). All implementation, experiment and subsequent activity approval gates remain separate.

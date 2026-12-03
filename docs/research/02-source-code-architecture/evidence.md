@@ -35,8 +35,12 @@ No independent runtime instrumentation, build, benchmark, failure injection, dep
 
 ## Governance
 
-Owner approved research and artifact structure, not product implementation, upstream submission or future activities. Final assessment ready for bounded owner review, acceptance pending. Preserve current scope and disclose limits.
+Owner approved research and artifact structure, not product implementation, upstream submission or future activities. Final bounded assessment accepted by the owner on 2026-12-03. Preserve current scope and disclose limits.
 
 ## Final reconciliation and diagram clarification
 
 Read the committed Activity 2 README and the parallel Activity 3/4 summaries at b7cb7b9c503d2ad98cf8c058cdaa3d85332884e7; no cross-activity blocker. Clarified standalone SVG branching, arrows and state boundaries to avoid representing alternative outcomes as sequential steps. The diagrams are source-derived illustrations, not timed traces. File scope and inventory are verified from committed Git trees and comparison results. No independent graphical rendering performed.
+
+## Owner acceptance and closure — 2026-12-03
+
+The owner explicitly accepted the architecture assessment, recommendations and documented limitations at research revision [67f6309af6b03c978ff0bcca1ea2587ee7c97e75](https://github.com/infoconex/yarp-research/commit/67f6309af6b03c978ff0bcca1ea2587ee7c97e75) and directed formal closure without initiating any subsequent activity. See the [owner acceptance record](README.md#owner-acceptance-and-formal-closure). Existing evidence, diagrams, datasets, risk assessments and proposed validation scenarios are retained unchanged. No new research, implementation, tests or experiments were performed for closure. Changes are confined to Activity 2 governance records.
