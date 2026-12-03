@@ -1,6 +1,6 @@
 # Activity 7A — Deployment foundations
 
-**Status: integrated research assessment ready for owner acceptance. Not accepted or closed.** 2026-12-03.
+**Status: Complete — owner accepted and formally closed 2026-12-03.** 2026-12-03.
 
 ## Summary
 
@@ -26,4 +26,17 @@
 
 ## Acceptance gate
 
-Activities 6A, 6B and 6C formally closed; accepted revisions and closure ancestry verified at a1272b552dd9bad6c421ab5b4f0aeb867d018e4b. [Integration](integration.md) records exact revisions, reconciled contracts, validation mappings and limitations. Independent assessment baseline aa245456f8a40c5811373c497055577c3eed1c33; pre-write HEAD a1272b552dd9bad6c421ab5b4f0aeb867d018e4b. Integrated research ready for explicit owner acceptance; not formally closed. No shared documents changed; no experiments, deployment, implementation, product adoption or architecture commitment. Analytical review only.
+Activities 6A, 6B and 6C formally closed; accepted revisions and closure ancestry verified at a1272b552dd9bad6c421ab5b4f0aeb867d018e4b. [Integration](integration.md) records exact revisions, reconciled contracts, validation mappings and limitations. Independent assessment baseline aa245456f8a40c5811373c497055577c3eed1c33; pre-write HEAD a1272b552dd9bad6c421ab5b4f0aeb867d018e4b. Integrated research explicitly accepted and formally closed; see the owner acceptance record below. No shared documents changed; no experiments, deployment, implementation, product adoption or architecture commitment. Analytical review only.
+
+## Owner acceptance and formal closure
+
+- **Decision date:** 2026-12-03.
+- **Accepted integrated assessment revision:** [36e5717664f91544875e9740db3207df19cd0efe](https://github.com/infoconex/yarp-research/commit/36e5717664f91544875e9740db3207df19cd0efe).
+- **Disposition:** Approved and formally closed, including deployment foundations assessment, recommendations, validation requirements and documented limitations.
+- **Scope:** Bounded independent and integrated research only. Acceptance does not establish production readiness or authorize experimental specifications or execution, implementation, product adoption, production architecture, upstream submissions or subsequent activities.
+
+Owner instruction:
+
+> I approve the final integrated Activity 7A deployment foundations assessment, recommendations, validation requirements and documented limitations at commit 36e5717664f91544875e9740db3207df19cd0efe. Record acceptance, commit and verify formal closure within the Activity 7A directory only. Do not initiate subsequent activities.
+
+All 15 integrated assessment artifacts remain preserved, with only this README changed to record acceptance. Activities 6A–6C reconciliation is complete at the accepted assessment revision. Runtime compatibility, performance, infrastructure behavior and operational guarantees remain unvalidated; no experiments or implementation performed. Historical pending-acceptance wording in supporting documents describes the preparation state; this README is the controlling closure record. No subsequent activities initiated. Shared status reconciliation remains with central coordination.
