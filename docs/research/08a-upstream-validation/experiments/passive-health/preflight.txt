@@ -1,0 +1,30 @@
+Read-only preflight; assessment date 2026-12-03 (project date).
+$ cat /etc/os-release
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+DEBIAN_VERSION_FULL=13.3
+$ uname -m
+x86_64
+$ uname -r
+6.18.64
+$ systemd-detect-virt
+container-other
+$ date +%Z
+UTC
+$ command -v dotnet
+(no output)
+$ dotnet --info
+bash: line 1: dotnet: command not found
+$ cat /sys/fs/cgroup/cpu.max
+400000 100000
+$ cat /sys/fs/cgroup/memory.max
+4294967296
+$ df -h /mnt/data
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          32G  5.3M   30G   1% /
+$ command -v docker
+(no output)
+$ ls -d /usr/share/dotnet /opt/dotnet ~/.dotnet
+(no matching paths reported)
+No build, restore, installation, experiment code, traffic, or test commands executed. Output excerpts above are transcribed preflight observations, not test logs.

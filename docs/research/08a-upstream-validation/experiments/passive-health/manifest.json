@@ -1,0 +1,59 @@
+{
+  "activity": "8A.1",
+  "date": "2026-12-03",
+  "status": "BLOCKED",
+  "execution": "NOT RUN",
+  "accepted_spec_revision": "f10f04cc715b5a4b0db77db598da924c522473db",
+  "spec_blob": "6ef9b32203632d3bf9f4a61d4bcb6a6164dd5a6f",
+  "authorization_record_revision": "88032326a9e9f1420a35376e16fba5da670689a0",
+  "precommit_head": "2fdd92cc49bfdeb9857b4c1de1976843084a604b",
+  "upstream": {
+    "stable": "4154b6d1eaa0712597e3482f817b400b55268cae",
+    "development": "6ec4b30efe64088fc6861da0f27e5e69addc8221",
+    "issue3083": "open",
+    "pr3040": {
+      "state": "open",
+      "draft": true,
+      "head": "71d1ad10bd06d64132795a79ca6eee4afe8f04b3"
+    }
+  },
+  "approved_environment": {
+    "os": "Ubuntu 24.04.3 LTS x86-64 dedicated disposable VM",
+    "vcpu": 4,
+    "ram_gib": 8,
+    "disk_free_gib": 25,
+    "wall_minutes": 90,
+    "seed": 3083
+  },
+  "observed_environment": {
+    "os": "Debian 13.3",
+    "virtualization": "container-other",
+    "architecture": "x86_64",
+    "kernel": "6.18.64",
+    "timezone": "UTC",
+    "cpu_quota": 4,
+    "memory_limit_bytes": 4294967296,
+    "disk_available_display": "30G",
+    "dotnet": "not found",
+    "docker": "not found on PATH"
+  },
+  "lanes": {
+    "S-unit": "BLOCKED",
+    "M-unit": "BLOCKED",
+    "S-functional": "BLOCKED",
+    "M-functional": "BLOCKED"
+  },
+  "planned_scenario_repetitions": 90,
+  "executed_scenario_repetitions": 0,
+  "product_artifact_hashes": null,
+  "dependency_graph": null,
+  "harness_hash": null,
+  "execution_commands": [],
+  "raw_test_logs": [],
+  "limitations": [
+    "No exact approved VM or SDK inventory available",
+    "No dependency restore or binary hash verification",
+    "No independent runtime result",
+    "Preflight output excerpts transcribed; no test evidence hash manifest"
+  ]
+}
