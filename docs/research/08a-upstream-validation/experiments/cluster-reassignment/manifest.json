@@ -1,0 +1,85 @@
+{
+  "activity": "8A.2",
+  "date_utc": "2026-12-03",
+  "status": "BLOCKED",
+  "accepted_planning_revision": "f10f04cc715b5a4b0db77db598da924c522473db",
+  "authorization_record_revision": "88032326a9e9f1420a35376e16fba5da670689a0",
+  "spec_blob": "08ea16126684408b9b613092177d924a136840ce",
+  "protocol_blob": "95f43e03f54eb930447f9c716a26a5477b35ca64",
+  "prompt_blob": "b952150e92d8e15f1788a2eda12bfd32f68c2e9a",
+  "initial_research_head": "88032326a9e9f1420a35376e16fba5da670689a0",
+  "commit_parent": "415ea7e667725ce75f7590366d99282d24bff54e",
+  "upstream": {
+    "stable": "4154b6d1eaa0712597e3482f817b400b55268cae",
+    "main": "6ec4b30efe64088fc6861da0f27e5e69addc8221",
+    "issue_1750": "open",
+    "pr_3040": {
+      "state": "open",
+      "draft": true,
+      "head": "71d1ad10bd06d64132795a79ca6eee4afe8f04b3",
+      "base": "49b23da6d8b0e9df47abf45d7755173f84670941"
+    }
+  },
+  "environment": {
+    "approved": "dedicated Ubuntu 24.04.3 LTS x86-64 VM, 4 vCPU, 8 GiB, 25 GiB free, UTC",
+    "observed": {
+      "os": "Debian 13.3",
+      "kernel": "6.18.64",
+      "architecture": "x86_64",
+      "isolation": "container-other",
+      "cpu_quota": 4,
+      "memory_limit_bytes": 4294967296,
+      "free_bytes": 32029970432,
+      "timezone": "UTC",
+      "dotnet": "not found",
+      "vm_tooling": "qemu/virsh not found; /dev/kvm absent"
+    },
+    "image_digest": null
+  },
+  "lanes": [
+    {
+      "lane": "S-unit",
+      "status": "BLOCKED",
+      "actual_sdk": null,
+      "actual_runtime": null,
+      "product_hash": null,
+      "dependency_graph": null
+    },
+    {
+      "lane": "M-unit",
+      "status": "BLOCKED",
+      "actual_sdk": null,
+      "actual_runtime": null,
+      "product_hash": null,
+      "dependency_graph": null
+    },
+    {
+      "lane": "S-functional",
+      "status": "BLOCKED",
+      "actual_sdk": null,
+      "actual_runtime": null,
+      "product_hash": null,
+      "dependency_graph": null
+    },
+    {
+      "lane": "M-functional",
+      "status": "BLOCKED",
+      "actual_sdk": null,
+      "actual_runtime": null,
+      "product_hash": null,
+      "dependency_graph": null
+    }
+  ],
+  "seed_planned": 1750,
+  "seed_used": null,
+  "experiment_commands": [],
+  "requests": 0,
+  "assertions_evaluated": 0,
+  "repetitions_executed": 0,
+  "case_lane_dispositions": 44,
+  "harness_hash": null,
+  "raw_test_results": null,
+  "limits": "120 min wall; 40 min restore/build, 40 unit, 40 functional; <=2000 requests/lane, max4 in-flight, <=250 MiB compressed; 5s gate, 30s case",
+  "preflight_log": "raw/preflight/environment.txt",
+  "results_register": "results.csv"
+}

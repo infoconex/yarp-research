@@ -1,0 +1,52 @@
+# Environment preflight — 2026-12-03 UTC
+# Read-only shell inspection, no experiment execution.
+$ cat /etc/os-release
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.3
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+$ uname -smr
+Linux 6.18.64 x86_64
+$ command -v dotnet
+(no output)
+$ dotnet --list-sdks
+bash: line 1: dotnet: command not found
+$ dotnet --list-runtimes
+bash: line 1: dotnet: command not found
+$ nproc
+5
+$ cat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max
+400000 100000
+4294967296
+$ df -h /mnt/data
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          32G  5.3M   30G   1% /
+$ systemd-detect-virt
+container-other
+$ command -v qemu-system-x86_64
+(no output)
+$ command -v virsh
+(no output)
+$ ls -l /dev/kvm
+ls: cannot access '/dev/kvm': No such file or directory
+$ date +%Z
+UTC
+$ uname -m
+x86_64
+# Follow-up inspection
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-03T23:09:40Z
+$ df -B1 --output=avail /mnt/data
+      Avail
+32029970432
+# Common SDK directories checked with test -d
+absent /usr/share/dotnet
+absent /usr/local/share/dotnet
+absent /opt/dotnet
+absent /home/oai/.dotnet
