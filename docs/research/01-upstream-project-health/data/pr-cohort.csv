@@ -1,0 +1,5 @@
+snapshot_date,created_start,created_end,author_category,opened,merged,closed_unmerged,open,median_merge_days_completed_only
+2026-12-03,2025-12-01,2026-11-30,automation,34,32,1,1,1.7466435185
+2026-12-03,2025-12-01,2026-11-30,MEMBER,19,14,1,4,3.1007928241
+2026-12-03,2025-12-01,2026-11-30,NONE_or_CONTRIBUTOR_nonautomation,16,9,4,3,11.6677777778
+2026-12-03,2025-12-01,2026-11-30,total,69,55,6,8,2.5820486111

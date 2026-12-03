@@ -25,6 +25,13 @@ YARP is actively maintained, but the initial evidence indicates a substantial de
 - [Evidence, methods and limitations](evidence.md)
 - [Research plan](../../research-plan.md)
 
+## Increment 2 — maintainer and community evidence
+
+- October 26 maintainer statement confirms continued maintenance and patch intent, while citing maturity and limited capacity.
+- CODEOWNERS changed from two named owners to one in May 2026; all seven selected engineering PRs merged by that code owner.
+- Latest period: 30 issues opened, 19 closed; 69 PRs opened, 55 merged. Of 16 nonmember-associated non-automation PRs opened, nine merged.
+- Detailed [maintainer and community assessment](community-and-maintainers.md) documents evidence and limitations.
+
 ## Remaining work
 
-Detailed commit classification, contributor concentration and role validation, issue/PR trends and response/resolution/merge measurements, release roadmap verification, production risk review, preliminary contribution prioritization, multidisciplinary review and owner acceptance. No implementation, upstream submissions or later research activity is authorized.
+Detailed commit classification, deeper maintainer/role validation, representative response analysis and historical cohort comparison, release roadmap verification, production risk review, preliminary contribution prioritization, multidisciplinary review and owner acceptance. No implementation, upstream submissions or later research activity is authorized.

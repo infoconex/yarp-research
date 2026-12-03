@@ -33,3 +33,7 @@ The 644-day ongoing gap exceeds the prior completed intervals of 276, 291 and 17
 Evidence is commit metadata, not source-diff or behavioral verification. Merged changes are not necessarily released. Automation classification uses author accounts, not semantic change classification. Full substantive-change review remains outstanding.
 
 Data: [monthly commits](data/monthly-commits.csv), [selected releases](data/releases.csv). See [evidence](evidence.md) for counting rules.
+
+## Maintainer and author concentration
+
+The latest 12 months contain 24 non-automation commits across 16 author accounts, of which eight were attributed to the sole listed code owner. This does not measure individual effort or approvals. See [community and maintainers](community-and-maintainers.md) for ownership, issue/PR activity and substantive review evidence.

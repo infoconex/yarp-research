@@ -28,3 +28,13 @@ Raw API response bodies not archived; derived CSVs and reproducible query defini
 ## Governance
 
 Owner approved the structure and visualization approach in conversation on 2026-12-03. Preliminary findings are not final accepted conclusions. No subsequent activity, feature implementation or upstream action authorized.
+
+## Increment 2 — evidence and counting rules
+
+- [Pinned CODEOWNERS](https://github.com/dotnet/yarp/blob/6ec4b30efe64088fc6861da0f27e5e69addc8221/.github/CODEOWNERS), [#3029 changed files](https://github.com/dotnet/yarp/pull/3029/files), [#3064 maintainer statement](https://github.com/dotnet/yarp/issues/3064#issuecomment-6422157133).
+- GitHub search endpoint: repo:dotnet/yarp is:issue created:START..END; is:issue is:closed closed:START..END; is:pr created:START..END; is:pr is:merged merged:START..END. Inclusive UTC dates in three complete Dec–Nov periods. Use total_count, not page length, for event flows; all returned incomplete_results=false. Closed search reflects currently closed objects with matching closed_at, not a count of every historical closure/reopen transition.
+- Latest creation cohort queried with per_page=100, sort=created, order=desc. All 30 issues and 69 PRs returned; group recognized automation accounts first (Maestro, Copilot, bot suffix), MEMBER next, NONE/CONTRIBUTOR otherwise. No other categories returned. Outcomes use state and pull_request.merged_at as observed 2026-12-03. Median elapsed time from created_at to closed_at or merged_at for completed subset only. No survival model; open cases excluded from durations. GitHub association does not verify employer or historical association at creation.
+- Commit author counts derived from monthly queries in increment 1. See data/commit-authors.csv.
+- Individual issue comment endpoints and PR metadata, review and inline comment endpoints inspected for purposively selected cases listed in community-and-maintainers.md. No probability sampling. Source links by item number; response time approximation is elapsed UTC time. Bot, author self-comment and substantive code-owner comment distinguished; no claim that every channel was checked for every issue. Seven merge actors inspected; not a population estimate.
+- [Public NuGet listing](https://www.nuget.org/packages/Yarp.ReverseProxy/2.3.0) still shows 2.3.0 in available search results. Exact live feed status and Microsoft staffing/permissions not established.
+- No upstream actions, independent reproduction or test runs. Additional assets use the approved assets/data convention; no new research activity.

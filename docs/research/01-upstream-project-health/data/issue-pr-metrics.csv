@@ -5,3 +5,8 @@ snapshot_date,metric,value,definition
 2026-12-03,open_pull_requests_before_2024_12_01,0,created before 2024-12-01
 2026-12-03,issue_3044_initial_response_minutes,76,approximate elapsed minutes
 2026-12-03,issue_3044_followup_calendar_days,38,no visible reply in sampled issue
+2026-12-03,latest_issue_creation_cohort,30,created 2025-12-01 through 2026-11-30
+2026-12-03,latest_issue_cohort_closed,12,closed as of snapshot
+2026-12-03,latest_issue_cohort_median_closed_days,11.491255787,closed only
+2026-12-03,latest_issue_cohort_zero_comments,11,issue comments only
+2026-12-03,latest_pr_cohort_zero_top_level_comments,48,review comments excluded

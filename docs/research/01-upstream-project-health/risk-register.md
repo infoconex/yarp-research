@@ -7,9 +7,12 @@ Ratings are provisional qualitative concerns, not calculated likelihood/impact s
 | Extended release intervals | Fixes unavailable in supported packages | High | Verify release and backport process; evaluate own-build contingency |
 | Declining development activity | Slower future defect resolution | High | Classify changes and compare responsiveness |
 | Uncertain roadmap | Upgrade and investment uncertainty | High | Review milestones and maintainer statements |
-| Maintainer concentration | Dependency on few individuals | Unassessed | Measure author and review concentration |
+| Maintainer concentration | Review/merge and release continuity | High (provisional) | One listed code owner after May 2026; assess additional merge/release authority and contingency |
 | Aging backlog | Potential unresolved production defects | Unassessed | Triage representative defects by severity |
 | No 24/7 upstream support | Operational responsibility on adopters | Moderate | Plan ownership and incident response |
 | Future framework requirements | Upgrade and compatibility costs | Moderate | Verify supported runtimes and package compatibility |
 
 No mitigations implemented or validated.
+
+
+Additional evidence: [community and maintainer assessment](community-and-maintainers.md). Uneven response and stalled PRs reinforce release and maintenance capacity risks; no verified full staffing model.
