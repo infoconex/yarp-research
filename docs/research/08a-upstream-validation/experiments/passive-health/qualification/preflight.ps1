@@ -48,14 +48,19 @@ try {
     # Additional host capacity check above is conservative, not an amendment to package limits.
     D create --name $container --platform linux/amd64 --cpus 2 --memory 4g --memory-swap 4g --pids-limit 256 --network none --init --cap-drop ALL --security-opt no-new-privileges:true --user 10001:10001 $image timeout --kill-after=5s 60s python3 /work/qualification-probe.py | Out-Null
     D cp (Join-Path $PSScriptRoot 'qualification-probe.py') ($container + ':/work/qualification-probe.py') | Out-Null
-    $i = @(D inspect $container | ConvertFrom-Json)[0]
+    # Docker 29.9.3 may omit empty properties in unformatted inspect JSON.
+    # Query each security-sensitive collection explicitly; never interpret a missing property as empty.
+    $i = D container inspect --format '{{json .}}' $container | ConvertFrom-Json
     $h = $i.HostConfig
-    SaveJson ([ordered]@{image=$i.Image;user=$i.Config.User;cpu=$h.NanoCpus;memory=$h.Memory;swap=$h.MemorySwap;pids=$h.PidsLimit;network=$h.NetworkMode;privileged=$h.Privileged;capDrop=$h.CapDrop;securityOpt=$h.SecurityOpt;mountCount=@($i.Mounts | Where-Object {$_}).Count;publishedPorts=$h.PortBindings}) 'container-envelope.json'
-    if ($i.Image -ne $image -or $i.Config.User -ne '10001:10001' -or $h.NanoCpus -ne 2000000000 -or $h.Memory -ne 4294967296 -or $h.MemorySwap -ne 4294967296 -or $h.PidsLimit -ne 256 -or $h.NetworkMode -ne 'none' -or $h.Privileged -or 'ALL' -notin $h.CapDrop -or 'no-new-privileges:true' -notin $h.SecurityOpt -or @($i.Mounts | Where-Object {$_}).Count -ne 0 -or ($null -ne $h.PortBindings -and @($h.PortBindings.PSObject.Properties).Count -gt 0)) { throw 'Container envelope invalid; not started.' }
+    $mountsJson = (D container inspect --format '{{json .Mounts}}' $container).Trim()
+    $bindsJson = (D container inspect --format '{{json .HostConfig.Binds}}' $container).Trim()
+    $portsJson = (D container inspect --format '{{json .HostConfig.PortBindings}}' $container).Trim()
+    SaveJson ([ordered]@{image=$i.Image;user=$i.Config.User;cpu=$h.NanoCpus;memory=$h.Memory;swap=$h.MemorySwap;pids=$h.PidsLimit;network=$h.NetworkMode;privileged=$h.Privileged;capDrop=$h.CapDrop;securityOpt=$h.SecurityOpt;mountsJson=$mountsJson;bindsJson=$bindsJson;publishedPortsJson=$portsJson}) 'container-envelope.json'
+    if ($i.Image -ne $image -or $i.Config.User -ne '10001:10001' -or $h.NanoCpus -ne 2000000000 -or $h.Memory -ne 4294967296 -or $h.MemorySwap -ne 4294967296 -or $h.PidsLimit -ne 256 -or $h.NetworkMode -ne 'none' -or $h.Privileged -or 'ALL' -notin $h.CapDrop -or 'no-new-privileges:true' -notin $h.SecurityOpt -or $mountsJson -notin @('[]','null') -or $bindsJson -notin @('[]','null') -or $portsJson -notin @('{}','null')) { throw 'Container envelope invalid; not started.' }
     # Use exit status AND inspected container state, not output alone.
     & docker start -a $container | Set-Content -Encoding UTF8 (Join-Path $run 'probe.json')
     $startExit = $LASTEXITCODE
-    $state = @(D inspect $container | ConvertFrom-Json)[0].State
+    $state = D container inspect --format '{{json .State}}' $container | ConvertFrom-Json
     SaveJson ([ordered]@{startExit=$startExit;exitCode=$state.ExitCode;oom=$state.OOMKilled;status=$state.Status;started=$state.StartedAt;finished=$state.FinishedAt}) 'container-state.json'
     if ($startExit -ne 0 -or $state.ExitCode -ne 0 -or $state.OOMKilled -or $state.Status -ne 'exited') { throw 'Offline infrastructure probe failed; preserve container for review.' }
     $probe = Get-Content (Join-Path $run 'probe.json') -Raw | ConvertFrom-Json
