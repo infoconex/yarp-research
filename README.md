@@ -1,0 +1,53 @@
+# YARP Research
+
+An independent engineering project focused on [YARP (Yet Another Reverse Proxy)](https://github.com/dotnet/yarp), a reverse proxy library for .NET.
+
+The goal is to understand YARP's capabilities and limitations, evaluate its suitability for production environments, and develop reusable open-source solutions that benefit the wider YARP community.
+
+## Objectives
+
+- Research YARP's architecture, source code, extension points and ecosystem.
+- Evaluate upstream maintenance, release activity, outstanding issues and pull requests.
+- Identify opportunities to contribute fixes, features, documentation, tests and examples upstream.
+- Design, prototype and validate reliable, scalable reverse proxy solutions.
+- Explore an open-source web interface for managing and operating YARP.
+
+## Research areas
+
+- HTTP, REST and SOAP proxying, including content-based routing and efficient streaming of large requests.
+- Traffic management, admission control, rate limiting, concurrency limits and backpressure.
+- Resource isolation, load balancing, health checks and failover.
+- Distributed policies, active-active deployments and geographic redundancy.
+- Dynamic configuration, service discovery, authentication and authorization.
+- Observability, performance, security and operational reliability.
+- Containerized deployments, Kubernetes and hybrid cloud environments.
+
+## Management interface
+
+An area of exploration is a web-based management interface for YARP, covering routes, clusters, destinations, traffic policies, configuration validation, health, metrics, diagnostics, deployments, auditing and access control.
+
+Existing solutions will be evaluated before implementation. The design should favor simplicity, security, extensibility and separation of management and request-processing concerns.
+
+## Engineering approach
+
+Research will prioritize official documentation, upstream source code, tests, releases and maintainer discussions. Findings should identify applicable versions and distinguish native capabilities from custom extensions and external dependencies.
+
+Experiments should have clear objectives, reproducible configurations and measurable acceptance criteria. Laboratory results will be distinguished from production readiness.
+
+Architecture decisions should consider normal operation, overload, dependency failures, maintenance, failover and recovery. Favor simplicity, failure isolation and incremental improvements.
+
+Where practical, improvements that benefit the broader community should be contributed upstream rather than maintained in a fork.
+
+## Project status
+
+Early-stage research and exploration. This repository does not yet provide a production-ready proxy or management interface.
+
+## Resources
+
+- [YARP upstream repository](https://github.com/dotnet/yarp)
+- [YARP documentation](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/yarp/yarp-overview)
+- [Upstream issues](https://github.com/dotnet/yarp/issues)
+- [Upstream pull requests](https://github.com/dotnet/yarp/pulls)
+- [Upstream releases](https://github.com/dotnet/yarp/releases)
+
+This is an independent project, not an official YARP or Microsoft project.
