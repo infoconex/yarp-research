@@ -10,3 +10,6 @@ date,channel,query_or_source,disposition
 "2026-12-03","candidate follow-up","YarpAdmin; ByProxy; YARP Gateway UI; NetCorePal; Carp; Swagger","source checked"
 "2026-12-03","unresolved leads","Yarp.Nacos.Extensions; FastGateway; YarpTunnelDemo; yarp-auth-proxy; AspNetCore.SpaYarp; k8s-waitroom; OpaDotNet.Extensions; extensions.yarp.grpc; Aspirant.Hosting.Yarp","E0; not counted as verified"
 "2026-12-03","exclusion","Opzet/ReverseProxy.Store; unrelated robotology/yarp; duplicate forks","canonical project retained; unrelated excluded"
+"2026-12-03","follow-up","FastGateway; Nacos; SPA; waitroom; OPA; gRPC reflection; Kite; Swick","source inspected; six new catalog IDs"
+"2026-12-03","NuGet","Krosoft.Extensions.Yarp; ReverseTunnel.Yarp; ReverseTunnel.Yarp.Grpc","additional package-level leads; defer deeper assessment as peripheral to shortlist"
+"2026-12-03","scope disposition","YarpTunnelDemo; yarp-auth-proxy; Aspirant.Hosting.Yarp","demo/auth/orchestration leads; not independently verified; no unique gap established"

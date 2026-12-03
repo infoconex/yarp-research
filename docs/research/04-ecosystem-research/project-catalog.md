@@ -31,3 +31,25 @@ Source revision does not establish exact equivalence to a release artifact. E1 d
 - P14 core references 2.3.0 across net6–10. README claims Consul/Kubernetes discovery and retries; implementation semantics, retries and CI execution not established.
 - P15 core references YARP 2.3.0 and .NET 10; README AddSwagger integrates aggregation. Treat downstream OpenAPI documents as untrusted input; evaluate endpoint security and transitive dependencies.
 - P16 README describes ABP/Blazor; provider path found but behavior and YARP version not verified. P17 README describes CheckedForwarder using IHttpForwarder to compare requests; duplicating non-idempotent requests can cause side effects. Both are lower-priority leads.
+
+## Final follow-up — additional six projects
+
+| ID | Project / pinned source | Scope and findings | Disposition |
+| --- | --- | --- | --- |
+| P18 | [FastGateway](https://github.com/239573049/FastGateway/tree/85c589b8456098a5c761cd2833fdc0038ede09af) | gateway management and clustering; E3 cluster protocol serialization test; E2 worker apply | shortlist; study clustered management |
+| P19 | [Lycoris Yarp Nacos](https://github.com/lycoris-xmin/Yarp.Nacos.Extensions/tree/d17c86624d5ff6e96dddf7b4be21a498107f271a) | service discovery/config provider; E2 provider | conditional Nacos reuse; validate lifecycle |
+| P20 | [AspNetCore.SpaYarp](https://github.com/berhir/AspNetCore.SpaYarp/tree/bf4351a4da6caf08b90d345a6950b44b61ea7054) | SPA development proxy; E2 project reference; E1 scope | exclude from enterprise shortlist; learn |
+| P21 | [k8s-waitroom](https://github.com/travisnielsen/k8s-waitroom/tree/29ef02783a22f03d451183d52debc9c323ddc84a) | session admission proof of concept; E2 session middleware | learn only; not concurrency limiter |
+| P22 | [OpaDotNet.Extensions](https://github.com/me-viper/OpaDotNet.Extensions/tree/8d990382ef147545ac47d8e0966fbbc5c3ca37a9) | policy integration example; E2 YARP sample project; E1 package | learn external policy evaluation; validate |
+| P23 | [Extensions.Yarp.Grpc](https://github.com/HighTech-Innovators/extensions.yarp.grpc/tree/27fa796fd42c257f7a16dcdd192cbf2ae0bce19f) | gRPC reflection aggregation; E2 project references; E1 features | learn; license gate |
+
+- P18: FastGateway main .NET 11 / YARP 2.3.0; native AOT defaults in project, not independently validated. Worker receives and applies snapshots then ACKs version; ClusterConfigApplier persists config, writes certificate files, reconciles runtimes and restarts affected servers when listener/rate rules change. No atomic fleet rollout, zero downtime or high-availability master established. Protocol test round-trips policy and secret material; not a failover test. Local fixed-window limiter uses zero queue, method/path/IP matching; not distributed quota. Review secret distribution, trusted peer transport, monotonicity, restart impact, master failure and actual release separately.
+- P19: provider subscribes to change token and synchronously awaits store under lock; first fetch error throws, subsequent fetch errors retain prior config; null result throws. Need registry outages, stale endpoints, reload ordering, cancellation. Package is Nacos-specific, not generic coordination.
+- P20: development proxy scope, old YARP and .NET targets; not management.
+- P21: cookie/session admission PoC; existing session bypasses new-session check, not a hard request-concurrency limit. No enterprise adoption.
+- P22: older sample references YARP and general OPA middleware; current NuGet package has no direct YARP dependency. Use as an external policy integration pattern, not proven current YARP extension.
+- P23: reflection aggregation and allowed-service filtering are documented, not full implementation reviewed. README CPAL-1.0 requires license-specific review; metadata NOASSERTION is not absence of license.
+- P16: InDatabaseStoreConfigProvider subscribes to reload notifications, reads DB and replaces change token; catches fetch error and returns even before first snapshot. No license or exact YARP version established.
+- P17: project references YARP 2.0.0 and DiffPlex 1.7.1 on net7.0; readme describes comparative forwarding; no license established.
+
+Catalog total: 23 project/integration records, not 23 production-ready products. P05–P09 represent distinct ecosystem integrations, including official components from shared repos. Additional discovery leads are recorded separately.

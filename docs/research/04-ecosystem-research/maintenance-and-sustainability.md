@@ -34,3 +34,16 @@ Commit endpoint since 2025-12-01T00:00:00Z until 2026-11-30T23:59:59Z per_page=1
 | P17 | Not measured | Not measured | not measured | last observed push May 2023; commit history not verified |
 
 Counts are default-branch query results, not effort metrics. Aneiang first page is a lower bound; unlinked authors are not verified humans. Project concentration and sparse issue samples prevent response-time or bus-factor claims. Activity 1's deeper upstream measurement cannot be mechanically applied to small or new repositories. No adoption claim; absence of returned runs is not absence of CI. Older projects are reference patterns, not presumed abandoned. P01/P03/P12/P10 merit deeper shortlist assessment; P02/P14/P15 conditional; P04/P13/P16/P17 learn only; P11 license gate; P05–P09 component-specific sustainability not measured.
+
+## Final maintenance supplement
+
+| ID | Most recent default commit | Commits in 12 complete months | Observed identities | Notes |
+| --- | --- | ---: | --- | --- |
+| P18 | 2026-11-30 | 100 lower bound | 5 observed identities incl unlinked and agent | v2.15.0 2026-08-12; first page; workflow and tests present |
+| P19 | 2026-05-19 | 6 | 1 | NuGet 8.2.0; no GitHub releases returned |
+| P20 | 2023-07-17 | 0 | 0 | no recent commits; no GitHub releases returned |
+| P21 | 2021-11-28 | 0 | 0 | no recent commits or releases |
+| P22 | 2025-03-13 | 0 | 0 | GitHub releases latest observed 2.4.1 Feb 2024; NuGet 3.2.20 Oct 2026; source-release link unresolved |
+| P23 | 2026-10-23 | 4 | 2 identities incl unlinked | GitHub 0.1.4 Apr 2025; test and CI paths |
+
+P18 is actively developed with concentration concerns and unreleased main changes; P19 active with limited activity; P20/P21 inactive in window; P22 package releases continue despite inspected source repo inactivity, so source-package relationship requires clarification, not an inactive-package conclusion; P23 limited activity. P17 zero in window, no release records. P18 and P02 are lower bounds, not exact totals. Component-level maintainer response data remains incomplete; no false response time estimate. The CSV is the updated dataset; graphic shows the initial screen until final refresh.
