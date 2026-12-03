@@ -90,3 +90,25 @@ Three of seven had observed substantive code-owner issue comments; two within 24
 Evidence supports functioning technical collaboration, but responsiveness is uneven. Ownership concentration raises continuity and throughput risks. Exact Microsoft staffing remains unknown.
 
 See [flow metrics](data/issue-pr-flow.csv), [cohort outcomes](data/pr-cohort.csv), [sample evidence](data/engagement-sample.csv) and [author counts](data/commit-authors.csv).
+
+## Final historical cohort comparison
+
+All issue/PR creation cohorts paginated, unique item counts reconciled (112/66/30 issues; 168/204/69 PRs). Outcomes observed Dec 3, not a fixed-age follow-up. Median completed issue closure days: 8.82 (n=96), 14.81 (n=51), 11.49 (n=12). Median completed PR merge days across all accounts: 0.13 (n=161), 0.41 (n=189), 2.58 (n=55).
+
+| Nonmember-associated, nonautomation PRs | Opened | Merged | Closed unmerged | Open | Median merge days |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2023–24 | 33 | 27 | 6 | 0 | 3.10 |
+| 2024–25 | 31 | 23 | 6 | 2 | 0.77 |
+| 2025–26 | 16 | 9 | 4 | 3 | 11.67 |
+
+![Community PR cohort trends](assets/community-cohort-trend.svg)
+
+Observed merge fraction 81.8%, 74.2%, 56.25%. Different cohort age, complexity and mix limit comparisons; no causal inference or eventual rejection rate. Data: [historical cohorts](data/historical-cohorts.csv).
+
+## Complete latest issue-comment cohort
+
+Reviewed all 30 latest issue records and all 19 nonempty comment collections; 11 issues had zero comments. For all 25 nonmember-associated reports, 11 received a substantive non-author organization MEMBER comment, 3 within 24 hours, 14 without one observed. Median among 11 responders 3.84 days; includes support questions, feature requests and bugs. The MEMBER flag is a proxy, not proof of formal maintainership. Excludes bots, author replies and mentions alone. Linked PR actions are not counted as issue comments, so no-response does not mean no engineering action. Full data: [issue-response-cohort.csv](data/issue-response-cohort.csv). Older cohorts' comment timelines not exhaustively reviewed; selected PR review times remain purposive, not population statistics.
+
+![Latest issue comment cohort](assets/issue-response-cohort.svg)
+
+The 24h support policy specifically concerns bugs, not all issues; this cohort must not be interpreted as SLA compliance. Separate organization roles from employment: [official YARP talk](https://learn.microsoft.com/en-us/shows/azure-developers-dotnet-day/custom-reverse-proxies-for-dotnet-containers-with-yarp) corroborates historical participation by Miha Zupan and Karel Zikmund. NuGet lists Microsoft and dotnetframework package owners. Current employer, allocation, alternate release approvers and backup coverage for each individual cannot be established from these data.

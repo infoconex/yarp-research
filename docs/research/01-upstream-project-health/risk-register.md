@@ -29,3 +29,7 @@ Additional evidence: [community and maintainer assessment](community-and-maintai
 | Reliance on historical internal adoption | Overconfidence in public support and release delivery | Moderate | Distinguish published historical use from actual external servicing |
 
 See [development activity](development-activity.md) and [sustainability assessment](sustainability-assessment.md). Ratings are provisional engineering judgments, not verified production probabilities.
+
+## Final disposition
+
+Highest-priority sustainability risks: release delivery, maintainer concentration, capacity/roadmap uncertainty, applicable unreleased correctness changes, unsupported runtime if chosen, and workload-specific stream/recovery hazards. These are qualitative and conditional, not risk probabilities. Candidate mitigations are prospective. The full list remains open until tested or accepted by the appropriate production owner. For each material change, reassess the risk and record an explicit decision. See final [sustainability assessment](sustainability-assessment.md).

@@ -1,45 +1,50 @@
 # Activity 1 — Upstream project health and sustainability
 
-**Status:** In progress; preliminary findings recorded 2026-12-03. Artifact structure and visualization approach approved. Final assessment not accepted.
+**Status:** Research and consolidation complete — awaiting owner acceptance. Assessment date 2026-12-03. Upstream main [6ec4b30efe64088fc6861da0f27e5e69addc8221](https://github.com/dotnet/yarp/commit/6ec4b30efe64088fc6861da0f27e5e69addc8221).
 
-YARP is actively maintained, but the initial evidence indicates a substantial decline in public development activity and an extended release interval. Continuing research is reasonable; unconditional long-term production adoption is not yet justified.
+## Executive summary
+
+**Recommendation: continue YARP research and conditional extension-oriented investment.** The technology is mature and actively maintained, with selective meaningful development. Public release cadence, available maintenance capacity and review ownership concentration warrant safeguards. This is not authorization for production deployment, a permanent fork, implementation or a later activity.
 
 ![Preliminary sustainability summary](assets/sustainability-summary.svg)
 
-## Key observations
+### Key evidence
 
-- Latest published GitHub GA: YARP 2.3.0, 2025-02-27 (644 calendar days before assessment).
-- Main is configured for 3.0.0-preview.1 development; no committed next-release date established.
-- Latest 12 complete months: 58 commits versus 117 in the preceding period; other-author commits 24 versus 65.
-- Official support policy identifies 2.3 as supported; public support is not a 24/7 SLA.
-- 152 of 185 open issues predate December 2024; severity and disposition are not established by age.
+- Latest public GA 2.3.0 (2025-02-27), 644 calendar days before assessment; 2.3 supported per published policy.
+- Main configured for 3.0.0-preview.1; .NET 10 release target; milestone 80 closed / 4 open with no due date.
+- Code owner confirmed maintenance and patches as needed on 2026-10-26, acknowledging maturity and capacity constraints; one listed code owner after May 26.
+- Commits 112/117/58 across three complete annual periods; product-oriented 18/21/12. Meaningful development continues, at reduced volume.
+- Latest 69 PR creation cohort: 55 merged, 6 closed unmerged, 8 open. Nonmember-associated 9/16 merged; median 11.67 days among nine merged. Latest 25 nonmember-associated issue reports: 11 substantive non-author member comments, 3 within 24h; issue comments only.
+- 185 open issues, 152 older than two years; 26 labeled bugs, 18 older than two years. Selected source patterns corroborate two candidates but no independent reproduction.
+- Microsoft historical production use, continued .NET alignment and NuGet adoption are positive indicators; not future support guarantees.
+- Git history main 140 ahead / 2 behind 2.3 tag; selected post-release fixes verified, not independently validated.
+
+## Seven completion questions
+
+| Question | Evidence-supported answer |
+| --- | --- |
+| 1. Actively maintained? | Yes; explicit code-owner statement, recent merges, configured CI and support policy. No evidence of abandonment. |
+| 2. Meaningful development? | Yes, selective and slower. 12 product-oriented changes in latest period versus 21; 3.0 milestone and framework migration. |
+| 3. Responsive to community? | Uneven but genuine collaboration; community-associated contributions accepted, some prolonged stalls and review delays. |
+| 4. Significant unresolved risks? | Yes: release gap, sole code owner, uncertain backup, unreleased corrections and workload-specific reports. Security/production validation pending. |
+| 5. Reasonable long-term investment? | Conditional yes; prefer supported library plus reusable extensions, independently serviced platform and operational ownership. No unconditional production commitment. |
+| 6. Meaningful contributions? | Passive health scheduling, cluster reassignment accounting, cookie/location rewrite, diagnostic documentation and stream replay diagnostics; verify before implementing. |
+| 7. Before production commitments? | Verify architecture/extension contracts, supported runtime, dependency security, workload behavior, isolation, overload, recovery, rollback, performance and source-build contingency. Later activities require separate approval. |
 
 ## Report
 
-- [Baseline](baseline.md)
-- [Development activity](development-activity.md)
+- [Baseline, support, roadmap and release process](baseline.md)
+- [Development and release activity](development-activity.md)
 - [Community and maintainers](community-and-maintainers.md)
-- [Sustainability assessment](sustainability-assessment.md)
+- [Sustainability assessment and multidisciplinary review](sustainability-assessment.md)
 - [Risk register](risk-register.md)
-- [Contribution opportunities](contribution-opportunities.md)
-- [Evidence, methods and limitations](evidence.md)
+- [Prioritized preliminary contribution opportunities](contribution-opportunities.md)
+- [Evidence, counting rules and limitations](evidence.md)
 - [Research plan](../../research-plan.md)
+- [Visualization standards](../../visualization-guidelines.md)
 
-## Increment 2 — maintainer and community evidence
+## Closure and governance
 
-- October 26 maintainer statement confirms continued maintenance and patch intent, while citing maturity and limited capacity.
-- CODEOWNERS changed from two named owners to one in May 2026; all seven selected engineering PRs merged by that code owner.
-- Latest period: 30 issues opened, 19 closed; 69 PRs opened, 55 merged. Of 16 nonmember-associated non-automation PRs opened, nine merged.
-- Detailed [maintainer and community assessment](community-and-maintainers.md) documents evidence and limitations.
+All planned assessment deliverables prepared at bounded research depth. Explicit open limitations include current exact staffing and affiliations, private CI/release approval, daily artifact version, complete security scan, exhaustive semantic diff and historical response timelines, and workload validation. No assumption is made that these unknowns are resolved. No later activity, experiment, implementation, new repo or upstream submission authorized.
 
-## Increment 3 — security, adoption and production risk
-
-- Microsoft published major production adoption cases (Azure App Service and Microsoft AI); Aspire integration and NuGet adoption are positive ecosystem indicators.
-- Two historical denial-of-service advisories resulted in published patches; no complete security audit performed.
-- Git compare: main 140 ahead, 2 behind 2.3.0; selected merged fixes include body limit reload, timeout classification and TLS defensive checks.
-- 26 open issues labeled bugs, 18 older than two years; workload impact not yet validated.
-- See [sustainability assessment](sustainability-assessment.md) and [development activity](development-activity.md).
-
-## Remaining work
-
-Detailed commit classification, deeper maintainer/role validation, representative response analysis and historical cohort comparison, release roadmap verification, production risk review, preliminary contribution prioritization, multidisciplinary review and owner acceptance. No implementation, upstream submissions or later research activity is authorized.
+Owner acceptance required before marking Activity 1 complete. Recommended next activity after acceptance and separate approval: Activity 2 — Source code architecture and extension points. Activity 3 may investigate the shortlisted candidates, without duplication or implementation until separately approved.

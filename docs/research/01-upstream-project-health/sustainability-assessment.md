@@ -81,3 +81,46 @@ Reports are selected by engineering relevance, not random sample. No issue repro
 ### Operational implication
 
 Use a supported release/runtime, extension-first design, version pinning, dependency inventory and vulnerability monitoring, regression/load/failure test gates, deployment rollback, and a documented escalation/contingency plan. Evaluate source-build capability as a contingency only; do not adopt daily builds or a permanent fork by default. Microsoft internal adoption does not transfer its operational support to external users. No implementation, tests or production deployment approved.
+
+## Final multidisciplinary challenge and assessment
+
+This is an analytical review through nine engineering perspectives, not a meeting or independent approval by human experts.
+
+| Perspective | Challenge | Disposition / next condition |
+| --- | --- | --- |
+| Architecture | Could maturity explain fewer changes? | Yes, but 644-day release gap and actual main-only fixes remain independent concerns. Extension-first approach; verify supported seams in Activity 2. |
+| .NET engineering | Does old target framework imply unsupported app? | No; distinguish TFM from runtime servicing. Validate 2.3 with serviced .NET 10; test migration to 3.0 separately. |
+| Open-source maintenance | Is one CODEOWNER equivalent to abandonment? | No; observed other reviewers, community merges and explicit maintenance intent. Continuity and release authority remain uncertain. |
+| Networking | Are all reported defects genuine? | No; selected source patterns corroborated, many reports may be environmental. Validate protocols, cancellation, and connection lifecycle. |
+| Infrastructure | Does functioning CI guarantee publish readiness? | No; GitHub checks and pipeline definitions are evidence, private approval/build history absent. Verify build provenance and rollback. |
+| Kubernetes | Does core maturity imply controller maturity? | No; controller watch and certificate issues warrant separate evaluation. |
+| SRE / operations | Can we rely on upstream during incidents? | No 24/7 SLA; internal operational ownership, isolation, telemetry, failover and recovery gates required. |
+| Security | Does no known 2.3 advisory mean safe? | No; scan resolved dependencies, host and images; monitor YARP and runtime; own emergency patch decision. |
+| Performance | Can Microsoft scale claims predict our workloads? | No; historical case studies demonstrate feasibility, not independent throughput/latency guarantees. Benchmark realistic workload and failure conditions. |
+
+### Alternatives considered
+
+1. Stop investment: limits dependency risk but discards a mature .NET-native foundation and documented extensibility; evidence does not support abandonment.
+2. Use unmodified stable library plus extensions (preferred conditional direction): independent innovation with lower upstream maintenance burden; validate extension capabilities and version-specific behavior.
+3. Follow main/nightly as default: faster access to fixes but explicitly unsupported daily builds and compatibility/release risk; not recommended for production by default.
+4. Maintain permanent fork now: full control but ongoing security, merge and release burden; premature.
+5. Evaluate source-build or migration fallback only if a material unresolved risk arises: proportionate contingency; feasibility untested.
+
+![Extension-first strategy](assets/extension-first-investment.svg)
+
+### Contingency and go/no-go conditions
+
+| Trigger | Proposed response |
+| --- | --- |
+| Normal maintenance / acceptable behavior | Pin supported release and runtime; monitor upstream; own deployment and regression gates |
+| Required feature deprioritized | Prefer public extension; discuss upstream if shared benefit |
+| Material unreleased correctness fix | Assess impact, seek guidance, consider temporary patch or alternative architecture |
+| Applicable security vulnerability without timely supported fix | Escalate, mitigate exposure, evaluate isolated patch or replacement under approved incident policy |
+| Sustained loss of review/release capacity or abandonment | Reassess cost and ability to maintain fork vs migrate |
+| Failure to meet workload correctness, security, capacity or recovery criteria | Do not authorize production deployment until mitigated or select alternative |
+
+No arbitrary monitoring threshold or calendar SLA is imposed without owner approval. A material fix/security need or evidence of reduced support should trigger a new risk review. Proposed later validation: pin YARP/runtime/dependencies, SBOM and dependency audit, source-build contingency, body streaming and cancellation, health/failover, admission isolation, dynamic configuration, multi-instance/partition behavior, load/latency and fault injection, rollback and incident response. Experiments and architecture choices require later approval.
+
+### Final finding
+
+Actively maintained, mature core, selective meaningful development, reduced public throughput and release predictability, concentrated review ownership. Positive ecosystem and historic Microsoft usage evidence does not establish future internal investment. Recommend continuing research and extension-oriented investment conditionally, not unconditional production authorization.

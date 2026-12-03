@@ -29,3 +29,19 @@ YARP runtime compatibility and Microsoft runtime servicing are separate. .NET 10
 ## Increment 3 — package and runtime baseline
 
 [NuGet package listing](https://www.nuget.org/packages/Yarp.ReverseProxy/2.3.0) retrieved 2026-12-03 lists 2.3.0 (2025-02-27) as latest in the visible version table. No newer public release observed. Daily feed availability not independently tested. [Microsoft .NET lifecycle](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core) identifies .NET 10 and 11 as active and 8/9 as ended 2026-11-10. .NET 10 LTS is proposed for future validation, not an approved platform decision. Package target frameworks and runtime servicing are distinct.
+
+## Final roadmap and delivery verification
+
+[Milestone 29 — YARP 3.0](https://github.com/dotnet/yarp/milestone/29), as of 2026-12-03: 3 open issues, 1 open PR, 12 closed issues, 68 closed PRs. 80/84 closed (95.2%); no due date. GitHub milestone metadata in search responses agrees with totals; older cached public HTML showed 7 open and is superseded by this snapshot. Open items [2821](https://github.com/dotnet/yarp/issues/2821), [2997](https://github.com/dotnet/yarp/issues/2997), [3060](https://github.com/dotnet/yarp/issues/3060), [3073](https://github.com/dotnet/yarp/pull/3073) (last two linked). Milestone closure is not readiness or release timing.
+
+![Milestone](assets/yarp-3-milestone.svg)
+
+All 23 visible branches checked; release/1.0 through release/2.3 and release/latest exist, but no public release/3.0 branch observed. Main remains 3.0.0-preview.1; ReleaseTFMs net10.0; note Versions.props still specifies YarpNugetVersion=2.3.0 for container app dependencies. Distinguish container artifacts from library builds; a main commit does not automatically imply a particular container includes it. [Release guide](https://github.com/dotnet/yarp/blob/6ec4b30efe64088fc6861da0f27e5e69addc8221/docs/operations/Release.md), [branching guide](https://github.com/dotnet/yarp/blob/6ec4b30efe64088fc6861da0f27e5e69addc8221/docs/operations/Branching.md), and [daily builds](https://github.com/dotnet/yarp/blob/6ec4b30efe64088fc6861da0f27e5e69addc8221/docs/DailyBuilds.md) inspected. Release flow requires successful build selection, validation, manual approval, publishing, tagging and release notes; no execution schedule or approver roster verified.
+
+![Release process](assets/release-process.svg)
+
+Daily packages explicitly unsupported for production. Public daily feed service index accessible; package version endpoint inaccessible. Actual latest nightly package version remains unverified. NuGet public gallery refreshed and confirms 2.3.0 and latest visible prerelease 2.2.0-preview.1.24266.1. Current supported .NET host candidates 10 LTS and 11 STS; actual app compatibility not tested. Official Aspire docs default to a nightly YARP container tag; do not equate integration with production support for that tag.
+
+### CI evidence
+
+Latest 30 GitHub Actions runs on December 3: 28 success, 2 action_required (container-logging PR branch). Both Dockerfiles Build and Markdownlint ran; no complete Azure pipeline execution history or aggregate unit/functional test results accessible. PR files show regression tests added for selected changes. This is evidence of CI activity and test maintenance, not proof that every change passed all tests. Public [Actions](https://github.com/dotnet/yarp/actions) and [PR pipeline](https://github.com/dotnet/yarp/blob/6ec4b30efe64088fc6861da0f27e5e69addc8221/azure-pipelines-pr.yml).

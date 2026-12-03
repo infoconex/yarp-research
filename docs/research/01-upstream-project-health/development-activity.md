@@ -62,3 +62,30 @@ Illustrative limits only; effective request size depends on other server and app
 ![Timeout classification](assets/timeout-classification.svg)
 
 An issue open for ~two years before merge is evidence of a long individual resolution interval, not a project-wide average. No newer GA containing the fix observed.
+
+## Final semantic classification (bounded)
+
+All 287 commit subjects retrieved in five paginated requests over the same complete UTC annual periods; counts 112/117/58, unique SHAs within each period. Every commit assigned one primary category; [full data](data/commit-classification.csv). Subject-based manual classification, not line-by-line diff analysis. The 2024 backport subject lacks sufficient context and is classified uncertain. Copilot commits assigned according to change purpose, not automatically grouped as dependency updates. One human-authored Maestro merge categorized as dependency integration, avoiding interpreting it as product development.
+
+| Purpose | 2023–24 | 2024–25 | 2025–26 |
+| --- | ---: | ---: | ---: |
+| Core feature | 2 | 2 | 3 |
+| Core correctness/robustness (incl. schema, logging and defensive code) | 12 | 10 | 4 |
+| Performance | 2 | 1 | 0 |
+| Container/Kubernetes component changes | 2 | 8 | 5 |
+| Automated dependency | 54 | 51 | 29 |
+| Dependency integration merge | 0 | 0 | 1 |
+| Other dependency/framework | 5 | 6 | 2 |
+| Build/test/security tooling | 11 | 24 | 12 |
+| Documentation | 16 | 10 | 1 |
+| Governance/release | 7 | 5 | 1 |
+| Uncertain | 1 | 0 | 0 |
+| Total | 112 | 117 | 58 |
+
+![Commit purpose](assets/commit-purpose.svg)
+
+Product-oriented (first four categories) 18/21/12, down 42.9% latest year over year; core engineering 16/13/7, down 46.2%. This is a coarse proxy, not engineering hours, unique changes or business value. Defensive TLS checks not classified as confirmed CVEs. CodeQL suppression and security tooling are not necessarily defect fixes.
+
+### Compatibility
+
+The main branch framework target changes will require newer consumers; 2.3.0's package includes net6/7/8 assets and NuGet computes net10 compatibility. [IProbingRequestFactory](https://github.com/dotnet/yarp/blob/6ec4b30efe64088fc6861da0f27e5e69addc8221/src/ReverseProxy/Health/IProbingRequestFactory.cs) retains synchronous CreateRequest and adds a default CreateRequestAsync implementation calling it. This is more precise than assuming PR 2985 breaks all implementations; compatibility must still be tested. Release 2.2 notes explicitly document earlier breaking changes; maintain version-specific API and configuration tests. No production upgrade approval.
