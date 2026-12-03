@@ -1,6 +1,6 @@
 # Activity 6B — Traffic management and admission control
 
-**Status: Ready for owner acceptance of bounded research; not accepted or closed.** Assessment 2026-12-03. Research only; no tests, code, deployment, or production architecture approval.
+**Status: Complete — owner accepted and formally closed 2026-12-03.** Assessment 2026-12-03. Research only; no tests, code, deployment, or production architecture approval.
 
 ## Executive disposition
 
@@ -33,7 +33,18 @@ Prefer ASP.NET Core process-local rate and concurrency controls with YARP config
 - [x] Stable and development YARP revisions resolved; latest GA and current upstream HEAD refreshed.
 - [x] Capability and policy comparison, lifecycle and partition diagrams, failure semantics, risks, validation proposals and handoffs documented.
 - [x] Source and selected upstream test assertions inspected; ecosystem source sampled; no empirical claims.
-- [ ] Owner accepts exact committed bounded assessment and limitations.
-- [ ] Separate future approval for experiment specifications/execution, product adoption, architecture, implementation or upstream submission.
+- [x] Owner accepts exact committed bounded assessment and limitations.
+- Separate approval remains required for experiment specifications/execution, product adoption, architecture, implementation or upstream submission; not authorized by this closure.
 
 No integration dependency beyond accepted A1–4. A6A/6C, 7A/7B and 8B will reconcile their own findings. No concurrent preliminary findings consumed. See evidence for limitations. Central coordination owns shared status.
+
+## Owner acceptance and formal closure
+
+- **Decision date:** 2026-12-03.
+- **Accepted assessment revision:** [cd6a0be1d1bca8f7f56a3b59f3502a3a1600f7f9](https://github.com/infoconex/yarp-research/commit/cd6a0be1d1bca8f7f56a3b59f3502a3a1600f7f9).
+- **Disposition:** Owner explicitly approved the final Activity 6B assessment, recommendations and documented limitations; bounded research is complete and formally closed.
+- **Scope:** Process-local admission and independent processing pools as the preferred starting point; distributed coordination only where justified by demonstrated requirements. Acceptance is of the research recommendations, not a production architecture or product selection.
+- **Limitations retained:** Source and selected test assertion inspection only; no experiments executed. Some predecessor documents reviewed in excerpts, external links not exhaustively audited, SVGs structurally checked but not independently rendered, and analytical multidisciplinary review is not independent human review. Proposed validation requirements and unresolved risks remain as documented.
+- **Authorization boundary:** No experiments, implementation, subsequent activity initiation, upstream submission or production commitment authorized. Shared status reconciliation remains with central coordination.
+
+Closure records acceptance only; the other nine assessment artifacts remain unchanged from the accepted revision.
