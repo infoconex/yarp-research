@@ -14,3 +14,7 @@
 "certificate/time/local DNS","regional/shared","expiry/skew","TLS/lease/auth loss","local trust/time; expire safely","design"
 "drain","region","premature stop","streams aborted","verify actual active work","E7"
 "retry","cross-layer","amplification","survivor overload","budget and semantics","E3 E4"
+"replica allocation","region/instance generation","rolling surge or stale instance","aggregate quota overshoot","include all live generations; transfer only safe rights","6B 7A"
+"configuration receipt","instance boot/revision","wrapper mismatch or partial apply","false activation","correlate publisher hash and observed effective values","5 6C"
+"credential generation","instance/connection","rotation or stale pool","old identity persists","verify handshake and revoke/fence as required","6C"
+"physical placement","node/cluster/datacenter","correlated host/control failure","nominal regions or pools coupled","inventory actual topology; preprovision reserve","7A"

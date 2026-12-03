@@ -44,3 +44,7 @@ Public documentation/search excerpts retrieved 2026-12-03. Pattern evidence, not
 | E8 | [Disaster recovery](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/disaster-recovery), [reliability metrics](https://learn.microsoft.com/en-us/azure/well-architected/reliability/metrics) | RTO/RPO and workload SLO |
 
 Method: source and accepted research inspection; trace failure dependencies; compare synthetic equal workloads and qualitative tradeoffs. No builds, tests, measurements, human peer review, security audit, exhaustive cloud comparison or provider SLA claims. Directly reread selected source files in both baselines; other source/test details inherited from accepted research. SVG structure and relative paths checked programmatically; no independent SVG rendering or exhaustive link audit.
+
+## Integrated baseline
+
+Accepted 5, 6A–6C and 7A evidence and exact closure/assessment revisions are indexed in [integration-and-handoffs.md](integration-and-handoffs.md). Initial upstream verification retained; no new runtime or product behavior asserted. The accepted findings are source/documentary and limitations remain. 
