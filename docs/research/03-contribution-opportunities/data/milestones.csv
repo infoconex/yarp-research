@@ -1,5 +1,6 @@
-query,count,incomplete,milestone_title,due_on,open_items,closed_items
-"is:issue is:open milestone:""3.0""","0","false","","","",""
-"is:issue is:closed milestone:""3.0""","0","false","","","",""
-"is:pr is:open milestone:""3.0""","0","false","","","",""
-"is:pr is:merged milestone:""3.0""","0","false","","","",""
+milestone_number,title,observed_open,observed_closed,due_on,evidence
+"29","YARP 3.0","4","80","","3 open issues + 1 open PR; 12 closed issues + 68 closed PRs, search reconciled"
+"1","Backlog","147","60","","open issue metadata"
+"30","Container Milestone 1","1","0","","open issue metadata"
+"25","YARP 3.x","9","0","","open issue metadata"
+"24","v.Next","9","1","","open issue metadata"

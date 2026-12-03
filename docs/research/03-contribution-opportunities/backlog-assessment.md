@@ -54,7 +54,7 @@ Every issue title screened with ordered regex rules; first match wins, not a sem
 
 ## Milestones and releases
 
-Direct milestones endpoint rejected by connector; search fallback captured in [milestones.csv](data/milestones.csv). Queries: is:issue is:open milestone:"3.0": 0; is:issue is:closed milestone:"3.0": 0; is:pr is:open milestone:"3.0": 0; is:pr is:merged milestone:"3.0": 0. Not a complete milestone inventory. Stable 2.3.0 remains newest listed GitHub release (2025-02-27); no newer release in top ten returned. Distinguish merged source from release availability.
+Direct milestones endpoint rejected. Initial shorthand search "3.0" returned zero because exact milestone title is "YARP 3.0"; corrected using issue/PR metadata and exact-title searches (incomplete_results=false). Milestone #29 has 4 open (3 issues: #3060, #2997, #2821; 1 PR: #3073) and 80 closed (12 issues, 68 PRs, not all necessarily merged); no due date. Five distinct milestone records observed across open issues/PRs: YARP 3.0, Backlog, Container Milestone 1, YARP 3.x, v.Next. See [milestones.csv](data/milestones.csv). Not complete historical milestone inventory. Stable 2.3.0 remains newest listed GitHub release (2025-02-27). Distinguish merged source from release availability.
 
 ## Datasets
 
@@ -63,3 +63,7 @@ Direct milestones endpoint rejected by connector; search fallback captured in [m
 - [Milestone query results](data/milestones.csv)
 
 Source: [open issue collection](https://api.github.com/repos/dotnet/yarp/issues?state=open&per_page=100), [open PR collection](https://api.github.com/repos/dotnet/yarp/pulls?state=open&per_page=100), [labels](https://api.github.com/repos/dotnet/yarp/labels), [search](https://github.com/dotnet/yarp/issues?q=is%3Aissue+is%3Aopen). Live pagination is not transactional; reconcile counts, do not infer historical transitions. No experiments.
+
+## Detailed screening
+
+All titles and labels inventoried; all 26 bug-labeled report body excerpts inspected; selected related issue bodies/comments examined. [Additional opportunities](candidates/additional-opportunities.md) accounts for all 26 bug-labeled reports and other priority areas. No claim of complete semantic review of 185 full comment threads. [PR assessment](pull-request-assessment.md) covers all 10 open PRs. [Contribution register](opportunity-register.md) is qualitative, separate from title categories.
