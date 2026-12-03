@@ -36,3 +36,7 @@ No independent runtime instrumentation, build, benchmark, failure injection, dep
 ## Governance
 
 Owner approved research and artifact structure, not product implementation, upstream submission or future activities. Final assessment ready for bounded owner review, acceptance pending. Preserve current scope and disclose limits.
+
+## Final reconciliation and diagram clarification
+
+Read the committed Activity 2 README and the parallel Activity 3/4 summaries at b7cb7b9c503d2ad98cf8c058cdaa3d85332884e7; no cross-activity blocker. Clarified standalone SVG branching, arrows and state boundaries to avoid representing alternative outcomes as sequential steps. The diagrams are source-derived illustrations, not timed traces. File scope and inventory are verified from committed Git trees and comparison results. No independent graphical rendering performed.
