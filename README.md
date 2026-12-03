@@ -40,7 +40,7 @@ Where practical, improvements that benefit the broader community should be contr
 
 ## Project status
 
-Activities 1–4 are complete, owner-accepted and formally closed as of 2026-12-03. Activities 5–8 remain planned and unstarted, subject to separate authorization. The individual activity closure records govern accepted findings and limitations. This repository does not yet provide a production-ready proxy or management interface.
+Activities 1–4 are complete, owner-accepted and formally closed as of 2026-12-03. The refined remaining workstreams are approved as of 2026-12-03; seven first-wave research/planning chats are authorized to launch and unstarted. Experiment execution, architectural commitments, implementation, upstream submissions and formal acceptance remain separate gates. The individual activity closure records govern accepted findings and limitations. This repository does not yet provide a production-ready proxy or management interface.
 
 ## Research documentation
 
@@ -49,6 +49,7 @@ Activities 1–4 are complete, owner-accepted and formally closed as of 2026-12-
 - [Activity 2 — Source code architecture and extension points](docs/research/02-source-code-architecture/README.md)
 - [Activity 3 — Open issues, pull requests and contribution opportunities](docs/research/03-contribution-opportunities/README.md)
 - [Activity 4 — Existing YARP ecosystem and extensions](docs/research/04-ecosystem-research/README.md)
+- [Research coordination and execution prompts](docs/coordination/README.md)
 - [Visualization guidelines](docs/visualization-guidelines.md)
 
 ## Resources

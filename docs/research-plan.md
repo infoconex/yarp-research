@@ -23,11 +23,11 @@ This is a living research plan for an independent, vendor-neutral and industry-i
 | 7 | Enterprise reliability and deployment architectures | Evaluate scalable, secure, resilient deployment designs, including resource isolation, overload protection and geographic redundancy. | Planned |
 | 8 | Prototypes, experiments and validation | Test critical assumptions with reproducible experiments, benchmarks, failure injection and measurable acceptance criteria. | Planned |
 
-The sequence is provisional and may be refined as evidence emerges. Activity 1 includes a preliminary review of issues and pull requests; activity 3 is a deeper investigation of selected contribution opportunities. Approval of this plan does not authorize subsequent activities, product development or upstream submissions.
+Parent activities are retained. On 2026-12-03 the owner approved the refined workstreams, parallel execution strategy and autonomous bounded research authorization below. Launch first-wave prompts independently. Experimental execution, implementation, architectural commitments, upstream submissions and formal acceptance retain separate approval gates.
 
 ## Accepted activity baselines
 
-Reconciled against the individual owner acceptance records and closure commits on 2026-12-03. The status of Activities 1–4 is complete; limitations, unresolved risks and experiment proposals remain open as documented. Activities 5–8 retain their approved scope and require separate authorization.
+Reconciled against the individual owner acceptance records and closure commits on 2026-12-03. The status of Activities 1–4 is complete; limitations, unresolved risks and experiment proposals remain open as documented. Activities 5–8 retain their parent objectives; the approved refinement below governs workstream scope and gates.
 
 | Activity | Closure record | Closure commit |
 | --- | --- | --- |
@@ -122,7 +122,7 @@ Present findings, evidence, risks, limitations and recommendations for review. P
 
 ## Scope of subsequent activities
 
-The following scopes are provisional; each activity requires separate approval before execution.
+Activities 2–4 below describe accepted historical scope. Activities 5–8 retain these parent objectives; the approved workstream refinement governs execution.
 
 ### Activity 2 — Source code architecture and extension points
 
@@ -152,6 +152,26 @@ Compare Windows and Linux containers, Kubernetes, Azure Local, hybrid cloud and 
 
 Define hypotheses, configurations, workloads, acceptance criteria and reproducible procedures for approved experiments. Test streaming, routing, overload protection, isolation, performance and failure scenarios where relevant. Record results and limitations, distinguishing laboratory findings from production readiness.
 
+## Approved remaining workstreams
+
+Owner approval recorded 2026-12-03. See [coordination index](coordination/README.md), [dependencies](coordination/dependency-matrix.md), [rules](coordination/coordination-rules.md) and [consolidation](coordination/consolidation.md). The seven first-wave research/planning chats are authorized within bounded scope when launched; 7A and 7B have later reconciliation gates. 8A.1 and 8A.2 may run independently only after explicit experiment approval. 8B follows accepted 5–7 and does not depend on unrelated upstream experiments. 8C packages require separate approved specifications and execution authorization. Owner acceptance is never inferred. Shared status is reconciled by coordination.
+
+| Workstream | Scope | Status |
+|---|---|---|
+| 5 | [Management interface feasibility](coordination/prompts/5.md) | Authorized to launch — unstarted |
+| 6A | [Protocols, routing and streaming](coordination/prompts/6a.md) | Authorized to launch — unstarted |
+| 6B | [Traffic management and admission](coordination/prompts/6b.md) | Authorized to launch — unstarted |
+| 6C | [Runtime configuration and operations](coordination/prompts/6c.md) | Authorized to launch — unstarted |
+| 7A | [Deployment foundations](coordination/prompts/7a.md) | Authorized to launch — unstarted |
+| 7B | [Enterprise reliability and geographic architecture](coordination/prompts/7b.md) | Authorized to launch — unstarted |
+| 8A | [Upstream validation planning](coordination/prompts/8a.md) | Authorized to launch — unstarted |
+| 8A.1 | [Passive health validation execution](coordination/prompts/8a-1.md) | Conditional — unstarted |
+| 8A.2 | [Cluster reassignment validation execution](coordination/prompts/8a-2.md) | Conditional — unstarted |
+| 8B | [Enterprise experiment design](coordination/prompts/8b.md) | Conditional — unstarted |
+| 8C.1 | [Streaming and classification experiments](coordination/prompts/8c-1.md) | Conditional — unstarted |
+| 8C.2 | [Admission and isolation experiments](coordination/prompts/8c-2.md) | Conditional — unstarted |
+| 8C.3 | [Configuration, health and recovery experiments](coordination/prompts/8c-3.md) | Conditional — unstarted |
+
 ## Research standards and governance
 
 - Prioritize official documentation, source code, tests, releases, GitHub data and maintainer discussions.
@@ -161,7 +181,7 @@ Define hypotheses, configurations, workloads, acceptance criteria and reproducib
 - Favor simplicity, failure isolation, graceful degradation, recovery and minimal distributed complexity. Evaluate alternatives and trade-offs.
 - Use clear technical diagrams and charts where they improve understanding.
 - Keep public research vendor-neutral and industry-independent. Do not publish confidential information, proprietary architecture or private business context.
-- Verify repository state before changes. Obtain owner approval for significant decisions, new repository structures, subsequent research activities, experiments, implementation and upstream contributions.
+- Verify repository state before changes. Obtain owner approval for material scope changes, new repositories, experiments, implementation, architectural commitments, upstream contributions and formal acceptance. Apply routine in-scope recommendations autonomously under the approved workstream authorization.
 - Maintain this plan as a living document. Update activity status and scope as approved decisions and verified findings warrant.
 
 See [visualization guidelines](visualization-guidelines.md) for project-wide report and graphic conventions.
