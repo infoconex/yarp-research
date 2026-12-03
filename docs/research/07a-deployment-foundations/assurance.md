@@ -52,3 +52,5 @@ At pre-write HEAD cd6a0be1d1bca8f7f56a3b59f3502a3a1600f7f9, 6A–6C README paths
 - [ ] Owner formal acceptance after integration; no closure now.
 
 Limitations: rolling live docs are date-stamped but not all archived; contradictory runtime patch and older platform tables noted; exact registry manifests, actual runtime support pairing, node SKU and CNI combination, cost rates, physical hardware and workload distributions not verified. Source links selected not exhaustive ABI or security review. SVG construction checked for explicit colors, bounds and self-contained labels; no visual rendering or external link crawler available in this connector workflow. Shared documents untouched. No architecture, software, experiment or upstream submission approved by this assessment.
+
+Dependency status rechecked at 6bae20f2ad622de32c90f89b0d5a70b72aca8bb5; see README for exact snapshot and blobs. No accepted 6A–6C closure established. No preliminary results adopted as binding requirements.
