@@ -1,6 +1,6 @@
 # Activity 4 — Existing YARP Ecosystem and Extensions
 
-**Status: Research complete at bounded screening depth — awaiting final owner acceptance.** 2026-12-03. Owner approved proposed methodology and artifact structure ("Use all your recommendations") and continuation through authorized research. No adoption or production authorization. Upstream [main baseline](https://github.com/dotnet/yarp/tree/6ec4b30efe64088fc6861da0f27e5e69addc8221); stable YARP 2.3.0; Activity 1 closure d381a24b9526a84fb214ee0521f0366f91697c4f.
+**Status: Complete — owner accepted and formally closed 2026-12-03.** 2026-12-03. Owner approved proposed methodology and artifact structure ("Use all your recommendations") and continuation through authorized research. No adoption or production authorization. Upstream [main baseline](https://github.com/dotnet/yarp/tree/6ec4b30efe64088fc6861da0f27e5e69addc8221); stable YARP 2.3.0; Activity 1 closure d381a24b9526a84fb214ee0521f0366f91697c4f.
 
 ## Executive summary
 
@@ -33,4 +33,17 @@ Structured [inventory](data/ecosystem-inventory.csv), [discovery log](data/disco
 
 ## Acceptance gate
 
-All approved artifact categories addressed, not an exhaustive census or security audit. Runtime compatibility, exact release-to-source mapping for some packages, deep component maintenance, license questions, full dependency review, and independent experiments remain unresolved. No independent tests or human expert review. No software installed or executed; no external repo changes. All writes restricted to this activity. Owner acceptance is required before recording formal closure; no Activity 5–8 work authorized here.
+All approved artifact categories addressed, not an exhaustive census or security audit. Runtime compatibility, exact release-to-source mapping for some packages, deep component maintenance, license questions, full dependency review, and independent experiments remain unresolved. No independent tests or human expert review. No software installed or executed; no external repo changes. All writes restricted to this activity. Owner acceptance is recorded below; no Activity 5–8 work authorized here.
+
+## Owner acceptance and formal closure
+
+- **Decision date:** 2026-12-03.
+- **Accepted assessment revision:** [cd8cc294c9c5859ff6e14df075670421c8ff7a8f](https://github.com/infoconex/yarp-research/commit/cd8cc294c9c5859ff6e14df075670421c8ff7a8f).
+- **Disposition:** Approved and formally closed, including the ecosystem assessment, recommendations and documented limitations.
+- **Scope:** Bounded ecosystem research and comparative source screening only. Acceptance does not establish production readiness, approve adoption, or resolve the documented licensing, compatibility, maintenance, security and validation limitations.
+
+Owner instruction:
+
+> I approve the final Activity 4 ecosystem assessment, recommendations and documented limitations. Record acceptance, commit and verify formal closure within the Activity 4 directory only. Do not initiate subsequent activities or implementation.
+
+All accepted research artifacts remain preserved at the assessment revision. Historical pending-acceptance wording in supporting reports describes their preparation state; this README is the controlling closure record. No experiments, installation, implementation, upstream submissions, or subsequent activities are authorized or initiated by this closure. Shared status files and other activity directories remain unchanged.
