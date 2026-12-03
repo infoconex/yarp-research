@@ -1,0 +1,30 @@
+# Activity 1 — Upstream project health and sustainability
+
+**Status:** In progress; preliminary findings recorded 2026-12-03. Artifact structure and visualization approach approved. Final assessment not accepted.
+
+YARP is actively maintained, but the initial evidence indicates a substantial decline in public development activity and an extended release interval. Continuing research is reasonable; unconditional long-term production adoption is not yet justified.
+
+![Preliminary sustainability summary](assets/sustainability-summary.svg)
+
+## Key observations
+
+- Latest published GitHub GA: YARP 2.3.0, 2025-02-27 (644 calendar days before assessment).
+- Main is configured for 3.0.0-preview.1 development; no committed next-release date established.
+- Latest 12 complete months: 58 commits versus 117 in the preceding period; other-author commits 24 versus 65.
+- Official support policy identifies 2.3 as supported; public support is not a 24/7 SLA.
+- 152 of 185 open issues predate December 2024; severity and disposition are not established by age.
+
+## Report
+
+- [Baseline](baseline.md)
+- [Development activity](development-activity.md)
+- [Community and maintainers](community-and-maintainers.md)
+- [Sustainability assessment](sustainability-assessment.md)
+- [Risk register](risk-register.md)
+- [Contribution opportunities](contribution-opportunities.md)
+- [Evidence, methods and limitations](evidence.md)
+- [Research plan](../../research-plan.md)
+
+## Remaining work
+
+Detailed commit classification, contributor concentration and role validation, issue/PR trends and response/resolution/merge measurements, release roadmap verification, production risk review, preliminary contribution prioritization, multidisciplinary review and owner acceptance. No implementation, upstream submissions or later research activity is authorized.

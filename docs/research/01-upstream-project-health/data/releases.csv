@@ -1,0 +1,6 @@
+tag,published_date_utc,prerelease,scope
+v2.0.0,2023-02-14,false,prior comparison baseline
+v2.1.0,2023-11-17,false,prior comparison baseline
+v2.2.0-preview1,2024-05-17,true,analysis window
+v2.2.0,2024-09-03,false,analysis window
+v2.3.0,2025-02-27,false,analysis window

@@ -42,6 +42,12 @@ Where practical, improvements that benefit the broader community should be contr
 
 Early-stage research and exploration. This repository does not yet provide a production-ready proxy or management interface.
 
+## Research documentation
+
+- [Research plan](docs/research-plan.md)
+- [Activity 1 — Upstream project health and sustainability](docs/research/01-upstream-project-health/README.md)
+- [Visualization guidelines](docs/visualization-guidelines.md)
+
 ## Resources
 
 - [YARP upstream repository](https://github.com/dotnet/yarp)

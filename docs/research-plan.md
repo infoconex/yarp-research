@@ -14,7 +14,7 @@ This is a living research plan for an independent, vendor-neutral and industry-i
 
 | # | Activity | Objective | Status |
 | --- | --- | --- | --- |
-| 1 | Upstream project health and sustainability | Assess maintenance, support, development direction, community engagement and long-term viability. | Approved — not started |
+| 1 | Upstream project health and sustainability | Assess maintenance, support, development direction, community engagement and long-term viability. | In progress — preliminary baseline recorded |
 | 2 | Source code architecture and extension points | Understand the request pipeline, configuration model, implementation, tests and supported customization mechanisms. | Planned |
 | 3 | Open issues, pull requests and contribution opportunities | Investigate unresolved defects, proposed features and practical upstream contributions in depth. | Planned |
 | 4 | Existing YARP ecosystem and extensions | Identify existing libraries, tools, integrations and management solutions; assess compatibility, maintenance and gaps. | Planned |
@@ -27,7 +27,7 @@ The sequence is provisional and may be refined as evidence emerges. Activity 1 i
 
 ## Activity 1 — Upstream project health and sustainability
 
-**Status:** Approved; assessment not yet started.
+**Status:** In progress; preliminary baseline recorded 2026-12-03. See [Activity 1 assessment](research/01-upstream-project-health/README.md). Final owner acceptance pending.
 
 ### Objective
 
@@ -150,3 +150,5 @@ Define hypotheses, configurations, workloads, acceptance criteria and reproducib
 - Keep public research vendor-neutral and industry-independent. Do not publish confidential information, proprietary architecture or private business context.
 - Verify repository state before changes. Obtain owner approval for significant decisions, new repository structures, subsequent research activities, experiments, implementation and upstream contributions.
 - Maintain this plan as a living document. Update activity status and scope as approved decisions and verified findings warrant.
+
+See [visualization guidelines](visualization-guidelines.md) for project-wide report and graphic conventions.
