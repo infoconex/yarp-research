@@ -1,6 +1,6 @@
 # Shared Docker Research Lab Foundation
 
-**Implementation authorized 2026-12-03; local infrastructure smoke NOT RUN; owner acceptance pending.** Both 8A.1 and 8A.2 are suspended, open, and all experimental assertions remain NOT RUN. This directory is centrally owned; it is not an experiment harness. The approved planning revision f10f04cc715b5a4b0db77db598da924c522473db and both experiment directories remain unchanged. See [requirements and amendment gates](requirements.md).
+**Foundation complete — locally validated and formally owner-accepted 2026-12-03 at implementation revision d6d8009ea0df6bb2181803958daffc53ae691f5a.** See [formal acceptance](acceptance.md) and [sanitized validation record](evidence/20261203T234115779Z.md). Both 8A.1 and 8A.2 are suspended, open, and all experimental assertions remain NOT RUN. This directory is centrally owned; it is not an experiment harness. The approved planning revision f10f04cc715b5a4b0db77db598da924c522473db and both experiment directories remain unchanged. See [requirements and amendment gates](requirements.md).
 
 ## Local smoke — Windows Docker Desktop (PowerShell)
 
