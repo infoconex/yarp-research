@@ -18,3 +18,21 @@ ReverseProxy.Store 3.0 preview.1 main targets .NET 10, YARP 2.3.0, PostgreSQL/EF
 SharpyProxy README explicitly early WIP. CustomProxyConfigProvider reads enabled clusters/destinations/routes from EFCore and uses change token cancellation for refresh. The inspected route mapping only assigns hosts/path/cluster, cluster mapping only destination addresses; advertised authorization, health, audit etc. not established. Project net7.0, YARP 2.0.0, PostgreSQL/EFCore 7; open issues for auth, audit, tests and Docker. Learn only.
 
 No production adoption verified for these four. Further per-capability assessment and dependencies pending.
+
+## Expanded candidate comparison
+
+![Coverage](assets/management-interface-coverage.svg)
+
+| ID | Routes | Clusters/destinations | Policies | Dynamic config | Validation/recovery | Health | Metrics/logs | Deployment/revisions | Audit | Auth | Multi-instance | Independent management plane |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| P01 | E3 | E3 | E2 | E2 | E1 | E1 | ? | E1 | ? | E2 | ? | No evidence |
+| P02 | E1 | E1 | E1 | E1 | E1 | E1 | E1 | E1 | ? | E2 partial | E1 | ? |
+| P03 | E3 | E3 | E1 | E3 | E3 | E1 | E1 | E1 | E1 | E1 | E2 | Not demonstrated |
+| P04 | E2 | E2 | ? | E2 | ? | ? | ? | ? | ? | ? | ? | ? |
+| P10 | E2 | E2 | E1 | E2 | ? | ? | E1 | ? | ? | E1 optional | ? | ? |
+| P11 | E2 | E2 | E1 | E2 | E1 | E1 DB only | E1 | E1 | E1 | E1 | ? | ? |
+| P12 | E1 | E1 | E1 | E2 | E2 confirm/revert | ? | ? | E2 | ? | E2 roles | ? | ? |
+| P13 | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| P16 | E1 | E1 | ? | E1 | ? | ? | ? | ? | ? | ? | ? | ? |
+
+E1 documented; E2 source inspected; E3 relevant tests inspected; ? unknown, not absent. E3 does not imply pass. P13 and P16 remain shallow leads. P03 provider tests cover invalid startup, change token, duplicate revision and retaining last known good on invalid update. Source shows cold start requires DB read, periodic reconciliation begins after successful subscription. Need test notification loss, database unavailable at cold start, partitions and invalid revisions. Preview 3.0.0-preview.1 published on NuGet Aug 2026; do not conflate with 2.3.0 stable. P10 storage and P11 provider concerns are detailed in catalog. P12 commit-confirm pattern warrants study, but no fleet management or independent plane proven. Basic CRUD is crowded; independent secure multi-instance administration is a hypothesis, not an established market absence.

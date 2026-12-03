@@ -1,0 +1,23 @@
+# Enterprise capability coverage
+
+![Coverage](assets/enterprise-capability-coverage.svg)
+
+| Capability | Existing option | Evidence | Gap or constraint |
+| --- | --- | --- | --- |
+| HTTP REST SOAP transport | YARP core; ASP.NET Core | E2 Activity 2 | SOAP is HTTP payload; operation routing separate; no 100 MB experiment |
+| Content-based routing / bounded body inspection | Custom middleware / direct forwarder | E2 core extension seam | No reviewed dedicated extension established; parser limits and replay |
+| Large request streaming | YARP core | E2 Activity 2 | 100 MB and slow uploads unvalidated; custom buffering can defeat streaming |
+| Local rate and concurrency limits | ASP.NET Core rate limiting | E1 documentation | Policy partitions and queue bounds; scope per process |
+| Distributed request counters | P02 Redis plugin | E2 | Request-time dependency; route/client IP; fail-open; no quota leasing |
+| Globally coordinated local budgets | Envoy RLQS adjacent | E1 | YARP equivalent not established; expiry/fallback and partitions |
+| Admission and backpressure | ASP.NET Core limiter; YARP stream copying | E1/E2 | Queue and request lifecycle distinct from byte backpressure |
+| Pool isolation | YARP clusters and independent hosts | E2 Activity 2 | Cluster handler isolation does not ensure CPU/memory isolation |
+| Health routing and failover | YARP core; P07 ingress | E1/E2 | Health-based choice not guaranteed replay or regional failover |
+| Dynamic config | P01 P03 P10 P11 P12 | E2/E3 | Durability and distributed activation differ |
+| Service discovery | P06 P07 P14 | E1/E2 | Resolver lifecycle, TTL and stale endpoints need validation |
+| Authentication and authorization | ASP.NET Core; P08 Duende BFF | E1 | Management auth distinct from downstream identity; licensing |
+| Observability | P09; OpenTelemetry; P01/P02 | E1 | Trace propagation, sensitive bodies, overhead, cardinality |
+| Kubernetes and containers | P05 P07 P14; P12 Docker | E1/E2 | Ingress vs Gateway API; image support and manifests |
+| Geographic redundancy | External traffic steering; adjacent control planes | E0 design lead | No reviewed YARP integration establishes partition-safe global routing |
+
+Activity 2 forwarding findings consumed from research revision a990b7b1430bed1d94256f19433f2d46fe2948d2 (in progress): direct forwarding uses HttpMessageInvoker, stream copy awaits reads/writes, one consumption, and body inspection before routing must preserve consumed bytes. No 100 MB throughput or retry claim. Activity 3 backlog at same revision records 185 open issues, 10 PRs; topic screen not proof of gaps. Check exact issue duplicates and later accepted findings before proposing code.

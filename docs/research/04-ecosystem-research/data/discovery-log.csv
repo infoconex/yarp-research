@@ -5,3 +5,8 @@ date,channel,query_or_source,disposition
 2026-12-03,Web,YARP management UI; gateway extensions; Redis configuration; service discovery; Kubernetes ingress; Gateway API,initial leads
 2026-12-03,GitHub,Opzet/ReverseProxy.Store,exclude older fork; canonical fanslead project assessed
 2026-12-03,GitHub,Aneiang.Yarp forks,exclude duplicate forks
+"2026-12-03","GitHub repository searches","yarp gateway management UI extensions rate limiting","first pages; unrelated robotology and forks excluded"
+"2026-12-03","NuGet reverse dependencies","ServiceDiscovery.Yarp; Yarp.ReverseProxy","top results; not exhaustive"
+"2026-12-03","candidate follow-up","YarpAdmin; ByProxy; YARP Gateway UI; NetCorePal; Carp; Swagger","source checked"
+"2026-12-03","unresolved leads","Yarp.Nacos.Extensions; FastGateway; YarpTunnelDemo; yarp-auth-proxy; AspNetCore.SpaYarp; k8s-waitroom; OpaDotNet.Extensions; extensions.yarp.grpc; Aspirant.Hosting.Yarp","E0; not counted as verified"
+"2026-12-03","exclusion","Opzet/ReverseProxy.Store; unrelated robotology/yarp; duplicate forks","canonical project retained; unrelated excluded"
