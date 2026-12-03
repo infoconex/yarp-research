@@ -23,11 +23,12 @@ def main():
     mem = read(cg / "memory.max")
     quota, period = read(cg / "cpu.max").split()
     swap = read(cg / "memory.swap.max")
-    check("8GiB-memory-limit", mem == "8589934592", mem)
-    check("4-cpu-quota", quota != "max" and int(quota) == 4 * int(period), [quota,period])
-    check("no-extra-swap", swap == "0", swap)
+    profile = json.loads(read("/opt/lab/versions.json"))["smoke"]
+    check("512MiB-memory-limit", mem == str(profile["memoryBytes"]), mem)
+    check("1-cpu-quota", quota != "max" and int(quota) == profile["cpu"] * int(period), [quota,period])
+    check("no-extra-swap", swap == str(profile["swapBytes"]), swap)
     disk = shutil.disk_usage("/work").free
-    check("25GiB-free-storage", disk >= 25*1024**3, disk)
+    check("5GiB-free-storage", disk >= profile["freeDiskBytes"], disk)
     interfaces = sorted(p.name for p in pathlib.Path("/sys/class/net").iterdir())
     check("loopback-only-interface", interfaces == ["lo"], interfaces)
     routes = read("/proc/net/route")
@@ -65,6 +66,14 @@ finally:
     result = {"scope":"infrastructure-only","utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),
               "kernel":platform.release(),"checks":checks,
               "status":"PASS" if checks and all(x["status"]=="PASS" for x in checks) else "FAIL"}
+    # Observational data only; do not infer a measured minimum from one run.
+    metrics = {}
+    for name in ("memory.peak", "memory.current", "memory.events", "cpu.stat"):
+        try:
+            metrics[name] = read("/sys/fs/cgroup/" + name)
+        except OSError:
+            metrics[name] = None
+    result["resource_observations"] = metrics
     (out/"smoke.json").write_text(json.dumps(result,indent=2)+"\n")
     with (out/"SHA256SUMS").open("w") as sums:
         for p in sorted(out.iterdir()):

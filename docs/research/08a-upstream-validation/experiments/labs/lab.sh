@@ -13,7 +13,9 @@ check(){
   local_context
   docker version; docker compose version
   read -r os arch cpu mem < <(docker info --format '{{.OSType}} {{.Architecture}} {{.NCPU}} {{.MemTotal}}')
-  [[ "$os" == linux && ( "$arch" == x86_64 || "$arch" == amd64 ) && "$cpu" -ge 4 && "$mem" -ge 8589934592 ]]
+  # Foundation engine floor, kept in sync with versions.json smoke profile.
+  [[ "$os" == linux && ( "$arch" == x86_64 || "$arch" == amd64 ) ]] || { echo 'Linux AMD64 engine required' >&2; exit 1; }
+  [[ "$cpu" -ge 2 && "$mem" -ge 2147483648 ]] || { echo "Foundation preflight needs 2 CPUs and 2 GiB usable engine RAM; observed $cpu CPUs and $mem bytes. Experiment limits are separate." >&2; exit 1; }
 }
 load(){ local_context; export LAB_BASE; LAB_BASE=$(tr -d '\r\n' < .lab-state/base-image.txt); [[ "$LAB_BASE" =~ ^ubuntu@sha256:[a-f0-9]{64}$ ]]; }
 export_evidence(){

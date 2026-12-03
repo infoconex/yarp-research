@@ -19,7 +19,10 @@ function Check {
     D compose version
     $info = (D info --format '{{json .}}' | ConvertFrom-Json)
     if ($info.OSType -ne 'linux' -or $info.Architecture -notin @('x86_64','amd64')) { throw 'Linux AMD64 Docker engine required; no emulation.' }
-    if ($info.NCPU -lt 4 -or $info.MemTotal -lt 8589934592) { throw 'Docker engine requires at least 4 CPUs and 8 GiB usable RAM; allow overhead.' }
+    $profile = (Get-Content (Join-Path $PSScriptRoot 'versions.json') -Raw | ConvertFrom-Json).smoke
+    if ($info.NCPU -lt $profile.engineMinCpu -or $info.MemTotal -lt $profile.engineMinMemoryBytes) {
+        throw "Foundation preflight requires at least $($profile.engineMinCpu) CPUs and 2 GiB usable engine RAM; observed $($info.NCPU) CPUs and $([math]::Round($info.MemTotal / 1GB, 2)) GiB. Experiment limits are separate."
+    }
     Write-Host "Engine: $($info.OSType) $($info.Architecture), $($info.NCPU) CPUs, $($info.MemTotal) bytes RAM"
 }
 function LoadBase {

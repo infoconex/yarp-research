@@ -66,5 +66,14 @@
       "inflight": 4,
       "coreAccountingInflight": 2
     }
+  },
+  "smoke": {
+    "cpu": 1,
+    "memoryBytes": 536870912,
+    "freeDiskBytes": 5368709120,
+    "engineMinCpu": 2,
+    "engineMinMemoryBytes": 2147483648,
+    "timeoutSeconds": 60,
+    "swapBytes": 0
   }
 }

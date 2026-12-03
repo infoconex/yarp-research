@@ -4,7 +4,7 @@
 
 ## Local smoke — Windows Docker Desktop (PowerShell)
 
-Use Linux containers on a native AMD64 host, local Docker Desktop context, at least 4 CPU and 8 GiB usable Docker VM memory (allocate extra for overhead, e.g. 6 CPUs and 10–12 GiB if available), and at least 25 GiB free Docker storage. Run one package at a time unless independent capacity is verified. From the research repository root with a clean working tree:
+Use Linux containers on a native AMD64 host and a local Docker Desktop context. The foundation check requires at least 2 CPUs and 2 GiB usable engine memory for the small image build and smoke; allow additional host overhead. The smoke itself is limited to 1 CPU and 512 MiB with no additional swap, and checks at least 5 GiB free Docker storage. These are conservative proposed foundation settings, not measured minima. Build and SDK provisioning are not capped by the smoke container limits. The previously approved experiment budgets (4 CPU, 8 GiB and 25 GiB free per package) are unchanged and require separate qualification/approval before resumption. Run one experiment package at a time unless independent capacity is verified. From the research repository root with a clean working tree:
 ```powershell
 git pull --ff-only
 Set-Location docs/research/08a-upstream-validation/experiments/labs
@@ -14,7 +14,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\lab.ps1 run
 ```
 Stop if any command fails. Bypass applies to that process only; inspect scripts before running. Build pulls Ubuntu 24.04 AMD64, records immutable repository digest in ignored .lab-state/base-image.txt, and installs distro dependencies using Ubuntu package repositories. Build records the resulting image ID and run refuses a changed image tag. Rebuild reuses the recorded base digest; apt package resolution can vary, so capture resulting image ID and package inventory; this is not bit-for-bit reproducible yet. Do not delete the digest lock to silently change environment. Docker Desktop resources are limits, not dedicated reservations. Disk check is free space, not quota. For the smoke, no .NET download or YARP checkout/build/restore/test is performed.
 
-Expected: exit 0 and smoke.json status PASS, 15 named checks including OS/architecture, user, capabilities, no-new-privileges, UTC, CPU/memory/swap, free storage, loopback-only interface, no IPv4 default route, local ephemeral HTTP, completion and durable evidence (actual checklist in script). No outbound runtime connection, public port, Docker socket or bind mount. A failed or timed-out run must remain failed; evidence is exported before cleanup when available. Do not claim a pass based on container creation alone.
+Expected: exit 0 and smoke.json status PASS, 15 named checks including OS/architecture, user, capabilities, no-new-privileges, UTC, CPU/memory/swap, free storage, loopback-only interface, no IPv4 default route, local ephemeral HTTP, completion and durable evidence (actual checklist in script). No outbound runtime connection, public port, Docker socket or bind mount. The JSON also records available cgroup memory peak/current, memory events and CPU statistics as observations, not acceptance thresholds or evidence of experiment capacity. A failed or timed-out run must remain failed; evidence is exported before cleanup when available. Do not claim a pass based on container creation alone.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\lab.ps1 status
@@ -28,7 +28,7 @@ Return the results/<UTC-run>/smoke.json, engine.txt, base-image.txt, research-re
 
 ## Future lane qualification (not part of smoke; only after accepted environment amendment and authorization)
 
-[versions.json](versions.json) preserves all four exact lanes and budgets. [Toolchain inputs](toolchains/README.md) documents separately acquired hash-verified archives. Offline toolchain build example from this directory, only after acceptance:
+[versions.json](versions.json) separates the smoke profile from all four exact lanes and unchanged experiment budgets. Future package runners must consume an explicitly accepted per-package environment profile; reduced experiment allocations (such as 2–4 GiB) are proposals only, not authorization. [Toolchain inputs](toolchains/README.md) documents separately acquired hash-verified archives. Offline toolchain build example from this directory, only after acceptance:
 ```powershell
 docker build --network none --platform linux/amd64 --build-context artifacts=./toolchains/S-unit --build-arg LANE=S-unit -f Dockerfile.toolchain -t yarp-research-lab-s-unit:local .
 ```
