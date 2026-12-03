@@ -165,7 +165,7 @@ Owner approval recorded 2026-12-03. See [coordination index](coordination/README
 | 7A | [Deployment foundations](coordination/prompts/7a.md) | Authorized to launch — unstarted |
 | 7B | [Enterprise reliability and geographic architecture](coordination/prompts/7b.md) | Authorized to launch — unstarted |
 | 8A | [Upstream validation planning](coordination/prompts/8a.md) | Complete — owner accepted 2026-12-03; planning revision f10f04c |
-| 8A.1 | [Passive health validation execution](coordination/prompts/8a-1.md) | OPEN — suspended; shared lab accepted; package amendment acceptance and resumption required |
+| 8A.1 | [Passive health validation execution](coordination/prompts/8a-1.md) | OPEN — suspended; shared lab accepted; proposed amendment prepared; owner acceptance and resumption required |
 | 8A.2 | [Cluster reassignment validation execution](coordination/prompts/8a-2.md) | OPEN — suspended; shared lab accepted; package amendment acceptance and resumption required |
 | 8B | [Enterprise experiment design](coordination/prompts/8b.md) | Conditional — unstarted |
 | 8C.1 | [Streaming and classification experiments](coordination/prompts/8c-1.md) | Conditional — unstarted |
@@ -173,7 +173,7 @@ Owner approval recorded 2026-12-03. See [coordination index](coordination/README
 | 8C.3 | [Configuration, health and recovery experiments](coordination/prompts/8c-3.md) | Conditional — unstarted |
 
 
-Both 8A experimental packages remain suspended. The shared Docker foundation is locally validated and formally owner-accepted 2026-12-03 for infrastructure only; [foundation acceptance](research/08a-upstream-validation/experiments/labs/acceptance.md), is complete; separate accepted Docker environment amendments and explicit owner resumption are mandatory before any YARP-specific experimental work. Original experimental criteria and toolchains are unchanged.
+Both 8A experimental packages remain suspended. The shared Docker foundation is locally validated and formally owner-accepted 2026-12-03 for infrastructure only; [foundation acceptance](research/08a-upstream-validation/experiments/labs/acceptance.md) is complete; separate accepted Docker environment amendments and explicit owner resumption are mandatory before any YARP-specific experimental work. Original experimental criteria and toolchains are unchanged.
 
 ## Research standards and governance
 
@@ -188,3 +188,5 @@ Both 8A experimental packages remain suspended. The shared Docker foundation is 
 - Maintain this plan as a living document. Update activity status and scope as approved decisions and verified findings warrant.
 
 See [visualization guidelines](visualization-guidelines.md) for project-wide report and graphic conventions.
+
+The [proposed package Docker environment amendments](research/08a-upstream-validation/experiments/labs/amendments/README.md) are ready for separate approval. Their candidate 2 CPU / 4 GiB profiles and historical SDKs are unqualified. No experiment execution authorized by amendment preparation; accepted original resource limits remain until explicit change.

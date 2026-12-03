@@ -31,3 +31,7 @@ Wave 2 includes independent 8A.1/8A.2 after their own approval and 8B after rese
 ## Shared Docker research lab — execution hold (2026-12-03)
 
 Owner accepted and formally closed the validated [shared foundation](../research/08a-upstream-validation/experiments/labs/README.md). 8A.1 and 8A.2 are OPEN and SUSPENDED pending each experiment-specific Docker amendment acceptance and explicit owner resumption; foundation acceptance is complete. Original planning acceptance and execution authorization are preserved subject to these gates. Foundation local smoke passed; owner authorized amendment preparation only. No YARP-specific experiments. Historical preflight records are unchanged. See [acceptance checklist](../research/08a-upstream-validation/experiments/labs/acceptance.md).
+
+### Environment amendments prepared (2026-12-03)
+
+[Foundation closure](https://github.com/infoconex/yarp-research/commit/09b1ffa0a622ae9c8f54a3e724685e0ec1537bbe) is verified. [Separate Docker proposals](../research/08a-upstream-validation/experiments/labs/amendments/README.md) are ready for owner acceptance; common contract applies to both. Both remain suspended. Recommend sequential 8A.1 then 8A.2 with no overlap; not a dependency on experimental outcome. No toolchain qualification, YARP build or test executed.

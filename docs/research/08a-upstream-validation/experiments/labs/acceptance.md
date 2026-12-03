@@ -23,3 +23,5 @@ See [validation evidence](evidence/20261203T234115779Z.md). Original ZIP remains
 - [ ] 8A.2-specific Docker amendment accepted; explicit owner resumption; exact lane qualification.
 
 The observed Ubuntu 24.04.5 LTS container and shared WSL2 kernel differ from the original Ubuntu 24.04.3 VM. No historical SDKs or actual YARP builds/tests performed. Bash and toolchain provisioning remain untested; Windows smoke only. No experiment resource qualification, defect reproduction, production readiness, upstream action or experimental acceptance implied. The coordinator reviewed supplied evidence, not independent access to the owner's Docker engine.
+
+Prepared after closure under owner direction: [8A.1 and 8A.2 proposed environment amendments](amendments/README.md). No amendment acceptance or resumption recorded.

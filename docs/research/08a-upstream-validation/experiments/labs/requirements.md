@@ -30,3 +30,5 @@ Owner approved separation of generic smoke and experiment resources after local 
 ## Accepted foundation disposition
 
 The foundation passed local Windows Docker Desktop smoke and was formally accepted on 2026-12-03 at implementation revision d6d8009ea0df6bb2181803958daffc53ae691f5a. See [acceptance](acceptance.md) and [validation record](evidence/20261203T234115779Z.md). The old preflight stop above is historical. Owner authorized preparation only of 2 CPU / 4 GiB / 25 GiB sequential experiment profiles; original experiment limits remain controlling until the applicable amendment is explicitly accepted. No YARP execution authorized by this decision.
+
+Both separate proposals are now prepared in [amendments/](amendments/README.md); the common qualification contract is included in each. Reduced profiles, toolchains and exact runners remain unqualified. Do not treat proposed settings as approved execution limits.

@@ -38,3 +38,7 @@ Use separate lane tags, input locks and clean containers for all four lanes. Rec
 
 Foundation implementation -> local smoke evidence -> owner acceptance -> separate experiment-specific Docker environment amendments (accepted by owner) -> explicit owner resumption -> full exact lane preflight -> authorized experiment. No gate bypass. [Requirements](requirements.md) and [acceptance checklist](acceptance.md) control the handoff.
 
+
+## Proposed experiment amendments
+
+Owner authorized preparation only. See [amendment index](amendments/README.md), [8A.1](amendments/8a-1.md), [8A.2](amendments/8a-2.md) and [common contract](amendments/common-contract.md). Both await separate acceptance; no experiment work authorized by this preparation.
