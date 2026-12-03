@@ -25,9 +25,9 @@ No production adoption verified for these four. Further per-capability assessmen
 
 | ID | Routes | Clusters/destinations | Policies | Dynamic config | Validation/recovery | Health | Metrics/logs | Deployment/revisions | Audit | Auth | Multi-instance | Independent management plane |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P01 | E3 | E3 | E2 | E2 | E1 | E1 | ? | E1 | ? | E2 | ? | No evidence |
+| P01 | E3 | E3 | E2 | E2 | E1 | E1 | ? | E1 | ? | E3 | ? | No evidence |
 | P02 | E1 | E1 | E1 | E1 | E1 | E1 | E1 | E1 | ? | E2 partial | E1 | ? |
-| P03 | E3 | E3 | E1 | E3 | E3 | E1 | E1 | E1 | E1 | E1 | E2 | Not demonstrated |
+| P03 | E3 | E3 | E1 | E3 | E3 | E1 | E1 | E2 | E2 | E2 | E2 | Shared host in sample |
 | P04 | E2 | E2 | ? | E2 | ? | ? | ? | ? | ? | ? | ? | ? |
 | P10 | E2 | E2 | E1 | E2 | ? | ? | E1 | ? | ? | E1 optional | ? | ? |
 | P11 | E2 | E2 | E1 | E2 | E1 | E1 DB only | E1 | E1 | E1 | E1 | ? | ? |
@@ -36,3 +36,12 @@ No production adoption verified for these four. Further per-capability assessmen
 | P16 | E1 | E1 | ? | E1 | ? | ? | ? | ? | ? | ? | ? | ? |
 
 E1 documented; E2 source inspected; E3 relevant tests inspected; ? unknown, not absent. E3 does not imply pass. P13 and P16 remain shallow leads. P03 provider tests cover invalid startup, change token, duplicate revision and retaining last known good on invalid update. Source shows cold start requires DB read, periodic reconciliation begins after successful subscription. Need test notification loss, database unavailable at cold start, partitions and invalid revisions. Preview 3.0.0-preview.1 published on NuGet Aug 2026; do not conflate with 2.3.0 stable. P10 storage and P11 provider concerns are detailed in catalog. P12 commit-confirm pattern warrants study, but no fleet management or independent plane proven. Basic CRUD is crowded; independent secure multi-instance administration is a hypothesis, not an established market absence.
+
+## Shortlist security and lifecycle source review
+
+- YA-RP-UI: `YARPASUI.Tests/Features/Authentication.feature` defines anonymous UI/API rejection, login CSRF checks, invalid credential rejection, local-only return URLs, logout and no session when authentication not configured. E3 inspected scenarios, not execution. This does not establish all mutation endpoints are CSRF-protected or enterprise identity/RBAC support.
+- ReverseProxy.Store: `ReverseProxy.WebApi/Program.cs` configures ASP.NET Identity roles, CanView/CanEdit/CanPublish/CanAdminister policies, secure cookies outside development, global MVC antiforgery and publish rate limiting. The same host maps controllers and reverse proxy. `Application/Configuration/ConfigRevisionService.cs` RollbackAsync uses serializable transaction, checks expected active revision, validates old document, creates a new increasing revision, records operation/outbox/audit and updates active state atomically in the transaction. E2 source; no proof every controller enforces every intended policy, or that data-plane restart survives DB loss. Distinguish durable commit from eventual per-instance activation.
+- ByProxy: `Program.cs` RunApp maps administration by local listener port and includes role authorization and cookie sessions; default initial Admin:ListenAny is true. Proxy and admin branches share process; not an independent plane. Soft restart startup failure can revert unconfirmed config. Confirm/rollback is valuable but does not prove zero downtime.
+- YarpAdmin: `YarpAdmin/Controllers/YarpAdminController.cs` exposes route/cluster CRUD, apply and import. Controller itself has no Authorize attribute; host or global filters may enforce authorization. No vulnerability claim; authentication must be demonstrated in intended integration before use. Multi-operation import and persistence atomicity require verification.
+
+Shortlist remains P01/P03/P10/P12, with P02 policy comparison. P03 is strongest inspected revision/authorization pattern, P01/P10 strongest embedded-editor candidates, P12 useful commit-confirm and certificate workflow. None demonstrated an independently deployable, highly available fleet management plane in inspected configuration.

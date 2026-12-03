@@ -12,3 +12,5 @@
 Search not exhaustive: first-page repo and reverse-dependency screens, non-English and private ecosystems can be missed. E0 leads and P16/P17 require verification; source snapshots not necessarily package builds. P05–P09 not assessed at same maintenance depth as independent projects. Package manifests checked selectively, no full dependency graph or security audit; several exact source/release associations and licenses unresolved. No independent human review or runtime test. No comparative production adoption established. No universal negative claim about missing solutions. Further shortlist assessment needed before adoption or design approval.
 
 Final owner acceptance remains separate. Activities 2/3 are ongoing in parallel; consume later accepted findings before implementation decisions. No subsequent activity initiated.
+
+Shortlist follow-up strengthened source evidence for P03 authorization, transactional rollback and shared host, P01 authentication test scenarios, P12 shared process and restart reversion, and P10 API exposure requiring host auth review. No final adoption ranking established.
