@@ -4,6 +4,8 @@ Snapshot 2026-12-03. Upstream main baseline 6ec4b30efe64088fc6861da0f27e5e69addc
 
 ## First-pass topical screen
 
+![Open issue categories](assets/backlog-categories.svg)
+
 Every issue title screened with ordered regex rules; first match wins, not a semantic classification. Rules in order: health/load balancing: health|load balanc|round robin|slow start|warm.up|draining|weight cluster|affinity|iphash; kubernetes/deployment: kubernetes|ingress|helm|operator.framework|container|docker|aspire|service mesh|dapr|project tye; security/identity: certificat|authorization|authenticat|ssl|tls|whitelist|harden|sni|sensible data; observability/performance: telemetry|metrics|logging|diagnos|perf|benchmark|cpu|trace|dashboard|logger; streaming/forwarding: stream|websocket|grpc|http2|http3|http/|forwarder|retry|payload|body|request.*cancel|shutdown|transport|connection|dns|data rate|fastcgi|tunnel; configuration/routing/transforms: route|routing|config|transform|header|cookie|redirect|queryparam|cluster|path|proxy_redirect|%2f; documentation/examples: doc|sample|guide|faq|how to|howto; overload/resource isolation: throttl|queue|limit|overload. Unmatched titles require manual review. Counts are mutually exclusive; overlapping concerns are expected. No claim that the body of every report was validated.
 
 | Category | Issues |

@@ -23,7 +23,7 @@ Priority is recommended sequencing for validation/design, not defect severity or
 
 [Full qualitative register](data/opportunity-assessments.csv) includes reproducibility and validation-plan mapping. Backward compatibility and security gates:
 - #3083: preserve unchanged-state behavior, active scheduler, disposal and race handling; no public API change expected.
-- #1750: retain route semantics, snapshot consistency and endpoint authorization; verify passive policy separately.
+- #1750: retain route semantics, snapshot consistency and endpoint authorization; verify passive policy, RoundRobin state and session affinity separately.
 - Diagnostics: preserve error classification and status, avoid breaking consumers of messages/tags, never expose bodies or secrets.
 - #2855: protect secrets by default or explicitly agreed policy; preserve useful log structure and documented opt-out if needed; no claim of vulnerability.
 - #2986: opt-in, header parsing and redirect/cookie security matrix.
@@ -34,4 +34,4 @@ Priority is recommended sequencing for validation/design, not defect severity or
 - Controller: prove no missed/duplicated events or unhealthy config replacement; platform and cert security.
 - Optional config validation and admission extensions: do not change deliberately permitted states or bypass host auth; define limits/recovery, no distributed guarantees.
 
-Recommended first owner-approved experiment package: V1 and V2 only. Documentation/privacy/metrics can be independently authorized later. General replay and broader distributed behavior remain separate research.
+Recommended first owner-approved experiment package: V1 and V2 only (V2 explicitly staged: accounting, passive health, RoundRobin, then affinity contract). Documentation/privacy/metrics can be independently authorized later. General replay and broader distributed behavior remain separate research.
