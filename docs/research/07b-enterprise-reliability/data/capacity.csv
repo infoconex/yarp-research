@@ -1,0 +1,6 @@
+scenario,regions_available,originals_per_s,extra_attempt_fraction,attempts_per_s,safe_attempts_per_s,excess_attempts_per_s
+normal_two,2,120,0,120,180,0
+one_lost,1,120,0,120,90,30
+one_lost_retries,1,120,0.2,144,90,54
+one_lost_preprovisioned,1,120,0.2,144,144,0
+three_one_lost,2,120,0.2,144,150,0
