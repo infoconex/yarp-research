@@ -24,6 +24,6 @@ Handoffs: Activity 5 expose revision/callback/effective/health/unknown and drain
 - [x] Matrix, risk register, runtime contracts, three SVG diagrams, evidence, validation and handoffs supplied.
 - [x] No experiment, implementation, new repo, upstream contact or architecture commitment.
 - [ ] Independent runtime validation, comprehensive dependency/security audit, complete ABI diff, exhaustive upstream discussion/test review: outside scope.
-- [ ] Explicit owner acceptance; not closed.
+- [x] Explicit owner acceptance; formally closed 2026-12-03 at accepted assessment revision `6b02d78a286a7ebc32c7839f14fbfd5b505aa41d`. See [closure record](README.md#owner-acceptance-and-formal-closure).
 
 Limitations: selected upstream source excerpts and accepted predecessor evidence, not every test assertion independently reread; documentation search excerpts; no exhaustive external link crawl. SVGs conceptual, not measured; source structure/relative links/CSV widths checked; visual rendering in light/dark not performed. Artifact grouping and qualitative priorities chosen autonomously within approved scope. Commit verification reported separately in execution response.
