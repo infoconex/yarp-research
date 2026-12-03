@@ -34,12 +34,7 @@ These are analytical perspectives, not independent human reviews. No human speci
 
 ## Integration gate
 
-At pre-write HEAD cd6a0be1d1bca8f7f56a3b59f3502a3a1600f7f9, 6A–6C README paths docs/research/06a-protocols-routing-streaming/README.md, docs/research/06b-traffic-management-admission/README.md. Accepted closures not established. Before final disposition pin each accepted closure and reconcile:
-- 6A: classification boundary and early limits, body replay/cancellation, per-hop request size/timeouts, HTTP protocol and draining contracts.
-- 6B: policy scope, permits before expensive work, queue limits, backend capacity, replica scaling and distributed quota behavior under overload.
-- 6C: local readiness, desired/loaded/applied/healthy revision, strict destination health, discovery, telemetry, TLS and rollback. Revisit stable size-only reload omission and source-derived #3083/#1750 hypotheses as relevant.
-- 7B: independent cells, physical vs logical failure boundaries, shared edge/identity/registry/config dependencies, global quota and geographic routing; do not prescribe geo topology.
-- 8B: refine test conditions and acceptance thresholds; no implied execution approval.
+Satisfied for bounded research: all three accepted 6A–6C closure records and their ancestry verified. See [integration](integration.md) for exact pinned revisions, detailed cross-activity criteria, 7B/8B handoffs and remaining empirical limits. No acceptance of 7A assumed.
 
 ## Acceptance checklist
 
@@ -47,10 +42,8 @@ At pre-write HEAD cd6a0be1d1bca8f7f56a3b59f3502a3a1600f7f9, 6A–6C README paths
 - [x] Stable/main baselines and latest upstream release refreshed.
 - [x] Official documentation assessed for platform/runtime/lifecycle, deployment alternatives, security, normal/overload/failure/maintenance/recovery.
 - [x] Reports, CSV datasets, conceptual SVGs, limitations and validation proposals prepared.
-- [ ] Reconcile accepted 6A–6C findings and record exact closure revisions.
+- [x] Reconcile accepted 6A–6C findings and record exact closure revisions.
 - [ ] Verify actual release-specific cluster/image/CNI compatibility in later authorized validation; no production readiness claim.
-- [ ] Owner formal acceptance after integration; no closure now.
+- [ ] Explicit owner formal acceptance of the integrated revision; no closure now.
 
 Limitations: rolling live docs are date-stamped but not all archived; contradictory runtime patch and older platform tables noted; exact registry manifests, actual runtime support pairing, node SKU and CNI combination, cost rates, physical hardware and workload distributions not verified. Source links selected not exhaustive ABI or security review. SVG construction checked for explicit colors, bounds and self-contained labels; no visual rendering or external link crawler available in this connector workflow. Shared documents untouched. No architecture, software, experiment or upstream submission approved by this assessment.
-
-Dependency status rechecked at 6bae20f2ad622de32c90f89b0d5a70b72aca8bb5; see README for exact snapshot and blobs. No accepted 6A–6C closure established. No preliminary results adopted as binding requirements.

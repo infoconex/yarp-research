@@ -1,6 +1,6 @@
 # Activity 7A — Deployment foundations
 
-**Status: independent assessment prepared; integration gate outstanding. Not accepted or closed.** 2026-12-03.
+**Status: integrated research assessment ready for owner acceptance. Not accepted or closed.** 2026-12-03.
 
 ## Summary
 
@@ -22,16 +22,8 @@
 - [Platform support matrix](data/platform-support.csv)
 - [Risk register](data/risks.csv)
 - [Evidence index](evidence.md)
+- [Accepted 6A–6C dependency reconciliation](integration.md)
 
-## Gate
+## Acceptance gate
 
-Starting HEAD a9584308a97ce182ff1b3f679745a256d0301139; pre-write HEAD cd6a0be1d1bca8f7f56a3b59f3502a3a1600f7f9. Relevant 6A–6C README paths at pre-write snapshot: docs/research/06a-protocols-routing-streaming/README.md, docs/research/06b-traffic-management-admission/README.md. No accepted 6A–6C findings reconciled in this revision. Recheck exact accepted revisions and reconcile the open contracts listed in assurance.md before final disposition; owner acceptance follows integration. No shared documents changed; no experiments, deployment, implementation, product adoption or architecture commitment. Analytical review only.
-
-### Dependency status verification
-
-At snapshot 6bae20f2ad622de32c90f89b0d5a70b72aca8bb5:
-- docs/research/06a-protocols-routing-streaming/README.md (blob 50ca9e4b9ce434d66a54023d5c88cb53bae0dcaf): **Status: Research assessment ready for owner acceptance (2026-12-03). Not accepted or closed.** No experiments or implementation authorized or performed.
-- docs/research/06b-traffic-management-admission/README.md (blob 3a1f04cc924318e6e56a86c469b7c55aa42a9294): **Status: Ready for owner acceptance of bounded research; not accepted or closed.** Assessment 2026-12-03. Research only; no tests, code, deployment, or production architecture approval.
-- 6C README absent at this snapshot.
-
-No preliminary findings treated as accepted. Do not request formal acceptance of 7A until the integration gate is fulfilled.
+Activities 6A, 6B and 6C formally closed; accepted revisions and closure ancestry verified at a1272b552dd9bad6c421ab5b4f0aeb867d018e4b. [Integration](integration.md) records exact revisions, reconciled contracts, validation mappings and limitations. Independent assessment baseline aa245456f8a40c5811373c497055577c3eed1c33; pre-write HEAD a1272b552dd9bad6c421ab5b4f0aeb867d018e4b. Integrated research ready for explicit owner acceptance; not formally closed. No shared documents changed; no experiments, deployment, implementation, product adoption or architecture commitment. Analytical review only.
