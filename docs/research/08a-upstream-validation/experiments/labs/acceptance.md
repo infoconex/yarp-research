@@ -12,7 +12,7 @@ Status: implementation committed for local validation; no owner acceptance recor
 - [ ] 8A.1 Docker amendment separately accepted; owner explicitly resumes.
 - [ ] 8A.2 Docker amendment separately accepted; owner explicitly resumes.
 
-Execution environment available to coordinator lacks Docker, PowerShell and dotnet. No image build, Compose validation by actual Docker CLI, smoke, SDK installation, restore or YARP-specific experiment run here. Static review only. A failed smoke is not acceptance. Exact historical toolchain readiness and per-experiment runners are intentionally separate from generic infrastructure acceptance.
+Execution environment available to coordinator lacks Docker, PowerShell and dotnet. No image build, Compose validation by actual Docker CLI, smoke, SDK installation, restore or YARP-specific experiment run here. Static repository content review and JSON parsing only; Docker CLI/Compose schema, Bash/PowerShell execution and Python smoke execution remain unverified. A failed smoke is not acceptance. Exact historical toolchain readiness and per-experiment runners are intentionally separate from generic infrastructure acceptance.
 
 Do not add successful outcomes until actual evidence is reviewed. No automatic experiment resumption.
 

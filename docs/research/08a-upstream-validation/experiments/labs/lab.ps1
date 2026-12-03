@@ -8,17 +8,22 @@ function D {
     & docker @args
     if ($LASTEXITCODE -ne 0) { throw "Docker failed ($LASTEXITCODE): $args" }
 }
+function LocalContext {
+    if ($env:DOCKER_HOST -or $env:DOCKER_CONTEXT) { throw 'Clear DOCKER_HOST and DOCKER_CONTEXT overrides; select the local Docker context explicitly.' }
+    $endpoint = D context inspect --format '{{.Endpoints.docker.Host}}'
+    if ($endpoint -notmatch '^(npipe:|unix:)') { throw 'Use the local Docker Desktop engine, not a remote context.' }
+}
 function Check {
+    LocalContext
     D version
     D compose version
     $info = (D info --format '{{json .}}' | ConvertFrom-Json)
     if ($info.OSType -ne 'linux' -or $info.Architecture -notin @('x86_64','amd64')) { throw 'Linux AMD64 Docker engine required; no emulation.' }
     if ($info.NCPU -lt 4 -or $info.MemTotal -lt 8589934592) { throw 'Docker engine requires at least 4 CPUs and 8 GiB usable RAM; allow overhead.' }
-    $endpoint = D context inspect --format '{{.Endpoints.docker.Host}}'
-    if ($endpoint -notmatch '^(npipe:|unix:)') { throw 'Use the local Docker Desktop engine, not a remote context.' }
     Write-Host "Engine: $($info.OSType) $($info.Architecture), $($info.NCPU) CPUs, $($info.MemTotal) bytes RAM"
 }
 function LoadBase {
+    LocalContext
     $p = Join-Path $state 'base-image.txt'
     if (!(Test-Path $p)) { throw 'Run build first.' }
     $env:LAB_BASE = (Get-Content $p -Raw).Trim()
@@ -36,10 +41,13 @@ function ExportEvidence {
     D version | Set-Content -Encoding utf8 (Join-Path $dest 'docker-version.txt')
     D compose version | Set-Content -Encoding utf8 (Join-Path $dest 'compose-version.txt')
     D info --format 'OS={{.OSType}} Arch={{.Architecture}} CPUs={{.NCPU}} Memory={{.MemTotal}} Kernel={{.KernelVersion}}' | Set-Content -Encoding utf8 (Join-Path $dest 'engine.txt')
-    D image inspect yarp-research-lab-base:local | Set-Content -Encoding utf8 (Join-Path $dest 'image-inspect.json')
+    $actualImage = D inspect --format '{{.Image}}' $id
+    D image inspect $actualImage | Set-Content -Encoding utf8 (Join-Path $dest 'image-inspect.json')
     $env:LAB_BASE | Set-Content -Encoding ascii (Join-Path $dest 'base-image.txt')
     & git rev-parse HEAD | Set-Content -Encoding ascii (Join-Path $dest 'research-revision.txt')
+    if ($LASTEXITCODE -ne 0) { throw 'Cannot identify research revision.' }
     & git status --porcelain -- . | Set-Content -Encoding utf8 (Join-Path $dest 'lab-git-status.txt')
+    if ($LASTEXITCODE -ne 0) { throw 'Cannot determine lab git status.' }
     & docker logs $id 2>&1 | Out-File -Encoding utf8 (Join-Path $dest 'container.log')
     D cp "$($id):/evidence/." $dest
     $sums = Join-Path $dest 'SHA256SUMS'
@@ -70,9 +78,12 @@ switch ($Action) {
         D pull --platform linux/amd64 $env:LAB_BASE
         C config --quiet
         C build smoke
+        D image inspect yarp-research-lab-base:local --format '{{.Id}}' | Set-Content -Encoding ascii (Join-Path $state 'built-image.txt')
     }
     'run' {
         Check; LoadBase
+        $built = (Get-Content (Join-Path $state 'built-image.txt') -Raw).Trim()
+        if ((D image inspect yarp-research-lab-base:local --format '{{.Id}}') -ne $built) { throw 'Base image tag changed; rebuild and review provenance.' }
         if (C ps -a -q smoke) { throw 'Prior smoke container exists; export then clean before rerunning.' }
         & docker compose -p $project up --no-build --abort-on-container-exit --exit-code-from smoke smoke
         $code = $LASTEXITCODE
