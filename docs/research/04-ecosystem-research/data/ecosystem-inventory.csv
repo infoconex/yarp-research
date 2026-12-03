@@ -1,0 +1,10 @@
+id,name,category,owner,repository,package,observed_version,source_revision,license,yarp,target_framework,evidence,disposition,assessment_date
+P01,YA-RP-UI,embedded management,advanced-software-solutions,https://github.com/advanced-software-solutions/yarp-ui,YA-RP-UI,0.4.1,e5b793798513622f901abdae3b8a70715b42dc53,Apache-2.0 community,2.3.0,net10.0,E3 attach tests,assess extension,2026-12-03
+P02,Aneiang.Yarp,gateway and plugins,AneiangSoft,https://github.com/AneiangSoft/Aneiang.Yarp,Aneiang.Yarp,2.3.0.30,6ba871a0f0304957d3f178931434f5e9fc6cf16b,MIT,2.3.0,net8.0;net9.0,E2 Redis limiter,learn or extend,2026-12-03
+P03,ReverseProxy.Store,control plane,fanslead,https://github.com/fanslead/ReverseProxy.Store,ReverseProxy.Store,3.0.0-preview.1 source,f5abe5b558074a92f16c6e9c11253b449c6a0eac,MIT,2.3.0,net10.0,E2 Redis subscriber,assess preview,2026-12-03
+P04,SharpyProxy,management application,vfrz,https://github.com/vfrz/SharpyProxy,,WIP,f843e2dd1b6ad1a38094ec34a72aa9a1fc493324,MIT,2.0.0,net7.0,E2 provider,learn only,2026-12-03
+P05,Aspire YARP,orchestration,Aspire,https://github.com/microsoft/aspire,Aspire.Hosting.Yarp,17.0.0 observed,,unknown,>=2.3.0,unknown,E1,assess,2026-12-03
+P06,ServiceDiscovery.Yarp,service discovery,Microsoft,https://github.com/dotnet/extensions,Microsoft.Extensions.ServiceDiscovery.Yarp,11.0.1 observed,,unknown,unknown,unknown,E1,assess,2026-12-03
+P07,YARP Kubernetes Ingress,ingress,Microsoft,https://github.com/dotnet/yarp,,,6ec4b30efe64088fc6861da0f27e5e69addc8221,MIT,unknown,unknown,E1,assess,2026-12-03
+P08,Duende BFF Yarp,BFF security,DuendeSoftware,https://github.com/DuendeSoftware/products,Duende.BFF.Yarp,4.3.3 observed,,commercial production,>=2.3.0,unknown,E1,assess licensing,2026-12-03
+P09,Yarp.Telemetry.Consumption,telemetry,Microsoft,https://github.com/dotnet/yarp,Yarp.Telemetry.Consumption,,,MIT,unknown,unknown,E1,assess,2026-12-03

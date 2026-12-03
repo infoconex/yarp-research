@@ -1,0 +1,7 @@
+date,channel,query_or_source,disposition
+2026-12-03,GitHub repository search,yarp in:name description,broad first page
+2026-12-03,GitHub repository search,yarp dashboard; yarp management; yarp gateway; yarp reverse proxy ui,first pages only
+2026-12-03,NuGet,Yarp.ReverseProxy Used By,top displayed dependencies only
+2026-12-03,Web,YARP management UI; gateway extensions; Redis configuration; service discovery; Kubernetes ingress; Gateway API,initial leads
+2026-12-03,GitHub,Opzet/ReverseProxy.Store,exclude older fork; canonical fanslead project assessed
+2026-12-03,GitHub,Aneiang.Yarp forks,exclude duplicate forks
