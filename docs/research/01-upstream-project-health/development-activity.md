@@ -37,3 +37,28 @@ Data: [monthly commits](data/monthly-commits.csv), [selected releases](data/rele
 ## Maintainer and author concentration
 
 The latest 12 months contain 24 non-automation commits across 16 author accounts, of which eight were attributed to the sole listed code owner. This does not measure individual effort or approvals. See [community and maintainers](community-and-maintainers.md) for ownership, issue/PR activity and substantive review evidence.
+
+## Increment 3 — release divergence and substantive changes
+
+[Compare v2.3.0 with pinned main](https://github.com/dotnet/yarp/compare/v2.3.0...6ec4b30efe64088fc6861da0f27e5e69addc8221): GitHub compare API returned ahead_by=140, behind_by=2, base tag commit 4154b6d1eaa0712597e3482f817b400b55268cae and merge base a91669145d395eb33f16d4c397a90a51c735d1d0. This is graph divergence, not 140 distinct features or a first-parent count.
+
+![Release divergence](assets/release-divergence.svg)
+
+| Merged PR | Change | Production relevance and evidence |
+| --- | --- | --- |
+| [3027](https://github.com/dotnet/yarp/pull/3027) | Body limit equality | RouteConfig.cs and RouteConfigTests.cs; only MaxRequestBodySize update may be missed |
+| [3028](https://github.com/dotnet/yarp/pull/3028) | TLS bounds checks | TlsFrameHelper.cs; defensive checks ported from runtime; no YARP CVE inferred |
+| [3052](https://github.com/dotnet/yarp/pull/3052) | TLS parser synchronization | TlsFrameHelper.cs and TlsFrameHelperTests.cs; runtime changes ported |
+| [3062](https://github.com/dotnet/yarp/pull/3062) | Kubernetes watch reconnection | ResourceInformer.cs and Kubernetes tests; failure after async watch transition; not assumed present in stable 2.3 |
+| [3076](https://github.com/dotnet/yarp/pull/3076) | Route timeout 400 to 504 | HttpForwarder.cs, functional and unit tests; issue #2662 opened 2024-11-20 and closed 2026-11-23 |
+| [2985](https://github.com/dotnet/yarp/pull/2985) | Async health probing API | IProbingRequestFactory, ActiveHealthCheckMonitor and tests; potential breaking API change to evaluate on upgrade |
+
+PR metadata and changed-file lists verified; no independent source build or reproduction. These are changes merged after 2.3 GA, not verified fixes in the stable package. Not all main-only defects necessarily affect 2.3.
+
+![Body size configuration reload](assets/body-limit-reload.svg)
+
+Illustrative limits only; effective request size depends on other server and application limits.
+
+![Timeout classification](assets/timeout-classification.svg)
+
+An issue open for ~two years before merge is evidence of a long individual resolution interval, not a project-wide average. No newer GA containing the fix observed.

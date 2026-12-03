@@ -15,3 +15,14 @@ Source: [upstream contribution guide](https://github.com/dotnet/yarp/blob/6ec4b3
 - [#3058](https://github.com/dotnet/yarp/pull/3058): existing Kubernetes certificate parsing PR; follow existing proposal rather than start another implementation.
 
 These are evidence leads, not approved engineering work. Detailed technical validation and prioritization remain pending.
+
+## Increment 3 — evidence leads
+
+| Candidate | Value | Acceptance evidence / gate |
+| --- | --- | --- |
+| [3083](https://github.com/dotnet/yarp/issues/3083) passive health | Focused correctness and regression test | Reproduction supplied by reporter; verify, check maintainer interest and existing work |
+| [1750](https://github.com/dotnet/yarp/issues/1750) cluster reassignment telemetry | Diagnostic accuracy | Historical member triage acknowledges issue; check current source and test coverage |
+| [2721](https://github.com/dotnet/yarp/issues/2721) stream replay behavior | Reliability / clear diagnostics | Substantive maintainer discussion; complexity and safety higher; do not implement indiscriminate retry |
+| [1096](https://github.com/dotnet/yarp/issues/1096) performance diagnostics FAQ | Reusable troubleshooting guidance | Open documentation issue; review current docs before proposing work |
+
+These are preliminary leads, not a final ranked list or implementation approval. Existing #3073, #3057 and #3058 PRs should not be duplicated.

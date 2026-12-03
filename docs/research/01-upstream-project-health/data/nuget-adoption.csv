@@ -1,0 +1,9 @@
+snapshot_date,metric,version,value,precision
+2026-12-03,downloads,2.0.0,1786444,displayed count
+2026-12-03,downloads,2.0.1,12261884,displayed count
+2026-12-03,downloads,2.1.0,18670469,displayed count
+2026-12-03,downloads,2.2.0,13330481,displayed count
+2026-12-03,downloads,2.3.0,44337045,displayed count
+2026-12-03,total_downloads,all,96700000,rounded
+2026-12-03,daily_average,all,46400,rounded
+2026-12-03,dependent_packages,all,198,displayed count

@@ -1,0 +1,7 @@
+snapshot_date,metric,value
+2026-12-03,main_ahead_of_release_tag,140
+2026-12-03,main_behind_release_tag,2
+2026-12-03,open_issues,185
+2026-12-03,open_type_bug,26
+2026-12-03,open_type_bug_before_2024_12_01,18
+2026-12-03,open_tenet_performance,4

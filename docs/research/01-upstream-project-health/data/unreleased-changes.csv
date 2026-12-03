@@ -1,0 +1,7 @@
+pr,merged_utc,merge_commit,category
+3027,2026-05-26T13:27:10Z,aa4e6955f3ab86d7149515ebed184c2aab34a8b0,configuration correctness
+3028,2026-05-14T19:42:00Z,2bdfe187a3181e1ba63594a15650d1175f8eb834,defensive TLS parsing
+3052,2026-09-11T15:22:27Z,807e09c0dccba935c933b41ba64b3910c2f61572,TLS parser synchronization
+3062,2026-10-29T14:37:00Z,4a1dacbe5e03590f4e348a997cbdb48222edc03c,Kubernetes recovery
+3076,2026-11-23T09:42:00Z,7a2fa8f77c0cc3766de7de38d88942130870479b,timeout correctness
+2985,2026-01-27T21:03:25Z,d2f6a26670175e9a79fa4fed5e98f1afef70f120,health API enhancement

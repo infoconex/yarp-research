@@ -32,6 +32,14 @@ YARP is actively maintained, but the initial evidence indicates a substantial de
 - Latest period: 30 issues opened, 19 closed; 69 PRs opened, 55 merged. Of 16 nonmember-associated non-automation PRs opened, nine merged.
 - Detailed [maintainer and community assessment](community-and-maintainers.md) documents evidence and limitations.
 
+## Increment 3 — security, adoption and production risk
+
+- Microsoft published major production adoption cases (Azure App Service and Microsoft AI); Aspire integration and NuGet adoption are positive ecosystem indicators.
+- Two historical denial-of-service advisories resulted in published patches; no complete security audit performed.
+- Git compare: main 140 ahead, 2 behind 2.3.0; selected merged fixes include body limit reload, timeout classification and TLS defensive checks.
+- 26 open issues labeled bugs, 18 older than two years; workload impact not yet validated.
+- See [sustainability assessment](sustainability-assessment.md) and [development activity](development-activity.md).
+
 ## Remaining work
 
 Detailed commit classification, deeper maintainer/role validation, representative response analysis and historical cohort comparison, release roadmap verification, production risk review, preliminary contribution prioritization, multidisciplinary review and owner acceptance. No implementation, upstream submissions or later research activity is authorized.

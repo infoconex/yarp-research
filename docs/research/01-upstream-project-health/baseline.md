@@ -25,3 +25,7 @@ YARP runtime compatibility and Microsoft runtime servicing are separate. .NET 10
 ## Build infrastructure
 
 [Azure PR pipeline](https://github.com/dotnet/yarp/blob/6ec4b30efe64088fc6861da0f27e5e69addc8221/azure-pipelines-pr.yml) configures Windows, Ubuntu and macOS builds and test-result publication. [Actions](https://github.com/dotnet/yarp/actions) showed successful Dockerfiles Build and Markdownlint PR workflows on 2026-11-30. [Release pipeline](https://github.com/dotnet/yarp/blob/6ec4b30efe64088fc6861da0f27e5e69addc8221/dotnet-yarp-release.yml) exists. Full test and release execution history not verified.
+
+## Increment 3 — package and runtime baseline
+
+[NuGet package listing](https://www.nuget.org/packages/Yarp.ReverseProxy/2.3.0) retrieved 2026-12-03 lists 2.3.0 (2025-02-27) as latest in the visible version table. No newer public release observed. Daily feed availability not independently tested. [Microsoft .NET lifecycle](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core) identifies .NET 10 and 11 as active and 8/9 as ended 2026-11-10. .NET 10 LTS is proposed for future validation, not an approved platform decision. Package target frameworks and runtime servicing are distinct.
