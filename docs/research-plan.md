@@ -15,15 +15,28 @@ This is a living research plan for an independent, vendor-neutral and industry-i
 | # | Activity | Objective | Status |
 | --- | --- | --- | --- |
 | 1 | Upstream project health and sustainability | Assess maintenance, support, development direction, community engagement and long-term viability. | Complete — owner accepted 2026-12-03 |
-| 2 | Source code architecture and extension points | Understand the request pipeline, configuration model, implementation, tests and supported customization mechanisms. | Planned |
-| 3 | Open issues, pull requests and contribution opportunities | Investigate unresolved defects, proposed features and practical upstream contributions in depth. | Planned |
-| 4 | Existing YARP ecosystem and extensions | Identify existing libraries, tools, integrations and management solutions; assess compatibility, maintenance and gaps. | Planned |
+| 2 | Source code architecture and extension points | Understand the request pipeline, configuration model, implementation, tests and supported customization mechanisms. | Complete — owner accepted 2026-12-03 |
+| 3 | Open issues, pull requests and contribution opportunities | Investigate unresolved defects, proposed features and practical upstream contributions in depth. | Complete — owner accepted 2026-12-03 |
+| 4 | Existing YARP ecosystem and extensions | Identify existing libraries, tools, integrations and management solutions; assess compatibility, maintenance and gaps. | Complete — owner accepted 2026-12-03 |
 | 5 | Management web interface opportunities | Assess whether a secure, extensible web interface would provide meaningful community value before committing to development. | Planned |
 | 6 | Native capabilities and engineering gaps | Determine what YARP supports natively, through configuration, through custom extensions or with external dependencies. | Planned |
 | 7 | Enterprise reliability and deployment architectures | Evaluate scalable, secure, resilient deployment designs, including resource isolation, overload protection and geographic redundancy. | Planned |
 | 8 | Prototypes, experiments and validation | Test critical assumptions with reproducible experiments, benchmarks, failure injection and measurable acceptance criteria. | Planned |
 
 The sequence is provisional and may be refined as evidence emerges. Activity 1 includes a preliminary review of issues and pull requests; activity 3 is a deeper investigation of selected contribution opportunities. Approval of this plan does not authorize subsequent activities, product development or upstream submissions.
+
+## Accepted activity baselines
+
+Reconciled against the individual owner acceptance records and closure commits on 2026-12-03. The status of Activities 1–4 is complete; limitations, unresolved risks and experiment proposals remain open as documented. Activities 5–8 retain their approved scope and require separate authorization.
+
+| Activity | Closure record | Closure commit |
+| --- | --- | --- |
+| 1 | [Upstream project health and sustainability](research/01-upstream-project-health/README.md) | [d381a24](https://github.com/infoconex/yarp-research/commit/d381a24b9526a84fb214ee0521f0366f91697c4f) |
+| 2 | [Source code architecture and extension points](research/02-source-code-architecture/README.md) | [860ede3](https://github.com/infoconex/yarp-research/commit/860ede3620db68487221723edb0b066632a65d65) |
+| 3 | [Open issues, pull requests and contribution opportunities](research/03-contribution-opportunities/README.md) | [13bd620](https://github.com/infoconex/yarp-research/commit/13bd620f9be3c1e50ec1027f38d7ec28549b37cb) |
+| 4 | [Existing YARP ecosystem and extensions](research/04-ecosystem-research/README.md) | [4228747](https://github.com/infoconex/yarp-research/commit/4228747866d21e018e7f20a396595ae4ccd3ffea) |
+
+Historical pending-acceptance or unstarted wording in accepted activity documents describes the earlier preparation state, not current project status. No scope, execution sequence, experiment or implementation is approved by this reconciliation.
 
 ## Activity 1 — Upstream project health and sustainability
 
