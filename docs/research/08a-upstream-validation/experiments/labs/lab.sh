@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 project=yarp-research-smoke
 mkdir -p .lab-state
-c(){ docker compose -p "$project" "$@"; }
+c(){ docker compose -f compose.yaml -p "$project" "$@"; }
 local_context(){
   [[ -z "${DOCKER_HOST:-}" && -z "${DOCKER_CONTEXT:-}" ]] || { echo 'Clear Docker endpoint overrides; select the local context.' >&2; exit 1; }
   endpoint=$(docker context inspect --format '{{.Endpoints.docker.Host}}')

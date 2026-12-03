@@ -164,13 +164,16 @@ Owner approval recorded 2026-12-03. See [coordination index](coordination/README
 | 6C | [Runtime configuration and operations](coordination/prompts/6c.md) | Authorized to launch — unstarted |
 | 7A | [Deployment foundations](coordination/prompts/7a.md) | Authorized to launch — unstarted |
 | 7B | [Enterprise reliability and geographic architecture](coordination/prompts/7b.md) | Authorized to launch — unstarted |
-| 8A | [Upstream validation planning](coordination/prompts/8a.md) | Authorized to launch — unstarted |
-| 8A.1 | [Passive health validation execution](coordination/prompts/8a-1.md) | Conditional — unstarted |
-| 8A.2 | [Cluster reassignment validation execution](coordination/prompts/8a-2.md) | Conditional — unstarted |
+| 8A | [Upstream validation planning](coordination/prompts/8a.md) | Complete — owner accepted 2026-12-03; planning revision f10f04c |
+| 8A.1 | [Passive health validation execution](coordination/prompts/8a-1.md) | OPEN — suspended; shared Docker lab and amendment acceptance required |
+| 8A.2 | [Cluster reassignment validation execution](coordination/prompts/8a-2.md) | OPEN — suspended; shared Docker lab and amendment acceptance required |
 | 8B | [Enterprise experiment design](coordination/prompts/8b.md) | Conditional — unstarted |
 | 8C.1 | [Streaming and classification experiments](coordination/prompts/8c-1.md) | Conditional — unstarted |
 | 8C.2 | [Admission and isolation experiments](coordination/prompts/8c-2.md) | Conditional — unstarted |
 | 8C.3 | [Configuration, health and recovery experiments](coordination/prompts/8c-3.md) | Conditional — unstarted |
+
+
+Both 8A experimental packages remain suspended. The shared Docker foundation is implemented for local infrastructure smoke only; [foundation acceptance](research/08a-upstream-validation/experiments/labs/acceptance.md), separate accepted Docker environment amendments and explicit owner resumption are mandatory before any YARP-specific experimental work. Original experimental criteria and toolchains are unchanged.
 
 ## Research standards and governance
 

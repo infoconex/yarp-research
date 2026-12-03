@@ -29,7 +29,7 @@ function LoadBase {
     $env:LAB_BASE = (Get-Content $p -Raw).Trim()
     if ($env:LAB_BASE -notmatch '^ubuntu@sha256:[a-f0-9]{64}$') { throw 'Invalid base digest lock.' }
 }
-function C { D compose -p $project @args }
+function C { D compose -f compose.yaml -p $project @args }
 function ExportEvidence {
     $id = (C ps -a -q smoke | Select-Object -First 1)
     if (!$id) { throw 'No smoke container to export.' }
@@ -85,7 +85,7 @@ switch ($Action) {
         $built = (Get-Content (Join-Path $state 'built-image.txt') -Raw).Trim()
         if ((D image inspect yarp-research-lab-base:local --format '{{.Id}}') -ne $built) { throw 'Base image tag changed; rebuild and review provenance.' }
         if (C ps -a -q smoke) { throw 'Prior smoke container exists; export then clean before rerunning.' }
-        & docker compose -p $project up --no-build --abort-on-container-exit --exit-code-from smoke smoke
+        & docker compose -f compose.yaml -p $project up --no-build --abort-on-container-exit --exit-code-from smoke smoke
         $code = $LASTEXITCODE
         ExportEvidence
         if ($code -ne 0) { throw "Smoke failed: exit $code. Evidence retained." }
