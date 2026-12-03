@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "base": {
+    "tag": "ubuntu:24.04",
+    "platform": "linux/amd64",
+    "digestPolicy": "resolve and record locally; reuse exact digest; Ubuntu point release subject to amendment"
+  },
+  "upstream": {
+    "stable": "4154b6d1eaa0712597e3482f817b400b55268cae",
+    "main": "6ec4b30efe64088fc6861da0f27e5e69addc8221"
+  },
+  "lanes": {
+    "S-unit": {
+      "sdk": "10.0.100-preview.3.25125.5",
+      "tfm": "net8.0",
+      "runtime": "8.0.11",
+      "arcade": "10.0.0-beta.25125.2",
+      "runner": "VSTest"
+    },
+    "M-unit": {
+      "sdk": "12.0.100-alpha.1.26555.106",
+      "tfm": "net10.0",
+      "runtime": "10.0.15",
+      "arcade": "12.0.0-beta.26569.6",
+      "runner": "Microsoft.Testing.Platform"
+    },
+    "S-functional": {
+      "sdk": "10.0.100",
+      "tfm": "net10.0",
+      "runtime": "10.0.15",
+      "product": "Yarp.ReverseProxy 2.3.0 net8 assembly"
+    },
+    "M-functional": {
+      "sdk": "12.0.100-alpha.1.26555.106",
+      "tfm": "net10.0",
+      "runtime": "10.0.15",
+      "product": "unchanged M source-built assembly"
+    }
+  },
+  "limits": {
+    "cpu": 4,
+    "memoryBytes": 8589934592,
+    "freeDiskBytes": 26843545600,
+    "gateSeconds": 5,
+    "caseSeconds": 30,
+    "passive": {
+      "wallMinutes": 90,
+      "phaseMinutes": [
+        40,
+        30,
+        20
+      ],
+      "requestsPerLane": 1000,
+      "evidenceMiB": 200,
+      "inflight": 4
+    },
+    "reassignment": {
+      "wallMinutes": 120,
+      "phaseMinutes": [
+        40,
+        40,
+        40
+      ],
+      "requestsPerLane": 2000,
+      "evidenceMiB": 250,
+      "inflight": 4,
+      "coreAccountingInflight": 2
+    }
+  }
+}

@@ -1,0 +1,9 @@
+/.lab-state/
+/results/*
+!/results/.gitkeep
+/toolchains/*
+!/toolchains/README.md
+/work/
+*.trx
+*.nettrace
+

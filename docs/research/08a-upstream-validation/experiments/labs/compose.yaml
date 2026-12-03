@@ -1,0 +1,24 @@
+services:
+  smoke:
+    image: yarp-research-lab-base:local
+    build:
+      context: .
+      args:
+        BASE_IMAGE: "${LAB_BASE:?Run lab check/build to resolve the base digest}"
+    platform: linux/amd64
+    network_mode: none
+    cpus: 4.0
+    mem_limit: 8g
+    memswap_limit: 8g
+    pids_limit: 256
+    init: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    user: "10001:10001"
+    restart: "no"
+    stop_grace_period: 10s
+    labels:
+      org.yarp-research.purpose: infrastructure-smoke-only
+

@@ -27,3 +27,7 @@ Owner approved 2026-12-03: all recommended research plan refinements, repository
 | 8C.3 | [Configuration, health and recovery experiments](prompts/8c-3.md) | 3 | Accepted 8B specification for 8C.3 AND explicit owner execution approval; verify relevant 5/6C/7A/7B closures | `08c-experiment-execution/recovery/` |
 
 Wave 2 includes independent 8A.1/8A.2 after their own approval and 8B after research acceptance; neither branch waits for the other unless a specific hypothesis requires it. Wave 3 is conditional. Parent activity completion requires coordination reconciliation of accepted child work. No automatic progression or assumed approval.
+
+## Shared Docker research lab — execution hold (2026-12-03)
+
+Owner approved implementation of the [shared foundation](../research/08a-upstream-validation/experiments/labs/README.md). 8A.1 and 8A.2 are OPEN and SUSPENDED until shared foundation smoke evidence and owner acceptance, each experiment-specific Docker amendment acceptance, and explicit resumption. Original planning acceptance and execution authorization are preserved subject to these gates. Generic foundation implementation only; no YARP-specific experiments. Historical preflight records are unchanged. See [acceptance checklist](../research/08a-upstream-validation/experiments/labs/acceptance.md).

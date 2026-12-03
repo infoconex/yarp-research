@@ -1,0 +1,10 @@
+# syntax=docker/dockerfile:1
+ARG FOUNDATION_IMAGE=yarp-research-lab-base:local
+FROM ${FOUNDATION_IMAGE}
+ARG LANE
+ENV DOTNET_ROOT=/opt/dotnet PATH=/opt/dotnet:$PATH DOTNET_ROLL_FORWARD=Disable DOTNET_MULTILEVEL_LOOKUP=0
+# Artifacts are acquired separately from trusted sources and hashed BEFORE this offline build.
+RUN --network=none --mount=type=bind,from=artifacts,target=/inputs,readonly python3 /opt/lab/install-toolchain.py "${LANE}" /inputs
+LABEL org.yarp-research.lane="${LANE}"
+CMD ["dotnet","--info"]
+

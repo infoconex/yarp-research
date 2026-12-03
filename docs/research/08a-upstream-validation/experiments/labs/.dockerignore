@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!Dockerfile.toolchain
+!scripts/
+!scripts/smoke.py
+!scripts/install-toolchain.py
+!versions.json
+
