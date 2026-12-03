@@ -1,0 +1,12 @@
+# Activity 8A.1 — Owner resumption and amendment acceptance
+
+**Status: authorized to resume; qualification pending; no YARP tests run.** Decision date 2026-12-03.
+
+> I explicitly accept the Activity 8A.1 Docker environment amendment and common execution contract at revision e3b0d6bc4108b5f9fceacd9c5ef5c0c3603a9905, including the proposed 2 CPU and 4 GiB resource limits, isolation changes and documented limitations. I explicitly authorize resumption of Activity 8A.1, including lab implementation, environment qualification and the original approved experimental execution after successful preflight. Record my approval, commit and verify authorized artifacts, and proceed autonomously within scope. Provide exact commands for me to execute locally.
+
+- Accepted [8A.1 amendment](https://github.com/infoconex/yarp-research/blob/e3b0d6bc4108b5f9fceacd9c5ef5c0c3603a9905/docs/research/08a-upstream-validation/experiments/labs/amendments/8a-1.md), blob 83f1426129d576c072129728eba5cb4e24b3f527; [common contract](https://github.com/infoconex/yarp-research/blob/e3b0d6bc4108b5f9fceacd9c5ef5c0c3603a9905/docs/research/08a-upstream-validation/experiments/labs/amendments/common-contract.md), blob 8f16bf355bf9f1d1681d8718f8be8e1cddf7df36.
+- Original planning f10f04cc715b5a4b0db77db598da924c522473db; accepted shared foundation closure 09b1ffa0a622ae9c8f54a3e724685e0ec1537bbe. Historical blocked record 415ea7e667725ce75f7590366d99282d24bff54e remains unchanged, including README, manifest, preflight and results. This new record supersedes the historical execution hold only to the extent expressly authorized.
+- 2 CPU, 4 GiB RAM, no extra swap, >=25 GiB free, native AMD64 local Docker, exact accepted image, serial operation. All original SDKs, runtimes, PH01–15, repetition counts, criteria and timing budgets unchanged. No YARP assertions until staged qualification/preflight passes. No 8A.2 resumption, scope expansion, fixes, upstream communication or formal experimental acceptance. Central coordinator owns shared state.
+
+## Execution gate
+Owner runs locally reviewed commands and returns evidence; no direct access to owner engine. Verify exact artifact availability and authentic checksum provenance before installation, then capped offline toolchain qualification and restricted restore/build, named controls and approved assertions. Stop affected lane if artifacts/limits cannot be verified. Separate acceptance for deviations. No infrastructure or experimental success claimed here.
