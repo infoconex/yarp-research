@@ -1,6 +1,6 @@
 # Activity 3 — Open issues, pull requests and contribution opportunities
 
-**Status: bounded assessment prepared for owner review; final acceptance pending.** 2026-12-03. Owner approved structure, research sequence and prioritization. Stable YARP 2.3.0 (4154b6d1eaa0712597e3482f817b400b55268cae); upstream main 6ec4b30efe64088fc6861da0f27e5e69addc8221; Activity 1 accepted closure d381a24b9526a84fb214ee0521f0366f91697c4f.
+**Status: Complete — owner accepted and formally closed 2026-12-03.** 2026-12-03. Owner approved structure, research sequence and prioritization. Stable YARP 2.3.0 (4154b6d1eaa0712597e3482f817b400b55268cae); upstream main 6ec4b30efe64088fc6861da0f27e5e69addc8221; Activity 1 accepted closure d381a24b9526a84fb214ee0521f0366f91697c4f.
 
 ## Executive summary
 Recommend focused upstream correctness and operational contributions, not a fork or broad new core features. Current backlog: 185 open issues, 10 open PRs (3 drafts), 26 bug-labeled issues, 152 issues older than Dec 2024. All items inventoried, five original candidates directly refreshed and source/test/documentation assessed, all 10 PR discussion timelines read. Open does not mean verified defect.
@@ -26,5 +26,17 @@ Recommend focused upstream correctness and operational contributions, not a fork
 - [Contribution strategy and multidisciplinary review](contribution-strategy.md)
 - [Evidence and limitations](evidence.md)
 
-## Recommended next decision
-Owner review of bounded Activity 3 findings, recommended sequencing and limitations. No implied authorization of experiments (recommended V1/V2), implementation, upstream contact, contribution, fork or subsequent activity. Activity 2 assessment is prepared for its separate owner gate; Activity 4 preliminary findings were reviewed at 443254c and remain in progress. Reconcile final ecosystem findings before selecting a feature. Formal closure requires separate owner acceptance and a verified commit.
+## Owner acceptance and formal closure
+
+- **Decision date:** 2026-12-03.
+- **Accepted assessment revision:** [973af4990218743acc617e149806830155d91d19](https://github.com/infoconex/yarp-research/commit/973af4990218743acc617e149806830155d91d19).
+- **Disposition:** Approved and closed, including contribution recommendations and documented limitations.
+- **Scope:** Bounded research assessment only. Source-derived hypotheses remain unverified by independent reproduction. The proposed validation plans, including V1 and V2, remain proposals, not authorizations.
+
+Owner instruction:
+
+> I approve the final Activity 3 assessment, contribution recommendations and documented limitations. Record acceptance, commit and verify formal closure within the Activity 3 directory only. Do not begin experiments, implementation or subsequent activities.
+
+All assessment findings, evidence, diagrams, datasets and limitations remain preserved at the accepted revision. Historical pending-acceptance wording in supporting documents describes their preparation state; this README records the controlling closure decision. Activity 4 findings consumed by Activity 3 were preliminary at the cited research revision; reconcile the final ecosystem assessment before selecting new extension implementations.
+
+No experiments, implementation, upstream contact, issue creation, PR submission, fork or subsequent activities are authorized by this acceptance. Each remains subject to its separate approval gate. No shared or other activity documents are changed by this closure.
