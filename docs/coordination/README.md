@@ -1,5 +1,10 @@
 # Research coordination
 
+## Current 8A execution disposition — community foundation accepted
+
+[Formal acceptance and explicit sequential resumption](../research/08a-upstream-validation/experiments/labs/community/acceptance.md); accepted baseline 93d06245b93ca56cc6db8d7001a519b7eb83c7db. Foundation closed, both amendments/common delta accepted. 8A.1 OPEN and authorized to resume now; 8A.2 OPEN and authorized after 8A.1 releases local resources (no dependency on 8A.1 result). Package-specific implementation and exact restore/build/control qualification remain required; no experiments executed in coordination. Historical execution holds below are superseded only to this extent.
+
+
 Owner approved 2026-12-03: all recommended research plan refinements, repository structure, parallel execution strategy and autonomous research authorization. Separate explicit gates remain for experiments, implementation, architectural commitments, upstream submissions and formal acceptance. Launch each first-wave prompt to start its bounded work. Conditional prompts are not experimental authorization. No remaining activity has been executed by coordination.
 
 - [Consolidation](consolidation.md)
@@ -36,6 +41,6 @@ Owner accepted and formally closed the validated [shared foundation](../research
 
 [Foundation closure](https://github.com/infoconex/yarp-research/commit/09b1ffa0a622ae9c8f54a3e724685e0ec1537bbe) is verified. [Separate Docker proposals](../research/08a-upstream-validation/experiments/labs/amendments/README.md) are ready for owner acceptance; common contract applies to both. Both remain suspended. Recommend sequential 8A.1 then 8A.2 with no overlap; not a dependency on experimental outcome. No toolchain qualification, YARP build or test executed.
 
-## Community-friendly lab revision (owner decision f6e369e)
+## Historical community-friendly lab revision (owner decision f6e369e)
 
 [Portable foundation candidate](../research/08a-upstream-validation/experiments/labs/community/README.md) and [replacement amendment proposals](../research/08a-upstream-validation/experiments/labs/amendments/community-contract.md). 8A.1 paused following its earlier authorized qualification; 8A.2 remains suspended. Both require revised foundation validation/acceptance, individual amendment acceptance and explicit resumption. No YARP tests. Historical evidence unchanged.

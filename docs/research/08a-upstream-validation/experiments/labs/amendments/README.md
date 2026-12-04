@@ -8,10 +8,10 @@
 
 Each package retains its accepted specification, all exact SDKs/runtimes and acceptance thresholds. Proposed 2 CPU / 4 GiB / 25 GiB free per package; native AMD64 Docker Desktop, Ubuntu 24.04.5; serial execution. Neither reduced profile nor historical toolchains qualified. Explicit owner acceptance of each amendment and owner resumption required; staged qualification before tests. Owner may accept one without accepting the other. Recommend 8A.1 first, then 8A.2 after resource release, no dependency on results. See coordination prompts for conditional standalone resumption.
 
-## Community replacement proposals (current)
+## Community replacement amendments (accepted)
 
 - [Common community delta](community-contract.md)
 - [8A.1](8a-1-community.md)
 - [8A.2](8a-2-community.md)
 
-Earlier 8A.1 proposal accepted at 77bcbfc; paused by f6e369e. Earlier 8A.2 proposal not accepted. These new proposals require explicit acceptance after revised foundation smoke. No experiments authorized by drafting.
+Earlier 8A.1 proposal accepted at 77bcbfc; paused by f6e369e. Earlier 8A.2 proposal not accepted. Both replacement amendments and the common contract accepted at 93d06245b93ca56cc6db8d7001a519b7eb83c7db; [formal acceptance and explicit sequential resumption](../community/acceptance.md). Proposal files are intentionally unchanged; acceptance record supersedes historical pending language. 8A.1 authorized now; 8A.2 authorized after resource release. Actual package qualification remains mandatory.

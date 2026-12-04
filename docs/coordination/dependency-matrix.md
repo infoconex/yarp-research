@@ -1,5 +1,10 @@
 # Remaining activity dependencies
 
+## Current 8A execution disposition — community foundation accepted
+
+[Formal acceptance and explicit sequential resumption](../research/08a-upstream-validation/experiments/labs/community/acceptance.md); accepted baseline 93d06245b93ca56cc6db8d7001a519b7eb83c7db. Foundation closed, both amendments/common delta accepted. 8A.1 OPEN and authorized to resume now; 8A.2 OPEN and authorized after 8A.1 releases local resources (no dependency on 8A.1 result). Package-specific implementation and exact restore/build/control qualification remain required; no experiments executed in coordination. Historical execution holds below are superseded only to this extent.
+
+
 ![Approved execution dependencies](assets/dependencies.svg)
 
 | ID | Work | Wave | Completion prerequisite | Owned directory |
@@ -11,8 +16,8 @@
 | 7A | [Deployment foundations](prompts/7a.md) | 1 | A1–4 accepted; reconcile relevant 6A–6C accepted findings before final disposition; independent initial research | `07a-deployment-foundations/` |
 | 7B | [Enterprise reliability and geographic architecture](prompts/7b.md) | 1 | Independent initial research; final assessment requires accepted 5, 6A, 6B, 6C, 7A | `07b-enterprise-reliability/` |
 | 8A | [Upstream validation planning](prompts/8a.md) | 1 | A2–3 accepted; planning only; execution needs owner-approved specifications | `08a-upstream-validation/` |
-| 8A.1 | [Passive health validation execution](prompts/8a-1.md) | 2 | Accepted 8A specification for 8A.1 AND accepted shared foundation + applicable Docker amendment + explicit owner resumption | `08a-upstream-validation/experiments/passive-health/` |
-| 8A.2 | [Cluster reassignment validation execution](prompts/8a-2.md) | 2 | Accepted 8A specification for 8A.2 AND accepted shared foundation + applicable Docker amendment + explicit owner resumption | `08a-upstream-validation/experiments/cluster-reassignment/` |
+| 8A.1 | [Passive health validation execution](prompts/8a-1.md) | 2 | Accepted specification and community amendment; resumption authorized; successful package qualification before tests | `08a-upstream-validation/experiments/passive-health/` |
+| 8A.2 | [Cluster reassignment validation execution](prompts/8a-2.md) | 2 | Accepted specification and community amendment; resumption authorized after 8A.1 resource release; successful package qualification before tests | `08a-upstream-validation/experiments/cluster-reassignment/` |
 | 8B | [Enterprise experiment design](prompts/8b.md) | 2 | Accepted 5, 6A–6C, 7A, 7B; independent upstream test outcomes optional unless directly required | `08b-experiment-design/` |
 | 8C.1 | [Streaming and classification experiments](prompts/8c-1.md) | 3 | Accepted 8B specification for 8C.1 AND explicit owner execution approval; verify relevant 6A closure | `08c-experiment-execution/streaming/` |
 | 8C.2 | [Admission and isolation experiments](prompts/8c-2.md) | 3 | Accepted 8B specification for 8C.2 AND explicit owner execution approval; verify relevant 6B/7A/7B closures | `08c-experiment-execution/admission/` |

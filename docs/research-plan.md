@@ -165,8 +165,8 @@ Owner approval recorded 2026-12-03. See [coordination index](coordination/README
 | 7A | [Deployment foundations](coordination/prompts/7a.md) | Authorized to launch — unstarted |
 | 7B | [Enterprise reliability and geographic architecture](coordination/prompts/7b.md) | Authorized to launch — unstarted |
 | 8A | [Upstream validation planning](coordination/prompts/8a.md) | Complete — owner accepted 2026-12-03; planning revision f10f04c |
-| 8A.1 | [Passive health validation execution](coordination/prompts/8a-1.md) | OPEN — suspended; community lab revision pending validation/acceptance; revised amendment and resumption required |
-| 8A.2 | [Cluster reassignment validation execution](coordination/prompts/8a-2.md) | OPEN — suspended; community lab revision pending validation/acceptance; revised amendment and resumption required |
+| 8A.1 | [Passive health validation execution](coordination/prompts/8a-1.md) | OPEN — authorized to resume; package qualification pending |
+| 8A.2 | [Cluster reassignment validation execution](coordination/prompts/8a-2.md) | OPEN — authorized after 8A.1 resource release; package qualification pending |
 | 8B | [Enterprise experiment design](coordination/prompts/8b.md) | Conditional — unstarted |
 | 8C.1 | [Streaming and classification experiments](coordination/prompts/8c-1.md) | Conditional — unstarted |
 | 8C.2 | [Admission and isolation experiments](coordination/prompts/8c-2.md) | Conditional — unstarted |
@@ -192,3 +192,5 @@ See [visualization guidelines](visualization-guidelines.md) for project-wide rep
 The [proposed package Docker environment amendments](research/08a-upstream-validation/experiments/labs/amendments/README.md) are ready for separate approval. Their candidate 2 CPU / 4 GiB profiles and historical SDKs are unqualified. No experiment execution authorized by amendment preparation; accepted original resource limits remain until explicit change.
 
 Community lab owner decision f6e369e pauses 8A.1 (earlier contract accepted) and keeps 8A.2 suspended. [Revised portable foundation](research/08a-upstream-validation/experiments/labs/community/README.md) and [common delta](research/08a-upstream-validation/experiments/labs/amendments/community-contract.md) await local validation and exact acceptance. No experiment runs.
+
+**Current 8A status (supersedes earlier holds):** [community foundation acceptance and explicit resumption](research/08a-upstream-validation/experiments/labs/community/acceptance.md) at validated revision 93d06245b93ca56cc6db8d7001a519b7eb83c7db. Both amendments accepted; 8A.1 authorized now, 8A.2 after 8A.1 releases resources. Package qualification and separate experimental acceptance pending. All YARP cases NOT RUN in coordination.

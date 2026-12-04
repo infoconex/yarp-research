@@ -1,6 +1,6 @@
 # Shared Docker Research Lab Foundation
 
-**Current direction:** [community Compose replacement](community/README.md) is implemented as an infrastructure-only candidate, pending clean-checkout smoke and renewed owner acceptance. [Proposed portable amendments](amendments/community-contract.md). The historical accepted foundation below remains preserved; do not use it to resume either experiment under the replacement workflow.
+**Current direction:** [community Compose replacement](community/README.md) is locally validated and formally accepted as an infrastructure-only foundation. [Current acceptance and sequential resumption](community/acceptance.md). [Accepted portable amendments at recorded revision](amendments/community-contract.md). The historical accepted foundation below remains preserved; do not use it to resume either experiment under the replacement workflow.
 
 **Foundation complete — locally validated and formally owner-accepted 2026-12-03 at implementation revision d6d8009ea0df6bb2181803958daffc53ae691f5a.** See [formal acceptance](acceptance.md) and [sanitized validation record](evidence/20261203T234115779Z.md). Both 8A.1 and 8A.2 are suspended, open, and all experimental assertions remain NOT RUN. This directory is centrally owned; it is not an experiment harness. The approved planning revision f10f04cc715b5a4b0db77db598da924c522473db and both experiment directories remain unchanged. See [requirements and amendment gates](requirements.md).
 
@@ -44,3 +44,5 @@ Foundation implementation -> local smoke evidence -> owner acceptance -> separat
 ## Proposed experiment amendments
 
 Owner authorized preparation only. See [amendment index](amendments/README.md), [8A.1](amendments/8a-1.md), [8A.2](amendments/8a-2.md) and [common contract](amendments/common-contract.md). Both await separate acceptance; no experiment work authorized by this preparation.
+
+**Current disposition:** community foundation closed; 8A.1 authorized to resume, 8A.2 authorized after resource release; YARP package qualification and result acceptance remain outstanding. Historical acceptance and proposed text below do not override this record.

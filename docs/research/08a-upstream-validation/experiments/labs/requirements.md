@@ -36,3 +36,7 @@ Both separate proposals are now prepared in [amendments/](amendments/README.md);
 ## Community reproducibility change
 
 Owner direction [f6e369e](https://github.com/infoconex/yarp-research/commit/f6e369e4267b9fcc521d1955bf522bb63cf14d10): proposed [portable contract delta](amendments/community-contract.md) explicitly changes connected egress and generic OS BuildKit bootstrap enforcement; exact scientific requirements preserved. Prior contract acceptance/evidence is historical, not authorization for new workflow. Revised foundation local validation and exact owner acceptance pending.
+
+## Current community acceptance
+
+Owner accepted the revised foundation, common contract and both amendments at 93d06245b93ca56cc6db8d7001a519b7eb83c7db; [record](community/acceptance.md), [evidence](community/validation.md). Both explicit resumption authorizations recorded; 8A.2 conditional on 8A.1 releasing resources. Prior requirements remain historical except accepted explicit delta. No YARP assertions performed.

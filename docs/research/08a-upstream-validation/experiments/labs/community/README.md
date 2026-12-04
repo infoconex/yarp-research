@@ -1,6 +1,6 @@
-# Community Docker lab (infrastructure-only candidate)
+# Community Docker lab (accepted infrastructure foundation)
 
-This is the replacement foundation proposed under [owner decision f6e369e](https://github.com/infoconex/yarp-research/commit/f6e369e4267b9fcc521d1955bf522bb63cf14d10). It does not implement or run YARP experimental cases. Both package chats remain paused until the revised foundation and their amendments are accepted. The historical foundation and qualification files remain intact.
+This is the replacement foundation proposed under [owner decision f6e369e](https://github.com/infoconex/yarp-research/commit/f6e369e4267b9fcc521d1955bf522bb63cf14d10). It does not implement or run YARP experimental cases. Foundation and both amendments accepted at exact revision 93d06245b93ca56cc6db8d7001a519b7eb83c7db; 8A.1 authorized now and 8A.2 authorized after 8A.1 releases resources. See [formal acceptance](acceptance.md). The historical foundation and qualification files remain intact.
 
 ## Run from a clean checkout
 
@@ -26,7 +26,9 @@ Pinned Ubuntu digest; connected OS bootstrap in BuildKit installs distro tools, 
 
 Connected preparation has ordinary Docker egress, not an allowlist; fixed HTTPS URLs and expected hashes constrain accepted bytes but not outbound destinations. Explicit owner acceptance of this changed risk boundary is required. APT resolution can change; derived image identity and package inventory are evidence, not bit-identical guarantee. The shared source_inputs.py helper can acquire exact detached source and record actual dependency graph hashes after a package-specific restore; it is not invoked during smoke and has not been executed here. No automated upstream dependency restore yet: package chats must add their own pinned source retrieval/restore/build and test harness after approval, using the same capped preparation and offline runner separation; full dependency graph and hashes must be preserved. This infrastructure-only smoke must never be described as an experiment result.
 
-Status: implementation candidate; Docker unavailable to coordinator; actual cold/warm/negative run pending. See [portable amendment](../amendments/community-contract.md).
+Status: local cold/warm/negative qualification complete, owner accepted; see [validation](validation.md). Docker unavailable to coordinator; owner ran locally. See [portable amendment](../amendments/community-contract.md).
 
 
 Package directories include this infrastructure-only Compose definition; their community-run.md explains the current boundary. A package owner replaces the phase commands when its approved experimental harness exists. No dependency graph lock is invented in advance.
+
+The accepted executable foundation remains at the validated revision. Do not repeat generic qualification unnecessarily. Retain the historical cache/evidence; actual package harness and qualification still required.
