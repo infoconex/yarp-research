@@ -121,6 +121,17 @@ public sealed class CommunityPassiveHealthCases
     }
 
     [Fact]
+    public void QualificationIdentity()
+    {
+        var trace = new Trace();
+        var product = typeof(IDestinationHealthUpdater).Assembly;
+        trace.Event("identity", new { runtime = Environment.Version.ToString(), core = typeof(object).Assembly.Location,
+            aspnet = typeof(DefaultHttpContext).Assembly.Location, product = product.Location,
+            informational = product.GetCustomAttributes(typeof(System.Reflection.AssemblyInformationalVersionAttribute), false)
+                .Cast<System.Reflection.AssemblyInformationalVersionAttribute>().Single().InformationalVersion });
+    }
+
+    [Fact]
     public async Task PH01()
     {
         using var f = new Fixture();
@@ -203,7 +214,7 @@ public sealed class CommunityPassiveHealthCases
         using var f = new Fixture();
         await f.Set(0, U); f.Armed("initial deadline", 10, true);
         await f.Set(4, H); await f.Set(6, U);
-        f.At(10); Action old = f.Clock.Queue(0);
+        f.At(10); Action old = f.Clock.DueAt(10).Contains(0) ? f.Clock.Queue(0) : () => f.Trace.Event("no ordinary old delivery", "old registration absent/disposed");
         var ready = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         var release = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         var delivery = Task.Run(async () => { ready.SetResult(true); await release.Task.WaitAsync(Gate); old(); });
@@ -212,6 +223,18 @@ public sealed class CommunityPassiveHealthCases
         release.SetResult(true); await delivery.WaitAsync(Gate);
         f.State("old callback after latest committed transition", U);
         f.At(16, true); f.State("latest due reset", N); f.Count("one reset", 1);
+        using var gated = new Fixture();
+        await gated.Set(0, U); await gated.Set(4, H);
+        gated.At(10); var held = gated.Clock.Queue(0);
+        var armed = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var go = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var gatedDelivery = Task.Run(async () => { armed.SetResult(true); await go.Task.WaitAsync(Gate); held(); });
+        await armed.Task.WaitAsync(Gate);
+        await gated.Set(10, U);
+        gated.Trace.Event("gate", "new U committed while old callback held");
+        go.SetResult(true); await gatedDelivery.WaitAsync(Gate);
+        gated.State("held old callback cannot reset newly committed U", U);
+        gated.At(20, true); gated.State("gated latest deadline", N);
         using var reverse = new Fixture();
         await reverse.Set(0, U); reverse.Armed("reverse first deadline", 10, true); await reverse.Set(4, H);
         reverse.At(10); var old2 = reverse.Clock.Queue(0); old2();
@@ -219,7 +242,7 @@ public sealed class CommunityPassiveHealthCases
         await reverse.Set(10, U); reverse.Armed("reverse new deadline", 20);
         reverse.At(19.999); reverse.State("reverse new U retained", U);
         reverse.At(20, true); reverse.State("reverse new deadline reset", N);
-        f.Finish(); reverse.Finish();
+        f.Finish(); gated.Finish(); reverse.Finish();
     }
 
     // PH07 is assigned to the functional lanes: requires actual applied config revisions.
@@ -230,12 +253,14 @@ public sealed class CommunityPassiveHealthCases
         using var f = new Fixture();
         await f.Set(0, U); f.Armed("initial deadline", 10, true);
         f.At(4);
-        // Capture a callback handle as if already queued; deliver only at its original due time.
-        // Queue before disposal requires due time; use the explicit standalone queued test below
-        // and characterize updater disposal without fabricating a live registration.
+        var retired = f.Clock.CaptureForDisposalSimulation(0);
         f.Updater.Dispose();
         f.Trace.Check("disposed updater removed ordinary delivery", f.Clock.DueAt(10).Length == 0);
         f.At(10, true); f.State("ordinary delivery cannot mutate disposed updater", U);
+        retired();
+        f.Trace.Event("detached-updater-characterization", new { passive = f.B.Health.Passive.ToString(), resets = f.Resets,
+            available = f.C.DestinationsState.AvailableDestinations.Select(x => x.DestinationId).ToArray() });
+        f.Trace.Check("retired updater did not rearm", f.Clock.DueAt(100).Length == 0);
         var t = new Trace(); var c = new RecordedClock(t); int calls = 0;
         var s = new EntityActionScheduler<string>(_ => { calls++; return Task.CompletedTask; }, true, false, c);
         s.ScheduleEntity("K", TimeSpan.FromSeconds(10)); c.Advance(10);

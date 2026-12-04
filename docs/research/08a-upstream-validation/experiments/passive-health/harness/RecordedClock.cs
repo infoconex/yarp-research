@@ -13,8 +13,8 @@ namespace Yarp.Research.PassiveHealth;
 
 internal sealed class Trace
 {
-    private readonly object _lock = new();
-    private int _sequence;
+    private static readonly object _lock = new();
+    private static int _sequence;
     private readonly string _path = Environment.GetEnvironmentVariable("PH_TRACE")
         ?? throw new InvalidOperationException("PH_TRACE is required for a scenario.");
     public readonly List<string> Failures = new();
@@ -104,6 +104,28 @@ internal sealed class RecordedClock : TimeProvider
             lock (_lock) Log("deliver", timer, "captured callback (may have been disposed)");
             // Both pinned implementations await already completed Tasks for these actions.
             // The callback returns after synchronous action and rearm; async actions are not modeled.
+            timer.Callback(timer.State);
+            lock (_lock) Log("delivery-return", timer);
+        };
+    }
+    // Explicit adversarial seam: capture a callback before disposal, then deliver at its
+    // recorded original due time. This simulates a previously queued delivery, not OS timing.
+    public Action CaptureForDisposalSimulation(int id)
+    {
+        Registration timer; double due;
+        lock (_lock)
+        {
+            timer = _timers[id];
+            if (timer.Disposed || !timer.Due.HasValue) throw new InvalidOperationException("No armed callback to capture");
+            due = timer.Due.Value; Log("capture-before-disposal", timer, "synthetic queued-callback seam");
+        }
+        return () =>
+        {
+            lock (_lock)
+            {
+                if (Now < due) throw new InvalidOperationException("Cannot deliver before original due");
+                Log("deliver-retired", timer, "synthetic queued-callback seam");
+            }
             timer.Callback(timer.State);
             lock (_lock) Log("delivery-return", timer);
         };

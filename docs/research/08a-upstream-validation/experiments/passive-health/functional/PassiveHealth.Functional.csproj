@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeFrameworkVersion>10.0.15</RuntimeFrameworkVersion>
+    <RollForward>Disable</RollForward>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="RecordedClock.cs" />
+    <PackageReference Include="Yarp.ReverseProxy" Version="[2.3.0]" Condition="'$(ProductPath)' == ''" />
+    <Reference Include="Yarp.ReverseProxy" Condition="'$(ProductPath)' != ''">
+      <HintPath>$(ProductPath)</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <PackageReference Include="System.IO.Hashing" Version="[8.0.0]" Condition="'$(ProductPath)' != ''" />
+  </ItemGroup>
+</Project>
