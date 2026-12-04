@@ -182,4 +182,10 @@ def run():
     dirs={r:Path("/observed")/r/trial["trial"] for r in trial["roles"] if r!="collector"}
     collector=QualificationCollector(run_id,trial,control,dirs,deadline,evidence=evidence)
     try:collector.run_trial()
+    except BaseException as e:
+        if not (evidence/"trial-result.json").exists():
+            p.write_once(evidence/"trial-result.json",{"status":"INCONCLUSIVE","scope":"QUALIFICATION_ONLY",
+                "trial":trial["trial"],"control":trial["cell_id"],"lane":trial["lane"],
+                "error_type":type(e).__name__,"reason":str(e)[:512]})
+        raise
     finally:collector.samples.close()

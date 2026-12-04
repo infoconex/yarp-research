@@ -7,6 +7,7 @@ import sys
 sys.dont_write_bytecode=True
 sys.path.insert(0,"/opt/streaming")
 from harness.orchestration import prepared,qualify
+from harness.evidence import export
 
 def main():
     if len(sys.argv)!=2:raise RuntimeError("exact qualification phase required")
@@ -15,6 +16,8 @@ def main():
     elif phase=="admit":
         prepared.cgroup_verify("collector");prepared.admit()
     elif phase=="collector":qualify.run()
+    elif phase=="export":
+        prepared.cgroup_verify("collector");export.run()
     elif phase=="role":
         run,auth,envelope,marker,binding=prepared.runtime_context()
         trial=prepared.load_trial()
