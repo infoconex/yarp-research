@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "qualification_launch_enabled": false,
+  "qualification_launch_enabled": true,
   "science_launch_enabled": false,
-  "reason": "Full scientific integration and readiness review remain incomplete; central reservation suspended. No execution.",
-  "scientific_source_ready": false
+  "scientific_source_ready": true,
+  "reason": "Source integration review complete for requesting qualification only. Fresh exclusive central reservation and reviewed preflight mandatory. Not compiled or qualified; science requires separate exact owner approval and scientific grant."
 }

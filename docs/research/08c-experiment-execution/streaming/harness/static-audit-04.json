@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "reviewed_source_revision": "6a1ca92719eb7d62116d86b12fc932044a5b2c3e",
+  "method": "Repository-only inspection and arithmetic; no compilation, runtime test, workstation command or independent human review",
+  "accepted_data_blobs": {
+    "data/budget-summary.csv": "0d27d411ad82777c6ef9ba9552bbb1703c133691",
+    "data/qualification-controls.csv": "3c3bac6317db9076c84fa54287b317df880b4f3c",
+    "data/s04-minimum-traffic.csv": "63f957f55280038a95446b89dc9926eb742c18b4",
+    "data/scientific-schedule.csv": "430ca1e62a2d36903075c7f10397f96e892c22f5",
+    "data/workload-cells.csv": "32c25b732e6b3ac22f18fe412e5bea2b6799a973"
+  },
+  "workload": {
+    "cells": 153,
+    "scientific_trials": 2028,
+    "scientific_reserved_attempts": 7632,
+    "scientific_reserved_bytes": 232926801408,
+    "classification_recipes": 46,
+    "comparator_expectations": 132,
+    "qualification_trials": 18,
+    "qualification_slots": 116,
+    "qualification_reserved_bytes": 11345428480,
+    "qualification_split_gates": 0,
+    "qualification_science_faults": 0
+  },
+  "static_hpack": {
+    "entries": 257,
+    "unique": 257,
+    "prefix_free": true
+  },
+  "declared_profiles": {
+    "prepare": {
+      "cpu": 2,
+      "memory_gib": 4,
+      "pids": 256
+    },
+    "qualification_and_science": {
+      "cpu": 4,
+      "memory_gib": 4,
+      "pids": 512,
+      "extra_swap": 0,
+      "internal_network": true,
+      "privileged": false,
+      "published_ports": false
+    },
+    "export_network": "none"
+  },
+  "required_source_files_present": [
+    "harness/entry.py",
+    "harness/orchestration/science_authority.py",
+    "harness/orchestration/science_trial.py",
+    "harness/evidence/science_export.py",
+    "harness/evidence/science_evidence.py",
+    "harness/evidence/measurements.py",
+    "harness/evidence/assertions.py",
+    "tools/Invoke-Qualification.ps1",
+    "tools/Invoke-Science.ps1",
+    "tools/Host-Lifecycle.ps1",
+    "tools/Get-Preflight.ps1",
+    "tools/New-ReviewedPreflightReceipt.ps1"
+  ],
+  "central_record_blob": "791cc424bbaa3c4db203d681fd0ceb72ca06484f",
+  "central_reservation": "SUSPENDED",
+  "disposition": "SOURCE_REVIEW_COMPLETE_FOR_QUALIFICATION_REQUEST_ONLY",
+  "actual_build": "NOT_RUN",
+  "actual_qualification": "NOT_RUN",
+  "actual_science": "NOT_RUN"
+}
