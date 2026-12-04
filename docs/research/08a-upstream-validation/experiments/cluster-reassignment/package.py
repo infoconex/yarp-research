@@ -436,14 +436,103 @@ SCIENCE_REQUESTS = {
     "functional":{"CR03":4,"CR05":24,"CR06":51,"CR07":140,"CR10":72,"CR11":84,"CR13":16,"CR14":16,"CR15":18,"CR16":8,"CR17":8}}
 STAGES = {f"CR{n:02d}":stage for stage,ns in enumerate(((1,2,3),(4,5,6),(7,8,9),(10,11,12),(13,14),(15,16,17)),1) for n in ns}
 
+PRIOR_RUN = "20261204T041050244Z-7d49ae33"
+PRIOR_REV = "951c1c1a60f554f24d31f6e2f178be9050a9f8ef"
+PRIOR_SEAL = "d8f54ab52c1a084188c577562f2042b688f1dc9c4470a1ad0df3b2034c456df6"
+PRIOR_WALL = 419.590
+RECONCILED = {("M-unit",c,1) for c in ("CR01","CR04","CR07","CR12")}
+
+def failure_exit(lane):
+    return 2 if lane=="M-unit" else 1
+
+def resume_state(run,prior,rows,assertions,requests):
+    old=E/PRIOR_RUN
+    require(old.is_dir() and not old.is_symlink(),"retained first execution required")
+    require(digest(old/"SHA256SUMS")==PRIOR_SEAL,"prior evidence seal differs")
+    entries={}
+    for line in (old/"SHA256SUMS").read_text().splitlines():
+        sha,rel=line.split("  ",1)
+        path=pathlib.PurePosixPath(rel)
+        require(not path.is_absolute() and ".." not in path.parts and rel not in entries,"invalid prior seal path")
+        f=old/rel
+        require(f.is_file() and not f.is_symlink() and digest(f)==sha,"prior evidence changed: "+rel)
+        entries[rel]=sha
+    require(len(entries)==325 and set(entries)=={f.relative_to(old).as_posix() for f in old.rglob("*") if f.is_file() and f.name!="SHA256SUMS"},"prior evidence coverage differs")
+    op=read_json(old/"prepare.json"); om=read_json(old/"runner.json")
+    require(op["source_revision"]==om["source_revision"]==PRIOR_REV and om["run"]==PRIOR_RUN,"prior source identity differs")
+    require(om["qualification"]=="EXACT_BINDINGS_NAMED_LOOPBACK_AND_SCENARIO_CONTROLS_PASS","prior qualification absent")
+    require(op["input_sha256"]==prior["input_sha256"] and op["installed"]==prior["installed"],"resume SDK/runtime inputs differ")
+    require({k:v for k,v in op["input_hashes"].items() if k!="package.py"}=={k:v for k,v in prior["input_hashes"].items() if k!="package.py"},"scientific harness changed")
+    for lane in prior["lanes"]:
+        for k in ("dll_sha256","product_sha256","runtimeconfig_sha256","graph"):
+            require(op["lanes"][lane][k]==prior["lanes"][lane][k],"resume artifact differs "+lane+" "+k)
+        require(digest(old/"qualification"/lane/"resolved-graph.json")==digest(run/"qualification"/lane/"resolved-graph.json"),"resume resolved graph differs")
+    old_summary=read_json(old/"scientific-summary.json")
+    require(len(old_summary)==52,"prior schedule count differs")
+    previous_requests={lane:0 for lane in requests}
+    reviewed={}
+    for entry in old_summary:
+        lane,case,n=entry["lane"],entry["case"],entry["repetition"]
+        key=(lane,case,n)
+        require(key in rows and key not in reviewed,"duplicate or invalid prior repetition")
+        folder=old/"raw"/lane/case/str(n)
+        es=events(folder/"trace.jsonl")
+        checks=[e["detail"] for e in es if e["kind"]=="assertion"]
+        starts=[e["detail"] for e in es if e["kind"]=="request-start"]
+        bad=[x["assertion"] for x in checks if x["status"]=="FAIL"]
+        done=[e["detail"] for e in es if e["kind"]=="scenario-completed"]
+        require([e["seq"] for e in es]==list(range(1,len(es)+1)) and len(starts)==SCIENCE_REQUESTS[lane.split("-")[1]][case],"prior trace/schedule incomplete")
+        require(checks and all(x["status"] in ("PASS","FAIL") for x in checks) and len(done)==1 and done[0]["failures"]==bad,"prior control/completion invalid")
+        require(entry["exit"]==(failure_exit(lane) if bad else 0),"prior exit mismatch")
+        if lane.endswith("-unit"):
+            report=folder/("result.xml" if lane=="M-unit" else "result.trx")
+            require(report_count(report,case,1)==(not bad),"prior native report mismatch")
+        status="FAIL" if bad else "PASS"
+        if key in RECONCILED:
+            require(entry["status"]=="INCONCLUSIVE" and entry.get("error")=="native result/trace mismatch" and status=="FAIL" and entry["exit"]==2,"unexpected reconciliation")
+        else: require(entry["status"]==status,"prior disposition differs")
+        rows[key]=status
+        reviewed[key]=status
+        previous_requests[lane]+=len(starts)
+    require(set(RECONCILED).issubset(reviewed) and list(reviewed.values()).count("PASS")==30 and list(reviewed.values()).count("FAIL")==22,"reconciliation counts differ")
+    require(previous_requests==read_json(old/"requests.json"),"prior request accounting differs")
+    require(read_json(old/"qualification-requests.json")=={"S-unit":175,"M-unit":175,"S-functional":292,"M-functional":292},"prior qualification counts differ")
+    # Preserve original sealed directory verbatim inside the new evidence package.
+    dst=run/"prior"/PRIOR_RUN
+    shutil.copytree(old,dst)
+    require(digest(dst/"SHA256SUMS")==PRIOR_SEAL and all(digest(dst/rel)==sha for rel,sha in entries.items()),"prior copy differs")
+    with (old/"results.csv").open(newline="") as f:
+        for a in csv.DictReader(f):
+            key=(a["lane"],a["case_id"],int(a["run"]))
+            require(key in reviewed,"prior assertion references unknown repetition")
+            notes=json.loads(a["notes"])
+            if key in RECONCILED:
+                require(a["status"]=="INCONCLUSIVE" and notes["raw_status"] in ("PASS","FAIL"),"prior assertion reconciliation mismatch")
+                a["status"]=notes["raw_status"]
+                notes["administrative_reconciliation"]="MTP assertion failure exit2; original CSV preserved"
+            a["evidence_path"]="prior/"+PRIOR_RUN+"/"+a["evidence_path"]
+            a["notes"]=json.dumps(notes,ensure_ascii=False)
+            assertions.append([a[k] for k in ("case_id","lane","run","assertion","expected","observed","status","evidence_path","notes")])
+    require(len(assertions)==6144,"prior assertion row count differs")
+    requests.update(previous_requests)
+    return {"prior_run":PRIOR_RUN,"prior_seal":PRIOR_SEAL,"carried":52,"corrected":4,
+            "prior_requests":previous_requests,"prior_qualification_requests":read_json(old/"qualification-requests.json")}
+
 def scientific_run(run,prior,rows,assertions,requests,control_requests,qualification_seconds):
+    resumed=resume_state(run,prior,rows,assertions,requests)
+    write(run/"resumption.json",resumed)
+    # One continuation only; preserve this state even if execution is interrupted.
+    marker=S/"cr-scientific-continuation-20261204T041050244Z-7d49ae33.json"
+    require(not marker.exists(),"scientific continuation already attempted; review evidence before further action")
+    write(marker,{"run":run.name,"prior":PRIOR_RUN})
     # Conservative allowance: charge the full baseline qualification wall time to both scientific phases.
     # Existing named native tests are not counted by the custom trace; reserve 32 request equivalents
     # for them in each unit lane, conservatively above their five selected single-test methods.
-    budgets={lane:2000-control_requests[lane]-(32 if lane.endswith("-unit") else 0) for lane in requests}
+    budgets={lane:2000-control_requests[lane]-resumed["prior_qualification_requests"][lane]-(64 if lane.endswith("-unit") else 0) for lane in requests}
     for lane,budget in budgets.items():
         kind=lane.split("-")[1]
-        require(sum(SCIENCE_REQUESTS[kind].values())*3<=budget,"scientific schedule exceeds lane cap")
+        pending=sum(SCIENCE_REQUESTS[kind][case] for (l,case,n),status in rows.items() if l==lane and status=="NOT RUN")
+        require(requests[lane]+pending<=budget,"cumulative scientific schedule exceeds lane cap")
     invalid_stages=set()
     summaries=[]
     def preserve():
@@ -453,11 +542,11 @@ def scientific_run(run,prior,rows,assertions,requests,control_requests,qualifica
         write(run/"stopped-stages.json",sorted(invalid_stages))
     preserve()
     for kind,cases in (("unit",UNIT),("functional",FUNCTIONAL)):
-        arm(min(2400-qualification_seconds,7200-elapsed()))
+        arm(min(2400-qualification_seconds-PRIOR_WALL,7200-elapsed()-PRIOR_WALL))
         for case in cases:
             for lane in ("S-"+kind,"M-"+kind):
                 for n in (1,2,3):
-                    if STAGES[case] in invalid_stages: continue
+                    if rows[(lane,case,n)]!="NOT RUN" or STAGES[case] in invalid_stages: continue
                     check_resources(True)
                     folder=run/"raw"/lane/case/str(n)
                     expected=SCIENCE_REQUESTS[kind][case]
@@ -495,7 +584,7 @@ def scientific_run(run,prior,rows,assertions,requests,control_requests,qualifica
                         require(checks and all(e["detail"].get("status") in ("PASS","FAIL","INCONCLUSIVE") for e in checks),"assertion evidence missing or invalid")
                         require(not any(e["detail"].get("status")=="INCONCLUSIVE" for e in checks),"invalid control or observability")
                         require(len(done)==1 and done[0].get("failures")==bad,"completion/assertion evidence mismatch")
-                        require(err is None and (rc==0)==(not bad) and passed==(not bad) and rc in (0,1),"native result/trace mismatch")
+                        require(err is None and passed==(not bad) and rc==(failure_exit(lane) if bad else 0),"native result/trace mismatch")
                         entry["status"]="FAIL" if bad else "PASS"
                     except Exception as exc:
                         entry["error"]=(err+"; " if err else "")+str(exc)
@@ -516,7 +605,7 @@ def scientific_run(run,prior,rows,assertions,requests,control_requests,qualifica
                         raise RuntimeError("unsafe request accounting; stop all stages")
                     check_resources(True)
                     checks=[] # prevent reuse of evidence after any subsequent exception
-    return {"attempted":len(summaries),"status_counts":{status:list(rows.values()).count(status) for status in ("PASS","FAIL","INCONCLUSIVE","NOT RUN")},"stopped_stages":sorted(invalid_stages),"requests":requests}
+    return {"attempted_this_run":len(summaries),"carried":52,"status_counts":{status:list(rows.values()).count(status) for status in ("PASS","FAIL","INCONCLUSIVE","NOT RUN")},"stopped_stages":sorted(invalid_stages),"requests":requests}
 
 def create_rows():
     return {(lane,case,n):"NOT RUN" for lane in LOCK["lanes"] for case in
@@ -551,6 +640,7 @@ def main():
     require(re.fullmatch(r"[A-Za-z0-9_-]{8,80}",token),"valid host run ID required")
     START=float(os.environ["CR_START_EPOCH"])
     require(0<=elapsed()<7200,"invalid or expired host wall start")
+    if mode=="execute": require(elapsed()+PRIOR_WALL<7200,"cumulative execution wall budget exhausted")
     require(int(os.environ["CR_HOST_FREE_BYTES"])>=LOCK["profile"]["freeDiskBytes"],"physical backing disk space not verified")
     rev=os.environ.get("CR_SOURCE_REVISION","")
     require(re.fullmatch("[0-9a-f]{40}",rev),"host source commit required")
@@ -571,7 +661,8 @@ def main():
         log=run/(phase+".log"); rc=1
         rows=create_rows(); assertions=[]; requests={lane:0 for lane in LOCK["lanes"]}
         try:
-            arm((2400-elapsed()) if phase=="prepare" else min(2400,7200-elapsed()))
+            previous=PRIOR_WALL if mode=="execute" else 0
+            arm((2400-elapsed()-previous) if phase=="prepare" else min(2400-previous,7200-elapsed()-previous))
             qualification_started=time.monotonic()
             manifest["environment"]=check_resources(phase=="runner")
             if phase=="prepare":
