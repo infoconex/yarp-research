@@ -126,6 +126,7 @@ public static class SinkHost
                     context.Response.DeclareTrailer("X-Lab-Trailer");
                 }
                 else context.Response.ContentLength = oracle.Response.Length;
+                var progress=new ProgressTrace(journal,"sink-response-progress",id.Correlation,observed);
                 var digest = await oracle.Response.WriteAsync(context.Response.Body,
                     oracle.WriteBytesPerSecond, async (count, token) =>
                     {
@@ -137,7 +138,9 @@ public static class SinkHost
                                 await hooks.ReachAsync(id.Correlation, id.Attempt, GatePhase.MidResponse,
                                     count, context.Abort, token);
                         }
+                        progress.Observe(count);
                     }, context.RequestAborted);
+                progress.Observe(digest.Bytes,final:true);
                 if (oracle.Trailers) context.Response.AppendTrailer("X-Lab-Trailer", "synthetic");
                 journal.Event("sink-last-response", id.Correlation, observed, digest.Bytes, digest.Sha256);
             }

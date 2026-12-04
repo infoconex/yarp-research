@@ -10,6 +10,7 @@ public sealed record RequestBody(long Length, Func<Stream, CancellationToken, Ta
     public static RequestBody FromPlan(PayloadPlan plan, long rate, Journal journal,
         string correlation, string attempt) => new(plan.Length, async (stream, token) =>
     {
+        var progress=new ProgressTrace(journal,"generator-upload-progress",correlation,attempt);
         bool first = true;
         var digest = await plan.WriteAsync(stream, rate, (bytes, _) =>
         {
@@ -18,8 +19,10 @@ public sealed record RequestBody(long Length, Func<Stream, CancellationToken, Ta
                 first = false;
                 journal.Event("generator-first-write", correlation, attempt, bytes);
             }
+            progress.Observe(bytes);
             return ValueTask.CompletedTask;
         }, token);
+        progress.Observe(digest.Bytes,final:true);
         journal.Event("generator-last-write", correlation, attempt, digest.Bytes, digest.Sha256);
     });
 
@@ -153,6 +156,7 @@ public sealed class GeneratorClient : IDisposable
             protocol = response.Version.ToString();
             _journal.Event("generator-headers", spec.Correlation, spec.Attempt, status.Value, protocol);
             using var stream = await response.Content.ReadAsStreamAsync(token);
+            var progress=new ProgressTrace(_journal,"generator-download-progress",spec.Correlation,spec.Attempt);
             bool first = true;
             using var hashing = new HashingBody(stream, Bounds.BodyBytes, (n, count) =>
             {
@@ -161,6 +165,7 @@ public sealed class GeneratorClient : IDisposable
                     first = false;
                     _journal.Event("generator-first-response", spec.Correlation, spec.Attempt, count);
                 }
+                if(n>0)progress.Observe(count);
             });
             byte[] buffer = new byte[16384];
             bool gated = false;
@@ -175,6 +180,7 @@ public sealed class GeneratorClient : IDisposable
                 }
             }
             var digest = hashing.CompletedDigest;
+            progress.Observe(digest.Bytes,final:true);
             string? trailer = null;
             if (response.TrailingHeaders.TryGetValues("X-Lab-Trailer", out var trailers))
             {

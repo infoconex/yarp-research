@@ -1,0 +1,34 @@
+"""Container entrypoint for qualification only; never invoke while suspended."""
+import os
+from pathlib import Path
+import sys
+
+# Avoid creating Python bytecode under immutable input trees.
+sys.dont_write_bytecode=True
+sys.path.insert(0,"/opt/streaming")
+from harness.orchestration import prepared,qualify
+
+def main():
+    if len(sys.argv)!=2:raise RuntimeError("exact qualification phase required")
+    phase=sys.argv[1]
+    if phase=="prepare":prepared.prepare()
+    elif phase=="admit":
+        prepared.cgroup_verify("collector");prepared.admit()
+    elif phase=="collector":qualify.run()
+    elif phase=="role":
+        run,auth,envelope,marker,binding=prepared.runtime_context()
+        trial=prepared.load_trial()
+        role=os.environ.get("LAB_ROLE","")
+        prepared.require(role in trial["roles"] and role!="collector","wrong qualification role")
+        prepared.cgroup_verify(role)
+        prepared.isolation()
+        dotnet,dll,_=prepared.runtime_identity(run,trial["lane"],binding)
+        env=dict(os.environ,DOTNET_ROOT=str(dotnet.parent),DOTNET_ROLL_FORWARD="Disable",DOTNET_CLI_HOME="/tmp")
+        os.execve(dotnet,[str(dotnet),str(dll),"qualification-role"],env)
+    else:raise RuntimeError("science and unregistered phase disabled")
+
+if __name__=="__main__":
+    try:main()
+    except BaseException as error:
+        print("QUALIFICATION_ENTRY_FAILED "+type(error).__name__+": "+str(error),file=sys.stderr,flush=True)
+        raise SystemExit(1)
