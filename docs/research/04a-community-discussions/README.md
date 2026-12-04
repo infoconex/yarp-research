@@ -34,4 +34,8 @@ Owner approved retaining this activity open and pursuing the read-only GraphQL e
 
 ## Versioned collection tools
 
-[PowerShell scripts and run instructions](scripts/README.md). Stage 1 metadata already validated; do not repeat it. Stage 2 [five-thread qualification](stage2-qualification.md) passed; remaining 347 records and final inventory reconciliation pending. Raw collection data stays outside the repository. No change to experiment reservations or acceptance status.
+[PowerShell scripts and run instructions](scripts/README.md). Stage 1 metadata already validated; do not repeat it. Stage 2 [five-thread qualification](stage2-qualification.md) passed; full collection subsequently passed structural reconciliation (see below). Raw collection data stays outside the repository. No change to experiment reservations or acceptance status.
+
+## Stage 2 full collection — 2026-12-04
+
+[Collection validation and encoding correction](stage2-collection-validation.md): 352/352 threads, 530 comments, 780 replies, 337 answers resolved; original and final metadata ID sets match. Correctable encoding error affects 54 threads; targeted verification and independent counts pending. Full content review and acceptance remain open. Original evidence preserved. No other activity changed.
