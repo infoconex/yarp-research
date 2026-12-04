@@ -1,0 +1,107 @@
+# NON-EXECUTABLE DESIGN: no runnable entrypoint. Never build/start while suspended.
+name: yarp-8c-1
+x-common: &common
+  image: yarp-8c-1-candidate:local
+  platform: linux/amd64
+  pull_policy: never
+  user: "10001:10001"
+  init: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  privileged: false
+  restart: "no"
+  entrypoint: ["/bin/false"]
+  profiles: ["candidate-disabled"]
+  logging:
+    driver: local
+    options:
+      max-size: "4m"
+      max-file: "2"
+x-runtime: &runtime
+  <<: *common
+  read_only: true
+  networks: [isolated]
+  tmpfs:
+    - /tmp:size=16m,mode=1777
+services:
+  prepare:
+    <<: *common
+    cpus: 2.0
+    mem_limit: 4g
+    memswap_limit: 4g
+    pids_limit: 256
+    networks: [preparation]
+    volumes:
+      - state:/state
+      - prepare-evidence:/evidence
+      - seed:/seed:ro
+  proxy:
+    <<: *runtime
+    cpus: 2.0
+    mem_limit: 2g
+    memswap_limit: 2g
+    pids_limit: 192
+    volumes:
+      - state:/state:ro
+      - control:/control:ro
+      - proxy-evidence:/evidence
+  generator:
+    <<: *runtime
+    cpus: 0.75
+    mem_limit: 512m
+    memswap_limit: 512m
+    pids_limit: 96
+    volumes:
+      - state:/state:ro
+      - control:/control:ro
+      - generator-evidence:/evidence
+  sink-a:
+    <<: *runtime
+    cpus: 0.375
+    mem_limit: 512m
+    memswap_limit: 512m
+    pids_limit: 64
+    volumes:
+      - state:/state:ro
+      - control:/control:ro
+      - sink-a-evidence:/evidence
+  sink-b:
+    <<: *runtime
+    cpus: 0.375
+    mem_limit: 512m
+    memswap_limit: 512m
+    pids_limit: 64
+    volumes:
+      - state:/state:ro
+      - control:/control:ro
+      - sink-b-evidence:/evidence
+  collector:
+    <<: *runtime
+    cpus: 0.5
+    mem_limit: 512m
+    memswap_limit: 512m
+    pids_limit: 96
+    volumes:
+      - state:/state:ro
+      - control:/control
+      - collector-evidence:/evidence
+      - proxy-evidence:/observed/proxy:ro
+      - generator-evidence:/observed/generator:ro
+      - sink-a-evidence:/observed/sink-a:ro
+      - sink-b-evidence:/observed/sink-b:ro
+networks:
+  isolated:
+    internal: true
+  preparation: {}
+volumes:
+  state: {}
+  control: {}
+  prepare-evidence: {}
+  proxy-evidence: {}
+  generator-evidence: {}
+  sink-a-evidence: {}
+  sink-b-evidence: {}
+  collector-evidence: {}
+  seed:
+    external: true
+    name: yarp-8a-2_state
