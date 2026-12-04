@@ -1,0 +1,3 @@
+# Revised foundation validation record
+
+Implementation candidate only. Decision f6e369e4267b9fcc521d1955bf522bb63cf14d10. Coordinator has no Docker, Podman or dotnet executable, no Docker socket and shell GitHub DNS resolution failed. GitHub connector commits/readback are available. No clean checkout runtime test, image build, SDK extraction/compiler run, restore or YARP experiment executed here. See [local validation instructions](README.md). Original stage 1 evidence remains historical. Pending cold, warm, negative, export/cleanup checks and formal owner acceptance. This is not a replacement acceptance record.

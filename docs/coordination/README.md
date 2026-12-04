@@ -35,3 +35,7 @@ Owner accepted and formally closed the validated [shared foundation](../research
 ### Environment amendments prepared (2026-12-03)
 
 [Foundation closure](https://github.com/infoconex/yarp-research/commit/09b1ffa0a622ae9c8f54a3e724685e0ec1537bbe) is verified. [Separate Docker proposals](../research/08a-upstream-validation/experiments/labs/amendments/README.md) are ready for owner acceptance; common contract applies to both. Both remain suspended. Recommend sequential 8A.1 then 8A.2 with no overlap; not a dependency on experimental outcome. No toolchain qualification, YARP build or test executed.
+
+## Community-friendly lab revision (owner decision f6e369e)
+
+[Portable foundation candidate](../research/08a-upstream-validation/experiments/labs/community/README.md) and [replacement amendment proposals](../research/08a-upstream-validation/experiments/labs/amendments/community-contract.md). 8A.1 paused following its earlier authorized qualification; 8A.2 remains suspended. Both require revised foundation validation/acceptance, individual amendment acceptance and explicit resumption. No YARP tests. Historical evidence unchanged.

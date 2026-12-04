@@ -6,7 +6,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
     && groupadd --gid 10001 lab && useradd --uid 10001 --gid 10001 --create-home lab \
     && mkdir -p /state /evidence /opt/lab && chown -R 10001:10001 /state /evidence \
     && dpkg-query -W -f='${Package}\t${Version}\n' > /opt/lab/os-packages.tsv
-COPY inputs.json lab.py /opt/lab/
+COPY inputs.json lab.py source_inputs.py /opt/lab/
 USER 10001:10001
 WORKDIR /state
 ENTRYPOINT ["timeout","--kill-after=5s","2400s","python3","/opt/lab/lab.py"]

@@ -23,3 +23,5 @@ Seven first-wave chats can start independently. 7A reconciles relevant 6 finding
 **2026-12-03 execution hold:** 8A.1 and 8A.2 remain open, all assertions NOT RUN. Shared Docker lab [formal acceptance](../research/08a-upstream-validation/experiments/labs/acceptance.md) is complete; accepted package-specific Docker amendments remain mandatory gates. Owner must explicitly resume each; no YARP-specific experiments under foundation authorization. 8B remains independent.
 
 Foundation accepted at 09b1ffa0a622ae9c8f54a3e724685e0ec1537bbe. [8A.1 and 8A.2 amendments](../research/08a-upstream-validation/experiments/labs/amendments/README.md) prepared, pending individual acceptance and explicit resumption; sequential local execution only, unless new approved capacity plan. Exact preflight gates remain.
+
+Community revision f6e369e: both 8A experiment packages require accepted revised portable foundation and package-specific replacement amendments, then explicit resumption and successful qualification. Prior foundation acceptance is historical; no parallel package execution on constrained owner engine.

@@ -190,6 +190,11 @@ def main():
                 require(not token.startswith("blocked-"),"no successful unused preparation; rerun prepare")
                 prior=json.loads((run/"prepare.json").read_text())
                 require(prior["status"]=="PASS" and prior["input_sha256"]==digest(INPUT) and prior["lab_script_sha256"]==digest(pathlib.Path(__file__)),"preparation identity mismatch")
+                for lane,spec in LOCK["lanes"].items():
+                    root=WORK/lane; fingerprints=prior["installed"][lane]
+                    require(digest(root/"dotnet")==fingerprints["dotnet_sha256"],"dotnet changed after preparation")
+                    require(digest(root/"shared/Microsoft.NETCore.App"/spec["runtime"]/"System.Private.CoreLib.dll")==fingerprints["corelib_sha256"],"core runtime changed")
+                    require(digest(root/"shared/Microsoft.AspNetCore.App"/spec["runtime"]/"Microsoft.AspNetCore.Hosting.dll")==fingerprints["aspnet_hosting_sha256"],"ASP.NET runtime changed")
                 for a in LOCK["artifacts"]:
                     require(digest(CACHE/a["file"],"sha512")==a["sha512"],"archive changed after preparation")
                 loopback()

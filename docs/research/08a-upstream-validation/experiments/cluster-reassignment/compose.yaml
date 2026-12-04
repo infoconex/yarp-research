@@ -1,0 +1,4 @@
+# Infrastructure qualification ONLY until the package's approved harness is implemented.
+name: yarp-8a-2
+include:
+  - ../labs/community/compose.yaml
