@@ -277,6 +277,7 @@ try{
    $requests+=[int]$trial.reserved_requests;$traffic+=[long]$trial.reserved_traffic_bytes
    Need ($requests -le 256 -and $traffic -le 16GB -and [int]$trial.concurrency -le 4) 'Qualification budget'
    $env:LAB_TRIAL=$trial.trial;$roles=@($trial.roles)
+   $trialClock=[Diagnostics.Stopwatch]::StartNew()
    CreateRoles $roles $trial.trial;StartRoles @('collector') $trial.trial
    $timer=[Diagnostics.Stopwatch]::StartNew()
    while($true){
@@ -287,6 +288,7 @@ try{
    }
    StartRoles @($roles|Where-Object{$_ -ne 'collector'}) $trial.trial
    WaitRoles $roles $trial.trial;Down $trial.trial
+   WriteJson (Join-Path $ev ($trial.trial+"-wall.json")) @{trial=$trial.trial;wall_seconds=$trialClock.Elapsed.TotalSeconds}
   }
   Need ($requests -eq 116 -and $traffic -eq 11345428480) 'Incomplete qualification enumeration'
  }
@@ -315,7 +317,7 @@ if($Phase -eq 'Qualify' -and -not $ownedActive -and $env:LAB_IMAGE_ID -match '^s
  try{
   Watch
   CreateRoles @('export') 'export'
-  Stage 'export' (Join-Path $phaseEvidence '.') '/host'
+  Stage 'export' ($phaseEvidence+'\.') '/host'
   Stage 'export' (Join-Path $out 'prepare/evidence') '/host/prepare'
   StartRoles @('export') 'export';WaitRoles @('export') 'export'
   $zip=Join-Path $exportFolder ($RunId+'.zip')

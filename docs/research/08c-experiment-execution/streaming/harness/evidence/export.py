@@ -11,6 +11,7 @@ import shutil
 
 from ..orchestration import prepared as p
 from .seal import seal,RAW_LIMIT,safe_name
+from .feasibility import project
 
 def write_csv(path,rows,columns):
     with path.open("x",encoding="utf-8",newline="") as f:
@@ -121,9 +122,12 @@ def run():
     keys=sorted({k for x in metric_rows for k in x}-{"trial","role"})
     write_csv(root/"metrics.csv",metric_rows,["trial","role",*keys])
     expected|={"cases.csv","assertions.csv","requests.csv","ledger.csv","metrics.csv"}
+    feasibility=project(p.ROOT,catalog,Path("/observed/collector"),Path("/host"))
+    p.write_once(root/"feasibility.json",feasibility)
+    expected.add("feasibility.json")
     p.write_once(root/"manifest.json",{"schema":1,"run":run,"scope":"QUALIFICATION_ONLY",
         "status":"REVIEW_REQUIRED" if all_pass and host["status"]=="COMPLETED" else "INCONCLUSIVE",
-        "science":"NOT RUN","reservation":authority.reservation,
+        "science":"NOT RUN","feasibility":feasibility["status"],"reservation":authority.reservation,
         "implementation_revision":authority.implementation_revision,"image_id":envelope["image_id"],
         "host":host,"planned_trials":18,"planned_attempts":116,"all_trial_controls_passed":all_pass,
         "completed_trials":sum(x["status"]=="PASS" for x in cases),

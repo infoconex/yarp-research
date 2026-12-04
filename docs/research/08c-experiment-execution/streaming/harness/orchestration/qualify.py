@@ -66,6 +66,11 @@ class QualificationCollector(Collector):
         require(not self.matching("resolver-sentinel-hit"),"resolver accessed sentinel")
         require(not self.matching("negative-resend-start") and not self.matching("generator-repeat"),
                 "unexpected resend in qualification")
+        # Count transport header attempts separately from logical invocations.
+        client_headers=self.matching("http-request-headers-start",role="generator",correlation=corr)
+        proxy_headers=self.matching("http-request-headers-start",role="proxy",correlation=corr)
+        require(len(client_headers)==(0 if expect["tls_failure"] else 1)
+                and len(proxy_headers)==expect["forwards"],"qualification transport-attempt count")
         if expect["tls_failure"]:
             require(observed["Correlation"]==corr and observed["Connected"] is True
                     and observed["Rejected"] is True and observed["Probe"]==a["tls_probe"]
@@ -77,6 +82,10 @@ class QualificationCollector(Collector):
         require(observed["Protocol"]==protocol,"client protocol mismatch")
         if expect["commits"]:
             require(oracle is not None and observed["Response"]==oracle["response"],"response hash/count mismatch")
+            for role in ["generator"]+([] if self.trial["mode"]=="direct" else ["proxy"]):
+                body=exactly_one(self.matching("http-request-content-stop",role=role,correlation=corr),
+                                 "transport body completion")
+                require(body["bytes"]==oracle["request"]["Bytes"],"transport body-byte count")
             target="sink-"+expect["target"].lower()
             commit=exactly_one(commits,"commit")
             require(sink[0]["role"]==commit["role"]==target and commit["bytes"]==oracle["request"]["Bytes"]
@@ -123,6 +132,7 @@ class QualificationCollector(Collector):
             if role!="generator":self.role_signal(role,"stop")
         for role in self.readers:
             if role!="generator":self.wait(lambda:len(self.matching("role-stopped",role=role))==1,10)
+        require(not self.matching("http-unbound-event"),"unbound transport telemetry")
         durations=[]
         for a in self.attempts.values():
             corr=a["correlation"];control=self.trial["cell_id"]
@@ -143,11 +153,22 @@ class QualificationCollector(Collector):
                 end=exactly_one(self.matching("generator-last-write",correlation=corr),"warmup last write")
                 require(seconds_between(offered,end)>=15,"warmup duration")
         self.poll()
+        sample_summary={}
+        for role,directory in self.dirs.items():
+            with (directory/"metrics.csv").open(encoding="utf-8",newline="") as stream:
+                rows=list(csv.DictReader(stream))
+            require(rows and all(int(row["oom"])==0 and int(row["oom_kill"])==0
+                    and int(row["swap_current"])==0 and 0<=int(row["active_streams"])<=4
+                    for row in rows),"missing or unsafe role metrics")
+            gaps=[(int(b["ticks"])-int(a["ticks"]))/int(a["frequency"])
+                  for a,b in zip(rows,rows[1:])]
+            sample_summary[role]={"samples":len(rows),"max_sample_gap_seconds":max(gaps,default=None),
+                                  "rss_peak_bytes":max(int(x["rss_bytes"]) for x in rows)}
         self.samples.close()
         report={"status":"PASS","scope":"QUALIFICATION_ONLY","trial":self.trial["trial"],
                 "control":self.trial["cell_id"],"lane":self.trial["lane"],
                 "attempts":results,"calibration":calibration,"durations":durations,
-                "observed_concurrency":complete["bytes"],"reserved_requests":self.trial["reserved_requests"],
+                "sample_summary":sample_summary,"observed_concurrency":complete["bytes"],"reserved_requests":self.trial["reserved_requests"],
                 "reserved_traffic_bytes":self.trial["reserved_traffic_bytes"],
                 "elapsed_seconds":time.monotonic()-self.phase_started,
                 "role_boots":{role:r.boot for role,r in self.readers.items()}}
