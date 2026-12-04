@@ -298,10 +298,11 @@ def invoke_unit(lane, info, method, folder, expected=1, trace=False, limit=30):
               "/Logger:trx;LogFileName=result.trx","/ResultsDirectory:"+str(folder)]
         report=folder/"result.trx"
     else:
-        args=[dotnet(lane),dll,"--filter-method",method,"--report-xunit","--report-xunit-filename","result.xml",
+        args=[dotnet(lane),dll,"--filter-method",method,"--report-xunit-xml","--report-xunit-xml-filename","result.xml",
               "--results-directory",folder,"--seed","3083","--parallel","none"]
         report=folder/"result.xml"
     rc=call(args,folder/"stdout-stderr.log",env,dll.parent,limit,True)
+    require(report.is_file(),f"native runner exit {rc}: missing {report.name}; inspect stdout-stderr.log")
     passed=report_count(report,short,expected)
     require((rc==0)==passed,"native runner exit/report mismatch")
     return rc,passed
@@ -322,8 +323,11 @@ def qualify_identity(lane,info,run):
             helpfile=q/"native-help.log"
             call([dotnet(lane),dll,"--help"],helpfile,env_for(lane,PRODUCT/lane),dll.parent,30)
             helptext=helpfile.read_text()
-            for switch in ("--filter-method","--report-xunit","--seed","--parallel"):
-                require(switch in helptext,"actual MTP runner lacks required switch "+switch)
+            # Match complete option lines, not prefixes of different options.
+            for switch in ("--filter-method","--report-xunit-xml","--report-xunit-xml-filename",
+                           "--results-directory","--seed","--parallel"):
+                require(re.search(r"^\s*"+re.escape(switch)+r"\s*$",helptext,re.MULTILINE) is not None,
+                        "actual MTP runner lacks required switch "+switch)
         rc,passed=invoke_unit(lane,info,CLASS+"QualificationIdentity",q/"identity",trace=True)
     else:
         rc,passed=invoke_functional(lane,info,"identity",q/"identity")
