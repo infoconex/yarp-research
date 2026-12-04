@@ -1,0 +1,439 @@
+{
+  "name": "${LAB_PROJECT:?required}",
+  "services": {
+    "collector": {
+      "image": "${LAB_IMAGE:?required}",
+      "platform": "linux/amd64",
+      "pull_policy": "never",
+      "user": "10001:10001",
+      "init": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "privileged": false,
+      "restart": "no",
+      "profiles": [
+        "science"
+      ],
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "4m",
+          "max-file": "2"
+        }
+      },
+      "environment": {
+        "LAB_RUN": "${LAB_RUN:?required}",
+        "LAB_IMAGE_ID": "${LAB_IMAGE_ID:?required}",
+        "LAB_SECONDS": "${LAB_SECONDS:?required}",
+        "LAB_TRIAL": "${LAB_TRIAL:-none}",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_CLI_HOME": "/tmp",
+        "LAB_ROLE": "collector",
+        "LAB_GENERATION": "${LAB_GENERATION:-1}"
+      },
+      "entrypoint": [
+        "python3",
+        "/opt/streaming/harness/entry.py",
+        "science-collector"
+      ],
+      "cpus": 0.5,
+      "mem_limit": "512m",
+      "memswap_limit": "512m",
+      "pids_limit": 96,
+      "read_only": true,
+      "networks": [
+        "isolated"
+      ],
+      "tmpfs": [
+        "/tmp:size=16m,mode=1777"
+      ],
+      "volumes": [
+        "state:/state:ro",
+        "control:/control",
+        "collector-evidence:/evidence",
+        "proxy-evidence:/observed/proxy:ro",
+        "sink-a-evidence:/observed/sink-a:ro",
+        "sink-b-evidence:/observed/sink-b:ro",
+        "generator-evidence:/observed/generator:ro",
+        "proxy-tls:/tls/proxy",
+        "sink-a-tls:/tls/sink-a",
+        "sink-b-tls:/tls/sink-b"
+      ]
+    },
+    "proxy": {
+      "image": "${LAB_IMAGE:?required}",
+      "platform": "linux/amd64",
+      "pull_policy": "never",
+      "user": "10001:10001",
+      "init": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "privileged": false,
+      "restart": "no",
+      "profiles": [
+        "science"
+      ],
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "4m",
+          "max-file": "2"
+        }
+      },
+      "environment": {
+        "LAB_RUN": "${LAB_RUN:?required}",
+        "LAB_IMAGE_ID": "${LAB_IMAGE_ID:?required}",
+        "LAB_SECONDS": "${LAB_SECONDS:?required}",
+        "LAB_TRIAL": "${LAB_TRIAL:-none}",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_CLI_HOME": "/tmp",
+        "LAB_ROLE": "proxy",
+        "DOTNET_EnableDiagnostics": "0",
+        "LAB_GENERATION": "${LAB_GENERATION:-1}"
+      },
+      "entrypoint": [
+        "python3",
+        "/opt/streaming/harness/entry.py",
+        "science-role"
+      ],
+      "cpus": 2,
+      "mem_limit": "2g",
+      "memswap_limit": "2g",
+      "pids_limit": 192,
+      "read_only": true,
+      "networks": [
+        "isolated"
+      ],
+      "tmpfs": [
+        "/tmp:size=16m,mode=1777"
+      ],
+      "volumes": [
+        "state:/state:ro",
+        "control:/control:ro",
+        "proxy-evidence:/evidence",
+        "proxy-tls:/tls:ro"
+      ],
+      "ipc": "none"
+    },
+    "sink-a": {
+      "image": "${LAB_IMAGE:?required}",
+      "platform": "linux/amd64",
+      "pull_policy": "never",
+      "user": "10001:10001",
+      "init": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "privileged": false,
+      "restart": "no",
+      "profiles": [
+        "science"
+      ],
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "4m",
+          "max-file": "2"
+        }
+      },
+      "environment": {
+        "LAB_RUN": "${LAB_RUN:?required}",
+        "LAB_IMAGE_ID": "${LAB_IMAGE_ID:?required}",
+        "LAB_SECONDS": "${LAB_SECONDS:?required}",
+        "LAB_TRIAL": "${LAB_TRIAL:-none}",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_CLI_HOME": "/tmp",
+        "LAB_ROLE": "sink-a",
+        "DOTNET_EnableDiagnostics": "0",
+        "LAB_GENERATION": "${LAB_GENERATION:-1}"
+      },
+      "entrypoint": [
+        "python3",
+        "/opt/streaming/harness/entry.py",
+        "science-role"
+      ],
+      "cpus": 0.375,
+      "mem_limit": "512m",
+      "memswap_limit": "512m",
+      "pids_limit": 64,
+      "read_only": true,
+      "networks": [
+        "isolated"
+      ],
+      "tmpfs": [
+        "/tmp:size=16m,mode=1777"
+      ],
+      "volumes": [
+        "state:/state:ro",
+        "control:/control:ro",
+        "sink-a-evidence:/evidence",
+        "sink-a-tls:/tls:ro"
+      ],
+      "ipc": "none"
+    },
+    "sink-b": {
+      "image": "${LAB_IMAGE:?required}",
+      "platform": "linux/amd64",
+      "pull_policy": "never",
+      "user": "10001:10001",
+      "init": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "privileged": false,
+      "restart": "no",
+      "profiles": [
+        "science"
+      ],
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "4m",
+          "max-file": "2"
+        }
+      },
+      "environment": {
+        "LAB_RUN": "${LAB_RUN:?required}",
+        "LAB_IMAGE_ID": "${LAB_IMAGE_ID:?required}",
+        "LAB_SECONDS": "${LAB_SECONDS:?required}",
+        "LAB_TRIAL": "${LAB_TRIAL:-none}",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_CLI_HOME": "/tmp",
+        "LAB_ROLE": "sink-b",
+        "DOTNET_EnableDiagnostics": "0",
+        "LAB_GENERATION": "${LAB_GENERATION:-1}"
+      },
+      "entrypoint": [
+        "python3",
+        "/opt/streaming/harness/entry.py",
+        "science-role"
+      ],
+      "cpus": 0.375,
+      "mem_limit": "512m",
+      "memswap_limit": "512m",
+      "pids_limit": 64,
+      "read_only": true,
+      "networks": [
+        "isolated"
+      ],
+      "tmpfs": [
+        "/tmp:size=16m,mode=1777"
+      ],
+      "volumes": [
+        "state:/state:ro",
+        "control:/control:ro",
+        "sink-b-evidence:/evidence",
+        "sink-b-tls:/tls:ro"
+      ],
+      "ipc": "none"
+    },
+    "generator": {
+      "image": "${LAB_IMAGE:?required}",
+      "platform": "linux/amd64",
+      "pull_policy": "never",
+      "user": "10001:10001",
+      "init": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "privileged": false,
+      "restart": "no",
+      "profiles": [
+        "science"
+      ],
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "4m",
+          "max-file": "2"
+        }
+      },
+      "environment": {
+        "LAB_RUN": "${LAB_RUN:?required}",
+        "LAB_IMAGE_ID": "${LAB_IMAGE_ID:?required}",
+        "LAB_SECONDS": "${LAB_SECONDS:?required}",
+        "LAB_TRIAL": "${LAB_TRIAL:-none}",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_CLI_HOME": "/tmp",
+        "LAB_ROLE": "generator",
+        "DOTNET_EnableDiagnostics": "0",
+        "LAB_GENERATION": "${LAB_GENERATION:-1}"
+      },
+      "entrypoint": [
+        "python3",
+        "/opt/streaming/harness/entry.py",
+        "science-role"
+      ],
+      "cpus": 0.75,
+      "mem_limit": "512m",
+      "memswap_limit": "512m",
+      "pids_limit": 96,
+      "read_only": true,
+      "networks": [
+        "isolated"
+      ],
+      "tmpfs": [
+        "/tmp:size=16m,mode=1777"
+      ],
+      "volumes": [
+        "state:/state:ro",
+        "control:/control:ro",
+        "generator-evidence:/evidence"
+      ],
+      "ipc": "none"
+    },
+    "admit": {
+      "image": "${LAB_IMAGE:?required}",
+      "platform": "linux/amd64",
+      "pull_policy": "never",
+      "user": "10001:10001",
+      "init": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "privileged": false,
+      "restart": "no",
+      "profiles": [
+        "science"
+      ],
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "4m",
+          "max-file": "2"
+        }
+      },
+      "environment": {
+        "LAB_RUN": "${LAB_RUN:?required}",
+        "LAB_IMAGE_ID": "${LAB_IMAGE_ID:?required}",
+        "LAB_SECONDS": "${LAB_SECONDS:?required}",
+        "LAB_TRIAL": "${LAB_TRIAL:-none}",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_CLI_HOME": "/tmp",
+        "LAB_ROLE": "collector"
+      },
+      "entrypoint": [
+        "python3",
+        "/opt/streaming/harness/entry.py",
+        "science-admit"
+      ],
+      "cpus": 0.5,
+      "mem_limit": "512m",
+      "memswap_limit": "512m",
+      "pids_limit": 96,
+      "read_only": true,
+      "network_mode": "none",
+      "tmpfs": [
+        "/tmp:size=16m,mode=1777"
+      ],
+      "volumes": [
+        "state:/state:ro",
+        "control:/control",
+        "admission-evidence:/evidence"
+      ]
+    },
+    "export": {
+      "image": "${LAB_IMAGE:?required}",
+      "platform": "linux/amd64",
+      "pull_policy": "never",
+      "user": "10001:10001",
+      "init": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "privileged": false,
+      "restart": "no",
+      "profiles": [
+        "science"
+      ],
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "4m",
+          "max-file": "2"
+        }
+      },
+      "environment": {
+        "LAB_RUN": "${LAB_RUN:?required}",
+        "LAB_IMAGE_ID": "${LAB_IMAGE_ID:?required}",
+        "LAB_SECONDS": "${LAB_SECONDS:?required}",
+        "LAB_TRIAL": "${LAB_TRIAL:-none}",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_CLI_HOME": "/tmp",
+        "LAB_ROLE": "collector"
+      },
+      "entrypoint": [
+        "python3",
+        "/opt/streaming/harness/entry.py",
+        "science-export"
+      ],
+      "cpus": 0.5,
+      "mem_limit": "512m",
+      "memswap_limit": "512m",
+      "pids_limit": 96,
+      "read_only": true,
+      "network_mode": "none",
+      "tmpfs": [
+        "/tmp:size=16m,mode=1777"
+      ],
+      "volumes": [
+        "state:/state:ro",
+        "control:/control:ro",
+        "export-evidence:/evidence",
+        "host-evidence:/host",
+        "admission-evidence:/observed/admit:ro",
+        "collector-evidence:/observed/collector:ro",
+        "proxy-evidence:/observed/proxy:ro",
+        "sink-a-evidence:/observed/sink-a:ro",
+        "sink-b-evidence:/observed/sink-b:ro",
+        "generator-evidence:/observed/generator:ro"
+      ]
+    }
+  },
+  "networks": {
+    "isolated": {
+      "internal": true
+    }
+  },
+  "volumes": {
+    "state": {
+      "external": true,
+      "name": "${LAB_QUALIFIED_STATE:?required}"
+    },
+    "control": {},
+    "collector-evidence": {},
+    "proxy-evidence": {},
+    "sink-a-evidence": {},
+    "sink-b-evidence": {},
+    "generator-evidence": {},
+    "proxy-tls": {},
+    "sink-a-tls": {},
+    "sink-b-tls": {},
+    "admission-evidence": {},
+    "export-evidence": {},
+    "host-evidence": {}
+  }
+}

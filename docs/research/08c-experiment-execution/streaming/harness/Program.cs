@@ -4,9 +4,9 @@ using System.Text.Json;
 
 namespace StreamingLab;
 
-// Qualification-only role entry. This is NOT host authorization. The
-// Dockerfile candidate remains inert until the entire package is reviewed.
-// No science or general execution entry point, no arbitrary paths/hosts.
+// Distinct qualification/science role entrypoints. Neither grants authority.
+// Both require reviewed immutable code; science additionally requires a fresh
+// externally authorized, one-use scientific admission marker and frozen plan.
 public static class Program
 {
     private static readonly JsonSerializerOptions JsonOptions=new()
@@ -37,28 +37,55 @@ public static class Program
     {
         try
         {
+            if(args.Length!=1||args[0] is not ("qualification-role" or "qualification-tls" or "science-role" or "science-tls"))
+                throw new InvalidDataException("Unregistered role entry");
+            bool science=args[0].StartsWith("science-",StringComparison.Ordinal);
             using(var release=JsonDocument.Parse(File.ReadAllBytes("/opt/streaming/harness/release-status.json")))
             {
-                if(!release.RootElement.GetProperty("qualification_launch_enabled").GetBoolean()||
-                    release.RootElement.GetProperty("science_launch_enabled").GetBoolean())
+                var state=release.RootElement;
+                if(!state.GetProperty("qualification_launch_enabled").GetBoolean()||
+                    state.GetProperty("science_launch_enabled").GetBoolean()||
+                    science&&(!state.TryGetProperty("scientific_source_ready",out var ready)||!ready.GetBoolean()))
                     throw new InvalidDataException("Repository implementation hold");
             }
-            if(args.Length!=1||args[0] is not ("qualification-role" or "qualification-tls"))
-                throw new InvalidDataException("Qualification-only entry required");
             string role=Environment.GetEnvironmentVariable("LAB_ROLE")??"";
-            bool tlsStage=args[0]=="qualification-tls";
+            bool tlsStage=args[0].EndsWith("-tls",StringComparison.Ordinal);
             if(tlsStage?role!="collector":role is not ("generator" or "proxy" or "sink-a" or "sink-b"))
                 throw new InvalidDataException("Unknown role");
             string trialName=Environment.GetEnvironmentVariable("LAB_TRIAL")??"";
             if(!System.Text.RegularExpressions.Regex.IsMatch(trialName,@"\A[A-Za-z0-9_-]{1,80}\z"))
                 throw new InvalidDataException("Invalid trial label");
             string control="/control/"+trialName;
-            var launch=Read<Launch>(control+"/"+role+".launch.json");
+            string generation=Environment.GetEnvironmentVariable("LAB_GENERATION")??"1";
+            if(generation!="1"&&(!science||role!="proxy"||generation!="2"||tlsStage))
+                throw new InvalidDataException("Invalid role generation");
+            var launch=Read<Launch>(control+"/"+role+(generation=="2"?"-g2":"")+".launch.json");
             if(launch.Role!=role||launch.Reservation=="8C1-QUAL-20261203-01"||
-                !launch.Reservation.StartsWith("8C1-QUAL-",StringComparison.Ordinal)||
-                launch.DeadlineSeconds is <1 or >900||
+                !launch.Reservation.StartsWith(science?"8C1-SCI-":"8C1-QUAL-",StringComparison.Ordinal)||
+                launch.DeadlineSeconds<1||launch.DeadlineSeconds>(science?33000:900)||
                 !System.Text.RegularExpressions.Regex.IsMatch(launch.Run,@"\A[A-Za-z0-9_-]{1,64}\z"))
                 throw new InvalidDataException("Invalid qualification launch binding");
+            if(science)
+            {
+                const string admitted="/control/science-admitted.json";
+                if(Hash(admitted)!=launch.MarkerSha256)throw new InvalidDataException("Scientific marker hash mismatch");
+                using var sci=JsonDocument.Parse(File.ReadAllBytes(admitted));
+                var s=sci.RootElement;
+                if(s.GetProperty("kind").GetString()!="SCIENCE_ADMITTED"||
+                    s.GetProperty("run_id").GetString()!=launch.Run||
+                    s.GetProperty("reservation").GetString()!=launch.Reservation||
+                    s.GetProperty("index_sha256").GetString()!=Hash("/control/science-plan-index.json"))
+                    throw new InvalidDataException("Scientific authority binding mismatch");
+                using var index=JsonDocument.Parse(File.ReadAllBytes("/control/science-plan-index.json"));
+                if(index.RootElement.GetProperty("trials").GetProperty(trialName).GetString()!=launch.TrialSha256)
+                    throw new InvalidDataException("Scientific frozen plan mismatch");
+                using var reserved=JsonDocument.Parse(File.ReadAllBytes(control+"/reserved.json"));
+                if(reserved.RootElement.GetProperty("trial").GetString()!=trialName||
+                    reserved.RootElement.GetProperty("marker_sha256").GetString()!=launch.MarkerSha256)
+                    throw new InvalidDataException("Scientific trial not reserved");
+            }
+            else
+            {
             string marker="/state/runs/"+launch.Run+"/markers/prepared.json";
             if(Hash(marker)!=launch.MarkerSha256)
                 throw new InvalidDataException("Prepared marker hash mismatch");
@@ -79,12 +106,14 @@ public static class Program
                     d.GetProperty("reservation").GetString()!=launch.Reservation)
                     throw new InvalidDataException("Unconsumed/wrong qualification marker");
             }
+            }
             string trialPath=control+"/trial.json";
             if(Hash(trialPath)!=launch.TrialSha256)
                 throw new InvalidDataException("Trial binding mismatch");
             using var input=File.OpenRead(trialPath);
-            var trial=TrialDescriptor.Read(input,qualificationOnly:true);
+            var trial=TrialDescriptor.Read(input,qualificationOnly:!science);
             if(trial.Trial!=trialName) throw new InvalidDataException("Trial name mismatch");
+            if(!science)
             using(var catalog=JsonDocument.Parse(File.ReadAllBytes(
                 "/opt/streaming/harness/qualification-trials.json")))
             using(var actual=JsonDocument.Parse(File.ReadAllBytes(trialPath)))
@@ -119,7 +148,7 @@ public static class Program
                 "/tls/"+trialName+"/leaf.pfx",string.Empty,X509KeyStorageFlags.EphemeralKeySet):null;
             using var lifetime=new CancellationTokenSource(TimeSpan.FromSeconds(launch.DeadlineSeconds));
             var context=new RoleContext(launch.Run,role,trial,launch.Identity,control,
-                "/evidence/"+trialName,launch.Limits,leaf,root,launch.JournalLimit);
+                "/evidence/"+trialName+(generation=="2"?"-g2":""),launch.Limits,leaf,root,launch.JournalLimit);
             if(role=="generator")await RoleRuntime.GeneratorAsync(context,fixtures,lifetime.Token);
             else await RoleRuntime.ServerAsync(context,fixtures,lifetime.Token);
             return 0;
@@ -127,7 +156,7 @@ public static class Program
         catch(Exception ex)
         {
             // Only controlled exception type in container logs; never secrets or paths.
-            Console.Error.WriteLine("QUALIFICATION_ROLE_FAILED "+ex.GetType().Name);
+            Console.Error.WriteLine("LAB_ROLE_FAILED "+ex.GetType().Name);
             return 1;
         }
     }
