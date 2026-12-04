@@ -23,3 +23,7 @@ Material leads: #1935 historical route/global plugin demand and supported handle
 - [Multidisciplinary review, limitations and acceptance checklist](review.md)
 
 Do not close from this checkpoint. Restore reliable read-only pagination or arrange a separate authorized export without using the reserved workstation. Resume with actual category/state totals, per-thread and per-reply cursors, stable boundaries and deduplicated IDs. Preserve current findings as dated observations. Formal acceptance of a complete or explicitly owner-bounded assessment is separate.
+
+## Approved continuation — 2026-12-04
+
+Owner approved retaining this activity open and pursuing the read-only GraphQL export. See [staged collection procedure](graphql-export.md). Stage 1 access/inventory export NOT RUN; no final acceptance or closure. Existing checkpoint unchanged.
