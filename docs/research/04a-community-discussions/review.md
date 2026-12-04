@@ -1,21 +1,20 @@
 # Multidisciplinary review and acceptance checklist
 
-- Architecture/.NET: extension-first and configured/direct forwarding boundary; source/test assertions corroborate panic default and named limiter policy. Do not assume safe reassignment or arbitrary plugin runtime.
-- Community/governance: complete returned population metadata, not every answer substantive; distinguish role, advice, proposal, implementation and release.
-- Security: trusted host modules, claims-based routing allowlist/authorization, authenticated cache isolation, safe management access. No security audit.
-- Operations/reliability: health versus admission, unknown startup state, applied config versus draining; existing accepted defects remain controlling.
-- Performance/networking: protocol queues and reported slow uploads are scenario evidence, not verified measurements; no new experiments.
-- Evidence quality: analytic assistant review, not independent human peer review. Corpus structurally complete, corrected text independently retrieved. Title screening is heuristic. 42/352 now have explicit narrative review dispositions, with all Ideas, Show and tell, and unmarked-answer threads covered; 310 lack this depth of recorded disposition. Embedded attachments/code and linked-source checks bounded.
+- Architecture/.NET: extension-first; distinguish configured pipeline/direct forwarding, final destination fallback, transform ordering and host policy registration. No assumed safe reassignment or arbitrary runtime module loading.
+- Community/governance: complete returned population metadata and individual dispositions, historical role/decision authority not established for all. Marked answers and replies are distinct from solutions.
+- Security: host-registered trusted packages, validated destination identity, authenticated cache isolation, safe preview and explicit control-plane auth. No security audit; dependency warning suppression is a diligence lead.
+- Operations/reliability: separate health/readiness/admission, applied/drained configuration, client cancellation/downstream work completion, protocol queues. Existing accepted defects and specifications remain controlling.
+- Performance/networking: self-reported latency, memory, streaming and timeout cases are not verified performance measurements. No experiments.
+- Evidence quality: assistant analytic review, not independent human review. Collection complete relative to returned snapshot. 352 unique dispositions; 98 narrative-level and 254 excerpt-level. Automated all-message correction scan does not close narrative gap. Source/issue/test verification bounded to claims specified; no test execution. Embedded code, screenshots and linked-resource audit not exhaustive.
 
-- [x] Authorization and scoped repo ownership verified.
-- [x] All 352 returned discussions, five categories, state/answer totals independently reconciled.
-- [x] Full API thread, comment, reply and answer retrieval verified; encoding corrected in place.
-- [x] Population metrics and title screening.
-- [x] Previously accepted 13 closure records and exact revisions recorded.
-- [x] Significant additional findings and selected stable source/tests verified.
-- [x] Narrative disposition of 42 priority/category/state threads (see data/semantic-review.csv); all Ideas, Show and tell and unmarked-answer records.
-- [ ] Remaining 310 comparable thread dispositions and deeper verification where material; maintainer decision completeness.
-- [ ] Broader source/release/linked issue verification, contribution ranking and final reconciliation.
-- [ ] Final owner acceptance.
+- [x] Authorization and scoped repository ownership verified.
+- [x] 352 returned discussions, five categories, state/answer totals independently reconciled.
+- [x] Full API thread, comment, reply and answer retrieval verified; encoding corrected.
+- [x] Population metrics; all 352 content-level dispositions and exact inventory join.
+- [x] All Ideas, Show and tell and unmarked-answer records narrative-reviewed; 56 additional focused narrative dispositions (98 total).
+- [x] 13 accepted closure records and exact revisions recorded.
+- [x] Selected material source/tests/official documentation and issue/PR status verified; ranked opportunities and proposed reconciliation documented.
+- [ ] Exhaustive narrative-level review of 254 remaining excerpt-screened threads; complete historical authority/substantive-response coding and every material linked artifact not established.
+- [ ] Owner disposition and formal acceptance.
 
-Keep OPEN — no additional owner collection required. Routine work-in-progress corrections made directly; Git history records prior versions. No changes to accepted assessments, experimental reservations or upstream.
+**OPEN.** The assessment supports a bounded owner review; an exhaustive full-chain claim is not supported. The owner need not run additional collection or experiments. If the owner requires exhaustive narrative depth rather than accepting the bounded assessment, remaining 254 IDs are explicitly identifiable in the register, with corrected private source corpus and paraphrased initial dispositions retained. No accepted assessment, experiment specification, reservation or upstream record changed.
