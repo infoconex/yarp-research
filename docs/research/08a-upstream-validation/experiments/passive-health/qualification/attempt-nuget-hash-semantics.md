@@ -1,0 +1,13 @@
+# Qualification attempt — NuGet hash semantics
+
+Host run 20261204T015157672Z-b67db7c9 at 47293e2976b051ab7ef40f830f3cf2416eb5ad00. Export ZIP SHA-256 9bd22cfb9a9ec2cf4ece12f108dc3798e31bbdeddfeb070e3abc4cf1af7cfb25; ZIP integrity checked. Preparation failed after 427.1155 s; image built and S-unit restore and build returned success. No offline runner, named controls or PH cases ran. Cgroup reported no OOM or OOM kill; memory pressure observed at 4 GiB. Raw archive retained by owner, not published.
+
+## Diagnosis
+
+The owner inspected retained state using the same local image, network none, read-only state mount and capped resources. Cache contained 31 nupkg archives; exactly one matching Microsoft.NET.ILLink.Tasks/8.0.11 archive (1,450,586 bytes). Complete archive SHA-512 and sidecar matched: BDUnx2LSv8CWK3WAbPnNWt7deVdLBn4VZ5ZNUSRg4WN/Wi1x+M4WQgd2yrW+qnSSR5ll9AKhWNUsiGVWf+OsaQ==. NuGet metadata contentHash matched the exported restore log and resolved assets: zk5lnZrYJgtuJG8L4v17Ej8rZ3PUcR2iweNV08BaO5LbYHIi2wNaVNcJoLxvqgQdnjLlKnCCfVGLDr6QHeAarQ==. Source was configured dotnet-public.
+
+The verifier incorrectly compared complete archive SHA-512 with NuGet contentHash. NuGet documents the distinction: https://github.com/NuGet/Home/wiki/Nupkg-Metadata-File ; implementation https://github.com/NuGet/NuGet.Client/blob/dev/src/NuGet.Core/NuGet.Packaging/PackageExtractor.cs and https://github.com/NuGet/NuGet.Client/blob/dev/src/NuGet.Core/NuGet.Packaging/PackageArchiveReader.cs . The observations are consistent with signed-package semantics, not evidence of corruption. The diagnostic did not independently inspect the signature entry or validate its signature.
+
+## Correction and limits
+
+Compare recomputed archive SHA-512 to archive sidecar; compare NuGet metadata content SHA-512 to resolved assets, retaining both values, metadata SHA-256, configured source and signature-entry presence. Unsigned archives must also have matching archive/content hashes. Export inventory before asset cross-check; distinguish missing/duplicate archives from hash mismatch. Offline handoff rechecks exact inventory and both recorded hash types/metadata/source. NuGet's content hash is restore-derived, not independently recalculated by this verifier; signature-entry presence is not cryptographic signature validation. No changes to feed policy, dependency versions, shared foundation, test definitions or limits. Prior failed evidence remains intact. Qualification remains blocked pending a successful local retry and review. Treat next attempt as the single infrastructure qualification retry; no further retry without disposition. No scientific results.

@@ -1,6 +1,6 @@
 """8A.1 package candidate. Only test harness additions; no product edits."""
 import base64, csv, fcntl, json, os, pathlib, re, shutil, signal
-import subprocess, sys, tarfile, time, traceback, xml.etree.ElementTree as ET
+import subprocess, sys, tarfile, time, traceback, zipfile, xml.etree.ElementTree as ET
 sys.path.insert(0, "/opt/lab")
 import lab
 import source_inputs
@@ -100,6 +100,28 @@ def source_urls(config):
     doc=ET.parse(config)
     return sorted(x.attrib["value"] for x in doc.findall("./packageSources/add") if "value" in x.attrib)
 
+def package_record(p, sources):
+    # NuGet stores the complete archive hash separately from the unsigned content hash.
+    # See NuGet.Client PackageExtractor and PackageArchiveReader.GetContentHash.
+    raw=base64.b64encode(bytes.fromhex(digest(p,"sha512"))).decode()
+    side=p.with_name(p.name+".sha512")
+    require(side.is_file() and side.read_text().strip()==raw,"NuGet archive/sidecar mismatch: "+p.name)
+    meta=p.parent/".nupkg.metadata"
+    require(meta.is_file(),"missing NuGet provenance: "+p.name)
+    metadata=read_json(meta)
+    source=metadata.get("source")
+    require(source in sources,"unapproved or missing NuGet source: "+str(source))
+    content=metadata.get("contentHash")
+    require(isinstance(content,str),"missing NuGet content hash: "+p.name)
+    decoded=base64.b64decode(content,validate=True)
+    require(len(decoded)==64 and base64.b64encode(decoded).decode()==content,"invalid NuGet content hash: "+p.name)
+    with zipfile.ZipFile(p) as z:
+        signed=".signature.p7s" in z.namelist()
+    require(signed or raw==content,"unsigned NuGet archive/content hash mismatch: "+p.name)
+    # Signature presence is not signature validation; contentHash is NuGet's restore record.
+    return {"archive_sha512":raw,"content_sha512":content,"source":source,
+            "signature_entry_present":signed,"metadata_sha256":digest(meta)}
+
 def graph(work, root, run, lane, config):
     out=run/"qualification"/lane
     out.mkdir(parents=True,exist_ok=True)
@@ -112,26 +134,23 @@ def graph(work, root, run, lane, config):
     cache=work/"packages"
     for p in sorted(cache.rglob("*.nupkg")):
         rel=p.relative_to(cache).as_posix()
-        sha=base64.b64encode(bytes.fromhex(digest(p,"sha512"))).decode()
-        side=p.with_name(p.name+".sha512")
-        require(side.is_file() and side.read_text().strip()==sha,"NuGet package content mismatch: "+rel)
-        meta=p.parent/".nupkg.metadata"
-        require(meta.is_file(),"missing NuGet provenance: "+rel)
-        source=read_json(meta).get("source")
-        require(source in sources,"unapproved or missing NuGet source: "+str(source))
-        packages[rel]={"sha512":sha,"source":source}
+        packages[rel]=package_record(p,sources)
     require(packages,"no NuGet artifacts")
+    # Export before cross-checking assets, including on graph mismatch.
+    write(out/"packages.json",packages)
     resolved=read_json(out/"resolved-graph.json")
     for item in resolved:
         for key,value in item.get("libraries",{}).items():
             if value["type"]!="package": continue
             name,version=key.lower().rsplit("/",1)
             matches=[v for k,v in packages.items() if k.startswith(name+"/"+version+"/")]
-            require(len(matches)==1 and matches[0]["sha512"]==value["sha512"],"resolved asset/package hash mismatch "+key)
+            require(len(matches)==1,"resolved package archive count mismatch "+key+": "+str(len(matches)))
+            require(matches[0]["content_sha512"]==value["sha512"],
+                    "resolved asset/NuGet content hash mismatch "+key+
+                    ": metadata="+matches[0]["content_sha512"]+" assets="+str(value["sha512"]))
     for assets in root.rglob("project.assets.json"):
         doc=read_json(assets)
         require({pathlib.Path(p) for p in doc.get("packageFolders",{})}=={cache},"unexpected package folder")
-    write(out/"packages.json",packages)
     return packages
 
 def artifact(root,name,tfm):
@@ -240,11 +259,14 @@ def verify_prepared(run, prior):
         require(digest(dll)==info["dll_sha256"] and digest(pathlib.Path(info["product"]))==info["product_sha256"],"compiled DLL changed")
         require(digest(dll.with_suffix(".runtimeconfig.json"))==info["runtimeconfig_sha256"],"test runtime config changed")
         work=PRODUCT/lane
+        q=run/"qualification"/lane
+        sources=source_urls(q/"NuGet.config")
+        cache=work/"packages"
+        require({p.relative_to(cache).as_posix() for p in cache.rglob("*.nupkg")}==set(info["graph"]),
+                "package archive inventory changed")
         for rel,pkg in info["graph"].items():
-            p=work/"packages"/rel
-            sha=base64.b64encode(bytes.fromhex(digest(p,"sha512"))).decode()
-            require(sha==pkg["sha512"],"package cache changed")
-        graph_record=read_json(run/"qualification"/lane/"resolved-graph.json")
+            require(package_record(cache/rel,sources)==pkg,"package cache or provenance changed: "+rel)
+        graph_record=read_json(q/"resolved-graph.json")
         for record in graph_record:
             require(digest(pathlib.Path(info["source"])/record["path"])==record["sha256"],"restored graph changed")
     lab.loopback()
