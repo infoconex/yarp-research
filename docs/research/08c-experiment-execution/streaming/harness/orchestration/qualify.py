@@ -185,7 +185,7 @@ def run():
     require(1<=seconds<=900,"qualification time cap")
     deadline=time.monotonic()+seconds
     p.cgroup_verify("collector")
-    isolation=p.isolation()
+    isolation=p.isolation(negative=True)
     control=p.CONTROL/trial["trial"];control.mkdir(exist_ok=False)
     evidence=p.EVIDENCE/trial["trial"];evidence.mkdir(exist_ok=False)
     p.write_once(evidence/"isolation.json",isolation)

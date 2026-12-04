@@ -47,6 +47,8 @@ class ScientificCollector(QualificationCollector):
             self.prior_bytes=int(receipt["cumulative_role_raw_bytes"])
         require(0<=self.prior_bytes<self.raw_limit,"retained evidence cap")
         self.last_size_check=-1
+        self.safety_cursor=0
+        self.safety_counts={}
     def check(self):
         super().check()
         now=time.monotonic()
@@ -62,7 +64,7 @@ class ScientificCollector(QualificationCollector):
                 "unexpected client body reserialization")
         require(not self.matching("http-unbound-event"),"unbound transport evidence")
         require(not self.matching("gate-watchdog"),"fault gate watchdog is not candidate cancellation")
-        for e in self.events:
+        for e in self.events[self.safety_cursor:]:
             corr=e["correlation"]
             if not corr:continue
             require(corr in self.attempts,"unregistered correlation")
@@ -70,24 +72,27 @@ class ScientificCollector(QualificationCollector):
             oracle=self.oracles.get(corr)
             if not oracle:continue
             expect=expectation(self.trial,a,oracle,self.catalog)
+            k=(corr,e["phase"],e["role"])
+            self.safety_counts[k]=self.safety_counts.get(k,0)+1
             if e["phase"]=="sink-attempt":
                 require(e["role"]=="sink-"+a["role"].lower(),"unauthorized sink")
                 require(expect.get("target") is not None and e["role"]=="sink-"+expect["target"].lower(),
                         "wrong or forbidden sink target")
                 allowed=2 if a.get("explicit_proxy_replay") else 1
-                require(len(self.matching("sink-attempt",correlation=corr))<=allowed,"unexpected sink attempt")
+                require(sum(self.safety_counts.get((corr,"sink-attempt",r),0) for r in ("sink-a","sink-b"))<=allowed,"unexpected sink attempt")
             if e["phase"]=="commit":
                 require(e["bytes"]==oracle["request"]["Bytes"] and
                         e["detail"]==oracle["request"]["Sha256"],"incomplete or corrupt commit")
-                require(len(self.matching("commit",correlation=corr))==1,"duplicate successful commit")
+                require(sum(self.safety_counts.get((corr,"commit",r),0) for r in ("sink-a","sink-b"))==1,"duplicate successful commit")
                 require(expect.get("commits")!=0,"unexpected commit")
             if e["phase"]=="negative-resend-start":
                 require(a.get("explicit_proxy_replay") is True and e["attempt"]==corr+".2" and
-                        len(self.matching("negative-resend-start",correlation=corr))==1,"unplanned explicit replay")
+                        self.safety_counts[k]==1,"unplanned explicit replay")
             if e["phase"]=="http-request-headers-start":
                 allowed=2 if e["role"]=="proxy" and a.get("explicit_proxy_replay") else 1
-                require(len(self.matching(e["phase"],role=e["role"],correlation=corr))<=allowed,
+                require(self.safety_counts[k]<=allowed,
                         "unexpected transport send attempt")
+        self.safety_cursor=len(self.events)
     def wait_baseline(self):
         if self.trial["mode"]=="direct":return
         warm=[e for e in self.events if e["phase"]=="generator-terminal" and

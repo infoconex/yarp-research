@@ -86,7 +86,7 @@ def folders(t):
             if second.exists():yield role,second
 
 def journal_rows(t):
-    rows=[]
+    rows=[];seen=set()
     for role,folder in folders(t):
         path=folder/"events.jsonl"
         if not path.exists():continue
@@ -97,6 +97,8 @@ def journal_rows(t):
             p.require(len(rows)<=100000,"trial journal reduction bound")
             if not batch:break
         p.require(reader.complete(),"unsealed closed journal")
+        seen.add(role)
+    p.require(seen==set(t["roles"])-{"collector"},"missing role journal")
     return rows
 
 def run():
@@ -112,6 +114,9 @@ def run():
     budget=Budget(root,raw)
     marker_path=p.CONTROL/"science-admitted.json"
     marker=file_sha(marker_path) if marker_path.exists() else None
+    budget.copy(p.CONTROL/"science-authority.json","science-authority.json")
+    budget.copy(p.CONTROL/"science-go-no-go.json","science-go-no-go.json")
+    budget.copy(p.CONTROL/"reservation.md","reservation.md")
     trials=list(expand(p.ROOT))
     p.require(len(trials)==2028 and sum(t["reserved_requests"] for t in trials)==7632,"science schedule mismatch")
     catalog={(x["cell_id"],x["mode"]):x for x in p.read(p.ROOT/"harness/fixtures/s02-expectations.json")["cases"]}

@@ -109,6 +109,30 @@ def marker_controls(root,binding):
     expect_failure("repeated-consume",lambda:consume_prepared_marker(once,binding,sha))
     return findings
 
+def verify_fixtures():
+    catalog=read(ROOT/"harness/fixtures/s02.json")
+    require(catalog["fixture_count"]==len(catalog["fixtures"])==46,"fixture catalog count")
+    ids=set();result=[]
+    for f in catalog["fixtures"]:
+        require(f["id"] not in ids and 0<f["byte_count"]<=131072,"fixture identity or size")
+        ids.add(f["id"])
+        encoding={"utf8":"utf-8","utf16le":"utf-16-le","utf16be":"utf-16-be"}[f["encoding"]]
+        initial=bytes.fromhex(f["bom_hex"]);sha=hashlib.sha256(initial);size=len(initial)
+        for segment in f["segments"]:
+            b=segment["text"].encode(encoding,errors="strict")
+            repeat=segment["repeat"]
+            require(type(repeat) is int and repeat>0 and b and size+len(b)*repeat<=f["byte_count"],"recipe bound")
+            for _ in range(repeat):sha.update(b)
+            size+=len(b)*repeat
+        require(size==f["byte_count"] and sha.hexdigest()==f["sha256"],"independent fixture checksum")
+        offsets=f["split_offsets"]
+        require(offsets==sorted(set(offsets)) and all(0<x<size for x in offsets),"split range")
+        require(f["pause_after_offset"] is None or f["pause_after_offset"] in offsets,"pause boundary")
+        end=f["discriminator_end_offset_exclusive"]
+        require(end is None or 0<end<=size,"discriminator boundary")
+        result.append({"fixture":f["id"],"bytes":size,"sha256":sha.hexdigest(),"split_offsets":offsets})
+    return result
+
 def prepare():
     run,authority,envelope=context()
     seconds=int(os.environ["LAB_SECONDS"])
@@ -116,6 +140,7 @@ def prepare():
     deadline=time.monotonic()+seconds
     # Both independent builds share only immutable verified archive bytes, not
     # compiled product/workspace. A warm build uses cold exact generated locks.
+    fixtures=verify_fixtures()
     cold=build.prepare_candidate(run+"-cold",deadline,allow_download=False)
     warm=build.prepare_candidate(run,deadline,reviewed_prior=cold,allow_download=False)
     root=STATE/"runs"/run
@@ -125,7 +150,7 @@ def prepare():
     markers=root/"markers";markers.mkdir(exist_ok=False)
     sha=write_prepared_marker(markers,binding)
     report={"status":"PREPARED_NOT_QUALIFIED","run":run,"marker_sha256":sha,
-            "binding":validate_binding(binding),"marker_controls":findings,"attempt_detector_control":detector,
+            "binding":validate_binding(binding),"marker_controls":findings,"attempt_detector_control":detector,"fixture_integrity":fixtures,
             "cold":{l:file_sha(STATE/"runs"/(run+"-cold")/l/"build-identity.json") for l in cold},
             "warm":{l:file_sha(root/l/"build-identity.json") for l in warm},
             "elapsed_seconds":seconds-(deadline-time.monotonic())}
@@ -205,7 +230,7 @@ def cgroup_verify(role):
                     for line in (p/"memory.events").read_text().splitlines()),"role OOM")
     require(int((p/"memory.swap.current").read_text())==0,"role swap")
 
-def isolation():
+def isolation(*, negative=False):
     # Internal bridge should not provide a default IPv4/IPv6 route. Do not
     # attempt real external service access. Host also inspects Internal=true,
     # no additional network attachments/ports, and runs bounded TEST-NET probe.
@@ -216,4 +241,16 @@ def isolation():
     if p.exists():
         require(not any(x.split()[0]=="0"*32 and x.split()[1]=="00" and x.split()[-1]!="lo"
                         for x in p.read_text().splitlines()),"IPv6 default route present")
-    return {"ipv4_default_route":False,"ipv6_external_default_route":False}
+    result={"ipv4_default_route":False,"ipv6_external_default_route":False}
+    if negative:
+        # TEST-NET-1 only; no DNS, no payload, no real service. Route checks
+        # precede this bounded negative. Refusal/timeout alone is not proof.
+        import socket
+        import errno
+        with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as client:
+            client.settimeout(1)
+            code=client.connect_ex(("192.0.2.1",443))
+        require(code in (errno.ENETUNREACH,errno.EHOSTUNREACH,errno.EACCES,errno.EPERM),
+                "reserved-address isolation negative did not establish unreachable network")
+        result["test_net_negative"]={"address":"192.0.2.1","port":443,"errno":code,"status":"PASS"}
+    return result

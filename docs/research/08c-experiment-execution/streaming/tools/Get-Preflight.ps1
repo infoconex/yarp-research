@@ -6,6 +6,7 @@ param(
     [Parameter(Mandatory=$true)][ValidateNotNullOrEmpty()][string]$ReservationId,
     [Parameter(Mandatory=$true)][ValidatePattern('^docs/coordination/[A-Za-z0-9/_\.-]+\.md$')][string]$GrantRecord,
     [Parameter(Mandatory=$true)][ValidatePattern('^[A-Za-z]:?$')][string]$BackingDrive,
+    [ValidateSet('Prepare','Qualify','Science')][string]$Phase='Prepare',
     [Parameter(Mandatory=$true)][switch]$ConfirmActiveCentralGrant
 )
 Set-StrictMode -Version Latest
@@ -28,6 +29,8 @@ function DockerText {
     return ($result -join [Environment]::NewLine)
 }
 $rev = (GitText @('rev-parse','HEAD')).Trim()
+$remote=(GitText @('ls-remote','--exit-code','origin','refs/heads/main')).Split([char]9)[0].Trim()
+if($rev -ne $remote){throw 'Current remote main required'}
 & git -C $root merge-base --is-ancestor $GrantRevision $rev
 if ($LASTEXITCODE -ne 0) { throw 'Checkout does not contain the supplied central grant' }
 $record = GitText @('show',"$($GrantRevision):$GrantRecord")
@@ -38,7 +41,7 @@ $current = GitText @('show',"HEAD:$GrantRecord")
 $active = @($current -split '\r?\n' | Where-Object { $_ -match '^\|\s*[^|]+\|\s*[^|]+\|\s*[^|]+\|\s*ACTIVE\s*\|' })
 $tokenPattern = '^\|\s*' + [regex]::Escape($ReservationId) + '\s*\|\s*8C\.1\s*\|'
 if ($active.Count -ne 1 -or $active[0] -notmatch $tokenPattern -or
-    $active[0] -notmatch 'qualification' -or $active[0] -notmatch 'preflight') {
+    $active[0] -notmatch $(if($Phase -eq 'Science'){'scientific execution'}else{'qualification'}) -or $active[0] -notmatch 'preflight') {
     throw 'No matching exclusive active qualification grant in checkout'
 }
 if ((GitText @('status','--porcelain')).Trim()) { throw 'Clean checkout required; preserve existing files' }
@@ -86,7 +89,7 @@ if ((DockerText @('ps','-q')).Trim()) { throw 'Container activity appeared durin
 $volumeNames = (DockerText @('volume','ls','-q')) -split '\r?\n' | Where-Object { $_ }
 [ordered]@{
     status='INVENTORY_ONLY_REVIEW_REQUIRED'
-    reservationId=$ReservationId; grantRevision=$GrantRevision; sourceRevision=$rev
+    reservationId=$ReservationId; grantRevision=$GrantRevision; sourceRevision=$rev; phase=$Phase
     utc=[DateTimeOffset]::UtcNow.ToString('o')
     hostLogicalProcessors=[int]$cpu.NumberOfLogicalProcessors
     hostVisiblePhysicalBytes=[long]$os.TotalVisibleMemorySize*1024
