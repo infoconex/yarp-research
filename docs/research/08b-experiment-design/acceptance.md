@@ -2,6 +2,7 @@
 
 - [x] Verify snapshot and owned path, A1–4 and six required assessment/closure ancestries, 8A.1 and community baseline; reconcile pending 8A.2.
 - [x] Prepare three separate specifications, prioritized CSV, traceability, diagrams, shared environment, resource/cost schedule, evidence standards, risks, integrated review and prompts.
+- [x] Final artifact readback, CSV shape, relative links and SVG structural checks completed; security and denominator clarifications recorded in specifications and matrix.
 - [ ] Owner accepts exact committed 8B revision, bounded scope and limitations; record formal closure only after explicit acceptance.
 - [ ] Owner accepts each specification's proposed core/extended boundaries, hypotheses, numeric thresholds, resources, ordinary preparation egress/BuildKit exception and internal bridge delta.
 - [ ] Separate explicit execution/implementation and qualification authorization for each package; no implied 8C launch.
