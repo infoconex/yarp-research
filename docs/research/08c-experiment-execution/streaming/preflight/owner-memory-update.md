@@ -1,0 +1,5 @@
+# Supplemental owner observation during suspension
+
+The owner voluntarily reported a further host memory snapshot: available 6.38 GiB, committed 12.50 GiB, pages input/sec 0, pages output/sec 0. No timestamp in supplied table. This was not a requested local preflight, and the assistant did not run or request any local operation. Compared with the prior rounded observation (5.04 GiB available, 14.97 GiB committed), available memory increased 1.34 GiB and committed memory decreased 2.47 GiB. The arithmetic difference from the approved 4 GiB container cap is 2.38 GiB; not a measured incremental workload reserve. No inference about sustained paging, changes to other applications or resource adequacy under load. No settings changes or additional resources requested. The 4 GiB ceiling and all other constraints remain unchanged.
+
+Central reservation 8C1-QUAL-20261203-01 remains suspended. No additional preflight, preparation, qualification or scientific execution. A new exclusive reservation and fresh preflight will be required after complete implementation review. Preserve previous evidence unchanged.
