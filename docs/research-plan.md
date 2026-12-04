@@ -18,6 +18,7 @@ This is a living research plan for an independent, vendor-neutral and industry-i
 | 2 | Source code architecture and extension points | Understand the request pipeline, configuration model, implementation, tests and supported customization mechanisms. | Complete — owner accepted 2026-12-03 |
 | 3 | Open issues, pull requests and contribution opportunities | Investigate unresolved defects, proposed features and practical upstream contributions in depth. | Complete — owner accepted 2026-12-03 |
 | 4 | Existing YARP ecosystem and extensions | Identify existing libraries, tools, integrations and management solutions; assess compatibility, maintenance and gaps. | Complete — owner accepted 2026-12-03 |
+| 4A | GitHub Community Discussions Assessment | Systematic historical and current public discussion coverage, evidence-based community demand, decisions, engineering gaps and contribution opportunities. | Authorized — supplementary research; independent of 8C |
 | 5 | Management web interface opportunities | Assess whether a secure, extensible web interface would provide meaningful community value before committing to development. | Complete — owner accepted |
 | 6 | Native capabilities and engineering gaps | Determine what YARP supports natively, through configuration, through custom extensions or with external dependencies. | Complete — 6A–6C accepted and reconciled |
 | 7 | Enterprise reliability and deployment architectures | Evaluate scalable, secure, resilient deployment designs, including resource isolation, overload protection and geographic redundancy. | Complete — 7A–7B accepted and reconciled |
@@ -136,6 +137,10 @@ Build on the preliminary upstream assessment. Investigate selected defects and p
 
 Survey existing libraries, tools, deployment integrations and management interfaces. Evaluate maintenance, licensing, version compatibility, functionality, security and usability. Identify gaps and opportunities for reuse rather than duplicating existing solutions.
 
+### Activity 4A — GitHub Community Discussions Assessment
+
+Owner approved 2026-12-04 Pacific: Activity 4A is a supplementary, independently executable documentary research assessment, authorized under existing autonomous research governance. No prerequisite experiment or lab reservation; no dependency on 8C and no change to its gates. Accepted Activities 1–7, 8A and 8B remain closed and unchanged. Formal 4A acceptance and central integration remain separate. Assess all accessible categories and states at https://github.com/dotnet/yarp/discussions with explicit inventory, pagination, reply coverage, source provenance, completeness limits, community engagement and technical verification. Reconcile findings with accepted research via proposed deltas only. [Execution specification](coordination/prompts/4a.md). Owned directory: `docs/research/04a-community-discussions/`. No implementation, experiments, upstream communication or automatic closure.
+
 ### Activity 5 — Management web interface opportunities
 
 Explore routes, clusters, destinations, traffic policies, dynamic configuration, validation, health, metrics, diagnostics, deployments, auditing and access control. Evaluate existing solutions first. Consider separation of management and data planes, secure administration, simplicity and extensibility. Do not commit to a product, technology stack or implementation before feasibility and scope are approved.
@@ -158,6 +163,7 @@ Owner approval recorded 2026-12-03. See [coordination index](coordination/README
 
 | Workstream | Scope | Status |
 |---|---|---|
+| 4A | [GitHub Community Discussions Assessment](coordination/prompts/4a.md) | AUTHORIZED — independent research; formal acceptance pending |
 | 5 | [Management interface feasibility](coordination/prompts/5.md) | CLOSED — owner accepted |
 | 6A | [Protocols, routing and streaming](coordination/prompts/6a.md) | CLOSED — owner accepted |
 | 6B | [Traffic management and admission](coordination/prompts/6b.md) | CLOSED — owner accepted |

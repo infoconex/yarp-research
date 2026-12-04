@@ -1,5 +1,9 @@
 # Remaining activity dependencies
 
+## Supplementary Activity 4A — authorized 2026-12-04
+
+Owner approved 2026-12-04 Pacific: Activity 4A is a supplementary, independently executable documentary research assessment, authorized under existing autonomous research governance. No prerequisite experiment or lab reservation; no dependency on 8C and no change to its gates. Accepted Activities 1–7, 8A and 8B remain closed and unchanged. Formal 4A acceptance and central integration remain separate. [Standalone prompt](prompts/4a.md). Read accepted predecessors as evidence inputs (1–7, 8A, 8B); no new approval gate from them and no blocking edge to 8C. Owned directory: `docs/research/04a-community-discussions/`. Access/coverage must be established before final acceptance; findings are proposed integration deltas until owner accepted. No experimental resources or reservation required.
+
 ## Current experimental readiness — 8C.1 qualification reserved; science held
 
 **ACTIVE — qualification only:** [8C1-QUAL-20261203-01](resource-reservations.md), existing workstation reserved exclusively for 8C.1 preflight, preparation and qualification. Owner budget/implementation and qualification acceptance 6b01035ef876a3f4136ba995cf572f1a47773fa2; proposal e69c8e8f83779ade58f7f0d59a816c305fa53de2; implementation snapshot 19f2470741ad3bcfda4a2e70df3f22c1488d52b0. Fresh preflight and review of host reserve, storage and cache must pass before preparation or qualification. No science, sibling reservations or host changes. Reservation remains exclusive until central recorded release/suspension after scoped cleanup; no automatic science or transfer.
@@ -25,6 +29,7 @@ Community foundation and both environment amendments accepted at 93d06245b93ca56
 
 | ID | Work | Wave | Completion prerequisite | Owned directory |
 |---|---|---|---|---|
+| 4A | [GitHub Community Discussions Assessment](prompts/4a.md) | Independent | AUTHORIZED — research only; assessment not started; formal acceptance pending | `04a-community-discussions/` |
 | 5 | [Management interface feasibility](prompts/5.md) | 1 | CLOSED — owner accepted | `05-management-interface/` |
 | 6A | [Protocols, routing and streaming](prompts/6a.md) | 1 | CLOSED — owner accepted | `06a-protocols-routing-streaming/` |
 | 6B | [Traffic management and admission](prompts/6b.md) | 1 | CLOSED — owner accepted | `06b-traffic-management-admission/` |
