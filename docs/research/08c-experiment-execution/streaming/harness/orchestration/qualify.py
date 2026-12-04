@@ -12,6 +12,7 @@ import time
 
 from .collector import Collector, require
 from . import prepared as p
+from ..evidence.observation import transport_attempt_counts
 
 def seconds_between(first,last):
     require(first["boot"]==last["boot"] and first["frequency"]==last["frequency"],
@@ -67,10 +68,9 @@ class QualificationCollector(Collector):
         require(not self.matching("negative-resend-start") and not self.matching("generator-repeat"),
                 "unexpected resend in qualification")
         # Count transport header attempts separately from logical invocations.
-        client_headers=self.matching("http-request-headers-start",role="generator",correlation=corr)
-        proxy_headers=self.matching("http-request-headers-start",role="proxy",correlation=corr)
-        require(len(client_headers)==(0 if expect["tls_failure"] else 1)
-                and len(proxy_headers)==expect["forwards"],"qualification transport-attempt count")
+        transport=transport_attempt_counts(self.events,corr)
+        require(transport["generator"]==(0 if expect["tls_failure"] else 1)
+                and transport["proxy"]==expect["forwards"],"qualification transport-attempt count")
         if expect["tls_failure"]:
             require(observed["Correlation"]==corr and observed["Connected"] is True
                     and observed["Rejected"] is True and observed["Probe"]==a["tls_probe"]

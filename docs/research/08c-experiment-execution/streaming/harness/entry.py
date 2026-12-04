@@ -10,6 +10,10 @@ from harness.orchestration import prepared,qualify
 from harness.evidence import export
 
 def main():
+    release=prepared.read(prepared.ROOT/"harness/release-status.json",4096)
+    prepared.require(release["qualification_launch_enabled"] is True
+                     and release["science_launch_enabled"] is False,
+                     "repository implementation hold; all execution disabled")
     if len(sys.argv)!=2:raise RuntimeError("exact qualification phase required")
     phase=sys.argv[1]
     if phase=="prepare":prepared.prepare()

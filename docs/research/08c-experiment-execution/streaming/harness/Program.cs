@@ -37,6 +37,12 @@ public static class Program
     {
         try
         {
+            using(var release=JsonDocument.Parse(File.ReadAllBytes("/opt/streaming/harness/release-status.json")))
+            {
+                if(!release.RootElement.GetProperty("qualification_launch_enabled").GetBoolean()||
+                    release.RootElement.GetProperty("science_launch_enabled").GetBoolean())
+                    throw new InvalidDataException("Repository implementation hold");
+            }
             if(args.Length!=1||args[0] is not ("qualification-role" or "qualification-tls"))
                 throw new InvalidDataException("Qualification-only entry required");
             string role=Environment.GetEnvironmentVariable("LAB_ROLE")??"";

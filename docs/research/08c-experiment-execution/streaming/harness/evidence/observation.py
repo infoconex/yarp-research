@@ -9,6 +9,22 @@ from .assertions import assess
 def events(rows,phase,role=None):
     return [e for e in rows if e["phase"]==phase and (role is None or e["role"]==role)]
 
+def transport_attempt_counts(rows,correlation):
+    x=[e for e in rows if e.get("correlation")==correlation]
+    return {role:len(events(x,"http-request-headers-start",role))
+            for role in ("generator","proxy")}
+
+def detector_control():
+    # Explicit fabricated detector input, not observed HTTP activity.
+    rows=[{"phase":"http-request-headers-start","role":"generator","correlation":"control"},
+          {"phase":"http-request-headers-start","role":"proxy","correlation":"control"}]
+    one=transport_attempt_counts(rows,"control")
+    duplicate=transport_attempt_counts(rows+[dict(rows[1])],"control")
+    if one!={"generator":1,"proxy":1} or duplicate!={"generator":1,"proxy":2}:
+        raise RuntimeError("transport attempt detector control failed")
+    return {"scope":"SYNTHETIC_DETECTOR_INPUT_NO_NETWORK","single":one,"duplicate":duplicate,
+            "result":"PASS"}
+
 def single(rows):
     return rows[0] if len(rows)==1 else None
 

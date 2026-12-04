@@ -13,6 +13,7 @@ from .authority import (QualificationAuthority, PreparationBinding, validate_qua
     write_prepared_marker, consume_prepared_marker, validate_binding, canonical, file_sha,
     require, write_once)
 from ..preparation import inputs, build
+from ..evidence.observation import detector_control
 
 ROOT=Path("/opt/streaming")
 STATE=Path("/state")
@@ -120,10 +121,11 @@ def prepare():
     root=STATE/"runs"/run
     binding=binding_for(run,authority,envelope)
     findings=marker_controls(root,binding)
+    detector=detector_control()
     markers=root/"markers";markers.mkdir(exist_ok=False)
     sha=write_prepared_marker(markers,binding)
     report={"status":"PREPARED_NOT_QUALIFIED","run":run,"marker_sha256":sha,
-            "binding":validate_binding(binding),"marker_controls":findings,
+            "binding":validate_binding(binding),"marker_controls":findings,"attempt_detector_control":detector,
             "cold":{l:file_sha(STATE/"runs"/(run+"-cold")/l/"build-identity.json") for l in cold},
             "warm":{l:file_sha(root/l/"build-identity.json") for l in warm},
             "elapsed_seconds":seconds-(deadline-time.monotonic())}
