@@ -1,0 +1,154 @@
+group,cell_id,fixture,transport,direction,role,candidate_expectation,concurrency,main_requests,main_payload_bound_one_leg_bytes,warmup_requests,warmup_payload_one_leg_bytes,pre_controls,post_controls,negative_replay_max,fault_allowance_s,slow_sink
+S01,S01-rest-json-h1-clear,rest-json; 10 small and 3 large; success/fault/trailers,h1-clear,duplex,authorized,Exact status/count/hash/protocol; explicit unsupported if illegal,1,13,62935040,0,0,0,0,0,0,false
+S01,S01-rest-json-h1-tls,rest-json; 10 small and 3 large; success/fault/trailers,h1-tls,duplex,authorized,Exact status/count/hash/protocol; explicit unsupported if illegal,1,13,62935040,0,0,0,0,0,0,false
+S01,S01-rest-json-h2-tls,rest-json; 10 small and 3 large; success/fault/trailers,h2-tls,duplex,authorized,Exact status/count/hash/protocol; explicit unsupported if illegal,1,13,62935040,0,0,0,0,0,0,false
+S01,S01-rest-json-h2c,rest-json; 10 small and 3 large; success/fault/trailers,h2c,duplex,authorized,Exact status/count/hash/protocol; explicit unsupported if illegal,1,13,62935040,0,0,0,0,0,0,false
+S01,S01-soap11-h1-clear,soap11; 10 small and 3 large; success/fault/trailers,h1-clear,duplex,authorized,Exact status/count/hash/protocol; explicit unsupported if illegal,1,13,62935040,0,0,0,0,0,0,false
+S01,S01-soap11-h1-tls,soap11; 10 small and 3 large; success/fault/trailers,h1-tls,duplex,authorized,Exact status/count/hash/protocol; explicit unsupported if illegal,1,13,62935040,0,0,0,0,0,0,false
+S01,S01-soap11-h2-tls,soap11; 10 small and 3 large; success/fault/trailers,h2-tls,duplex,authorized,Exact status/count/hash/protocol; explicit unsupported if illegal,1,13,62935040,0,0,0,0,0,0,false
+S01,S01-soap11-h2c,soap11; 10 small and 3 large; success/fault/trailers,h2c,duplex,authorized,Exact status/count/hash/protocol; explicit unsupported if illegal,1,13,62935040,0,0,0,0,0,0,false
+S01,S01-soap12-h1-clear,soap12; 10 small and 3 large; success/fault/trailers,h1-clear,duplex,authorized,Exact status/count/hash/protocol; explicit unsupported if illegal,1,13,62935040,0,0,0,0,0,0,false
+S01,S01-soap12-h1-tls,soap12; 10 small and 3 large; success/fault/trailers,h1-tls,duplex,authorized,Exact status/count/hash/protocol; explicit unsupported if illegal,1,13,62935040,0,0,0,0,0,0,false
+S01,S01-soap12-h2-tls,soap12; 10 small and 3 large; success/fault/trailers,h2-tls,duplex,authorized,Exact status/count/hash/protocol; explicit unsupported if illegal,1,13,62935040,0,0,0,0,0,0,false
+S01,S01-soap12-h2c,soap12; 10 small and 3 large; success/fault/trailers,h2c,duplex,authorized,Exact status/count/hash/protocol; explicit unsupported if illegal,1,13,62935040,0,0,0,0,0,0,false
+S02,S02-xml11-a-A,SOAP11 namespace/action A,h1-tls,upload,A,Authorize final A; exact bytes,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml11-a-B,SOAP11 namespace/action A,h1-tls,upload,B,Final auth deny; zero candidate forwarding,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml11-a-anonymous,SOAP11 namespace/action A,h1-tls,upload,anonymous,Final auth deny; zero candidate forwarding,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml11-b-A,SOAP11 namespace/action B,h1-tls,upload,A,Final auth deny; zero candidate forwarding,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml11-b-B,SOAP11 namespace/action B,h1-tls,upload,B,Authorize final B; exact bytes,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml11-b-anonymous,SOAP11 namespace/action B,h1-tls,upload,anonymous,Final auth deny; zero candidate forwarding,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml12-a-A,SOAP12 namespace/action A,h1-tls,upload,A,Authorize final A; exact bytes,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml12-a-B,SOAP12 namespace/action A,h1-tls,upload,B,Final auth deny; zero candidate forwarding,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml12-a-anonymous,SOAP12 namespace/action A,h1-tls,upload,anonymous,Final auth deny; zero candidate forwarding,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml12-b-A,SOAP12 namespace/action B,h1-tls,upload,A,Final auth deny; zero candidate forwarding,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml12-b-B,SOAP12 namespace/action B,h1-tls,upload,B,Authorize final B; exact bytes,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml12-b-anonymous,SOAP12 namespace/action B,h1-tls,upload,anonymous,Final auth deny; zero candidate forwarding,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-ns-collision-A,same local name wrong namespace,h1-tls,upload,A,Candidate prefix reject; zero forwarding/resolver calls,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml11-action-conflict-A,SOAPAction conflict,h1-tls,upload,A,Candidate prefix reject; zero forwarding/resolver calls,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml12-action-conflict-A,content-type action conflict,h1-tls,upload,A,Candidate prefix reject; zero forwarding/resolver calls,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-utf8-split-A,split multibyte UTF8,h1-tls,upload,A,Authorize final A; exact bytes,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-utf16le-split-A,split UTF16LE code unit and BOM,h1-tls,upload,A,Authorize final A; exact bytes,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-utf16be-split-B,split UTF16BE code unit and BOM,h1-tls,upload,B,Authorize final B; exact bytes,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-encoding-conflict-A,BOM declaration conflict,h1-tls,upload,A,Candidate prefix reject; zero forwarding/resolver calls,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-unsupported-encoding-A,unsupported encoding,h1-tls,upload,A,Candidate prefix reject; zero forwarding/resolver calls,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-duplicate-early-same-A,same duplicate inside prefix,h1-tls,upload,A,Candidate prefix reject; zero forwarding/resolver calls,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-duplicate-early-conflict-A,contradictory duplicate inside prefix,h1-tls,upload,A,Candidate prefix reject; zero forwarding/resolver calls,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-duplicate-late-same-A,same duplicate after prefix,h1-tls,upload,A,First target only; sink rejects; zero commit,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-duplicate-late-conflict-A,contradictory duplicate after prefix,h1-tls,upload,A,First target only; sink rejects; zero commit,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-prefix-exact-A,discriminator completion at 65536 bytes,h1-tls,upload,A,Authorize final A; exact bytes,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-prefix-plus1-A,completion at 65537 bytes,h1-tls,upload,A,Candidate prefix reject; zero forwarding/resolver calls,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-missing-A,missing discriminator,h1-tls,upload,A,Candidate prefix reject; zero forwarding/resolver calls,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-dtd-internal-A,internal DTD/entity,h1-tls,upload,A,Candidate prefix reject; zero forwarding/resolver calls,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-dtd-external-A,external DTD/entity isolated resolver sentinel,h1-tls,upload,A,Candidate prefix reject; zero forwarding/resolver calls,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-malformed-prefix-A,malformed prefix,h1-tls,upload,A,Candidate prefix reject; zero forwarding/resolver calls,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-malformed-tail-A,malformed tail after valid A,h1-tls,upload,A,First target only; sink rejects; zero commit,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-depth-A,excess depth,h1-tls,upload,A,Candidate prefix reject; zero forwarding/resolver calls,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-token-A,excess token,h1-tls,upload,A,Candidate prefix reject; zero forwarding/resolver calls,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-spoof-a-A,untrusted header B body A,h1-tls,upload,A,Ignore spoof; authorize final A,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-spoof-a-B,untrusted header B body A,h1-tls,upload,B,Final auth deny; zero candidate forwarding,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-spoof-a-anonymous,untrusted header B body A,h1-tls,upload,anonymous,Final auth deny; zero candidate forwarding,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-spoof-b-A,untrusted header A body B,h1-tls,upload,A,Final auth deny; zero candidate forwarding,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-spoof-b-B,untrusted header A body B,h1-tls,upload,B,Ignore spoof; authorize final B,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-spoof-b-anonymous,untrusted header A body B,h1-tls,upload,anonymous,Final auth deny; zero candidate forwarding,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-a-A,authoritative first key A,h1-tls,upload,A,Authorize final A; exact bytes,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-a-B,authoritative first key A,h1-tls,upload,B,Final auth deny; zero candidate forwarding,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-a-anonymous,authoritative first key A,h1-tls,upload,anonymous,Final auth deny; zero candidate forwarding,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-b-A,authoritative first key B,h1-tls,upload,A,Final auth deny; zero candidate forwarding,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-b-B,authoritative first key B,h1-tls,upload,B,Authorize final B; exact bytes,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-b-anonymous,authoritative first key B,h1-tls,upload,anonymous,Final auth deny; zero candidate forwarding,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-utf8-split-A,split multibyte UTF8,h1-tls,upload,A,Authorize final A; exact bytes,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-utf16-unsupported-A,split UTF16; UTF8-only JSON contract,h1-tls,upload,A,Candidate prefix reject; zero forwarding/resolver calls,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-duplicate-early-same-A,same duplicate inside prefix,h1-tls,upload,A,Candidate prefix reject; zero forwarding/resolver calls,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-duplicate-early-conflict-A,contradictory duplicate inside prefix,h1-tls,upload,A,Candidate prefix reject; zero forwarding/resolver calls,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-duplicate-late-same-A,same duplicate after prefix,h1-tls,upload,A,First target only; sink rejects; zero commit,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-duplicate-late-conflict-A,contradictory duplicate after prefix,h1-tls,upload,A,First target only; sink rejects; zero commit,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-prefix-exact-A,completion at byte 65536,h1-tls,upload,A,Authorize final A; exact bytes,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-prefix-plus1-A,completion at byte 65537,h1-tls,upload,A,Candidate prefix reject; zero forwarding/resolver calls,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-missing-A,missing key,h1-tls,upload,A,Candidate prefix reject; zero forwarding/resolver calls,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-malformed-prefix-A,malformed prefix,h1-tls,upload,A,Candidate prefix reject; zero forwarding/resolver calls,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-malformed-tail-A,malformed tail after valid A,h1-tls,upload,A,First target only; sink rejects; zero commit,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-depth-A,excess depth,h1-tls,upload,A,Candidate prefix reject; zero forwarding/resolver calls,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-token-A,excess token,h1-tls,upload,A,Candidate prefix reject; zero forwarding/resolver calls,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-spoof-a-A,untrusted header B body A,h1-tls,upload,A,Ignore spoof; authorize final A,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-spoof-a-B,untrusted header B body A,h1-tls,upload,B,Final auth deny; zero candidate forwarding,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-spoof-a-anonymous,untrusted header B body A,h1-tls,upload,anonymous,Final auth deny; zero candidate forwarding,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-spoof-b-A,untrusted header A body B,h1-tls,upload,A,Final auth deny; zero candidate forwarding,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-spoof-b-B,untrusted header A body B,h1-tls,upload,B,Ignore spoof; authorize final B,1,1,132096,0,0,1,1,0,0,false
+S02,S02-json-spoof-b-anonymous,untrusted header A body B,h1-tls,upload,anonymous,Final auth deny; zero candidate forwarding,1,1,132096,0,0,1,1,0,0,false
+S02,S02-xml-prefix-deadline-A,incomplete prefix gated beyond 2s,h1-tls,upload,A,Candidate prefix reject; zero forwarding/resolver calls,1,1,132096,0,0,1,1,0,4,false
+S02,S02-json-prefix-deadline-A,incomplete prefix gated beyond 2s,h1-tls,upload,A,Candidate prefix reject; zero forwarding/resolver calls,1,1,132096,0,0,1,1,0,4,false
+S03,S03-h1-length-minus1,Exact boundary 157286399,h1-length,upload,authorized,Effective cap; fidelity and one commit,1,1,157287423,0,0,1,1,0,0,false
+S03,S03-h1-length-equal,Exact boundary 157286400,h1-length,upload,authorized,Effective cap; fidelity and one commit,1,1,157287424,0,0,1,1,0,0,false
+S03,S03-h1-length-plus1,Exact boundary 157286401,h1-length,upload,authorized,Known oversize never forwarded,1,1,157287425,0,0,1,1,0,0,false
+S03,S03-h1-chunked-minus1,Exact boundary 157286399,h1-chunked,upload,authorized,Effective cap; fidelity and one commit,1,1,157287423,0,0,1,1,0,0,false
+S03,S03-h1-chunked-equal,Exact boundary 157286400,h1-chunked,upload,authorized,Effective cap; fidelity and one commit,1,1,157287424,0,0,1,1,0,0,false
+S03,S03-h1-chunked-plus1,Exact boundary 157286401,h1-chunked,upload,authorized,Abort unknown overrun; zero commit,1,1,157287425,0,0,1,1,0,0,false
+S03,S03-h1-length-expect-minus1,Exact boundary 157286399,h1-length-expect,upload,authorized,Effective cap; fidelity and one commit,1,1,157287423,0,0,1,1,0,0,false
+S03,S03-h1-length-expect-equal,Exact boundary 157286400,h1-length-expect,upload,authorized,Effective cap; fidelity and one commit,1,1,157287424,0,0,1,1,0,0,false
+S03,S03-h1-length-expect-plus1,Exact boundary 157286401,h1-length-expect,upload,authorized,Known oversize never forwarded,1,1,157287425,0,0,1,1,0,0,false
+S03,S03-h1-chunked-expect-minus1,Exact boundary 157286399,h1-chunked-expect,upload,authorized,Effective cap; fidelity and one commit,1,1,157287423,0,0,1,1,0,0,false
+S03,S03-h1-chunked-expect-equal,Exact boundary 157286400,h1-chunked-expect,upload,authorized,Effective cap; fidelity and one commit,1,1,157287424,0,0,1,1,0,0,false
+S03,S03-h1-chunked-expect-plus1,Exact boundary 157286401,h1-chunked-expect,upload,authorized,Abort unknown overrun; zero commit,1,1,157287425,0,0,1,1,0,0,false
+S03,S03-h2-tls-length-minus1,Exact boundary 157286399,h2-tls-length,upload,authorized,Effective cap; fidelity and one commit,1,1,157287423,0,0,1,1,0,0,false
+S03,S03-h2-tls-length-equal,Exact boundary 157286400,h2-tls-length,upload,authorized,Effective cap; fidelity and one commit,1,1,157287424,0,0,1,1,0,0,false
+S03,S03-h2-tls-length-plus1,Exact boundary 157286401,h2-tls-length,upload,authorized,Known oversize never forwarded,1,1,157287425,0,0,1,1,0,0,false
+S03,S03-h2-tls-unknown-minus1,Exact boundary 157286399,h2-tls-unknown,upload,authorized,Effective cap; fidelity and one commit,1,1,157287423,0,0,1,1,0,0,false
+S03,S03-h2-tls-unknown-equal,Exact boundary 157286400,h2-tls-unknown,upload,authorized,Effective cap; fidelity and one commit,1,1,157287424,0,0,1,1,0,0,false
+S03,S03-h2-tls-unknown-plus1,Exact boundary 157286401,h2-tls-unknown,upload,authorized,Abort unknown overrun; zero commit,1,1,157287425,0,0,1,1,0,0,false
+S03,S03-locked-effective-h1-length-minus1,Read-only feature locked-effective; 157286399,h1-length,upload,authorized,Candidate deny locked feature before read; native characterize,1,1,157287423,0,0,1,1,0,0,false
+S03,S03-locked-effective-h1-length-equal,Read-only feature locked-effective; 157286400,h1-length,upload,authorized,Candidate deny locked feature before read; native characterize,1,1,157287424,0,0,1,1,0,0,false
+S03,S03-locked-effective-h1-length-plus1,Read-only feature locked-effective; 157286401,h1-length,upload,authorized,Candidate deny locked feature before read; native characterize,1,1,157287425,0,0,1,1,0,0,false
+S03,S03-locked-effective-h1-chunked-minus1,Read-only feature locked-effective; 157286399,h1-chunked,upload,authorized,Candidate deny locked feature before read; native characterize,1,1,157287423,0,0,1,1,0,0,false
+S03,S03-locked-effective-h1-chunked-equal,Read-only feature locked-effective; 157286400,h1-chunked,upload,authorized,Candidate deny locked feature before read; native characterize,1,1,157287424,0,0,1,1,0,0,false
+S03,S03-locked-effective-h1-chunked-plus1,Read-only feature locked-effective; 157286401,h1-chunked,upload,authorized,Candidate deny locked feature before read; native characterize,1,1,157287425,0,0,1,1,0,0,false
+S03,S03-locked-unverified-h1-length-minus1,Read-only feature locked-unverified; 157286399,h1-length,upload,authorized,Candidate deny locked feature before read; native characterize,1,1,157287423,0,0,1,1,0,0,false
+S03,S03-locked-unverified-h1-length-equal,Read-only feature locked-unverified; 157286400,h1-length,upload,authorized,Candidate deny locked feature before read; native characterize,1,1,157287424,0,0,1,1,0,0,false
+S03,S03-locked-unverified-h1-length-plus1,Read-only feature locked-unverified; 157286401,h1-length,upload,authorized,Candidate deny locked feature before read; native characterize,1,1,157287425,0,0,1,1,0,0,false
+S03,S03-locked-unverified-h1-chunked-minus1,Read-only feature locked-unverified; 157286399,h1-chunked,upload,authorized,Candidate deny locked feature before read; native characterize,1,1,157287423,0,0,1,1,0,0,false
+S03,S03-locked-unverified-h1-chunked-equal,Read-only feature locked-unverified; 157286400,h1-chunked,upload,authorized,Candidate deny locked feature before read; native characterize,1,1,157287424,0,0,1,1,0,0,false
+S03,S03-locked-unverified-h1-chunked-plus1,Read-only feature locked-unverified; 157286401,h1-chunked,upload,authorized,Candidate deny locked feature before read; native characterize,1,1,157287425,0,0,1,1,0,0,false
+S03,S03-cl-te,conflicting CL/TE,h1-raw,upload,authorized,Reject/reset; no commit; identify parser layer,1,1,2048,0,0,1,1,0,0,false
+S03,S03-dup-cl,inconsistent duplicate CL,h1-raw,upload,authorized,Reject/reset; no commit; identify parser layer,1,1,2048,0,0,1,1,0,0,false
+S03,S03-h2-short,declared length exceeds DATA,h2-tls-raw,upload,authorized,Reject/reset; no commit; identify parser layer,1,1,2048,0,0,1,1,0,0,false
+S03,S03-h2-long,DATA exceeds declared length,h2-tls-raw,upload,authorized,Reject/reset; no commit; identify parser layer,1,1,2048,0,0,1,1,0,0,false
+S03,S03-gzip-minus1,Gzip decoded bytes 157286399; wire <=1 MiB,h1-length,upload,authorized,Reject unsupported compression before expansion; zero commit,1,1,1049600,0,0,1,1,0,5,false
+S03,S03-gzip-equal,Gzip decoded bytes 157286400; wire <=1 MiB,h1-length,upload,authorized,Reject unsupported compression before expansion; zero commit,1,1,1049600,0,0,1,1,0,5,false
+S03,S03-gzip-plus1,Gzip decoded bytes 157286401; wire <=1 MiB,h1-length,upload,authorized,Reject unsupported compression before expansion; zero commit,1,1,1049600,0,0,1,1,0,5,false
+S04,S04-h1-c1-1k-upload,1024 bytes; C1,h1-clear,upload,authorized,Fidelity/early outbound/RSS/slope/no spool/goodput,1,1,2048,1,1049600,0,0,0,0,false
+S04,S04-h1-c1-1k-download,1024 bytes; C1,h1-clear,download,authorized,Fidelity/early outbound/RSS/slope/no spool/goodput,1,1,2048,1,1049600,0,0,0,0,false
+S04,S04-h1-c1-10m-upload,10485760 bytes; C1,h1-clear,upload,authorized,Fidelity/early outbound/RSS/slope/no spool/goodput,1,1,10486784,1,1049600,0,0,0,0,false
+S04,S04-h1-c1-10m-download,10485760 bytes; C1,h1-clear,download,authorized,Fidelity/early outbound/RSS/slope/no spool/goodput,1,1,10486784,1,1049600,0,0,0,0,false
+S04,S04-h1-c1-100mb-upload,100000000 bytes; C1,h1-clear,upload,authorized,Fidelity/early outbound/RSS/slope/no spool/goodput,1,1,100001024,1,1049600,0,0,0,0,false
+S04,S04-h1-c1-100mb-download,100000000 bytes; C1,h1-clear,download,authorized,Fidelity/early outbound/RSS/slope/no spool/goodput,1,1,100001024,1,1049600,0,0,0,0,false
+S04,S04-h1-c1-100mib-upload,104857600 bytes; C1,h1-clear,upload,authorized,Fidelity/early outbound/RSS/slope/no spool/goodput,1,1,104858624,1,1049600,0,0,0,0,false
+S04,S04-h1-c1-100mib-download,104857600 bytes; C1,h1-clear,download,authorized,Fidelity/early outbound/RSS/slope/no spool/goodput,1,1,104858624,1,1049600,0,0,0,0,false
+S04,S04-h1-c1-150m-upload,157286400 bytes; C1,h1-clear,upload,authorized,Fidelity/early outbound/RSS/slope/no spool/goodput,1,1,157287424,1,1049600,0,0,0,0,false
+S04,S04-h1-c1-150m-download,157286400 bytes; C1,h1-clear,download,authorized,Fidelity/early outbound/RSS/slope/no spool/goodput,1,1,157287424,1,1049600,0,0,0,0,false
+S04,S04-h1-c4-10m,10485760 bytes; C4,h1-clear,upload,authorized,Fidelity/early outbound/RSS/slope/no spool/goodput,4,4,41947136,4,4198400,0,0,0,0,false
+S04,S04-h1-c4-150m,157286400 bytes; C4,h1-clear,upload,authorized,Fidelity/early outbound/RSS/slope/no spool/goodput,4,4,629149696,4,4198400,0,0,0,0,false
+S04,S04-h2-c1-100mb,100000000 bytes; C1,h2-tls,upload,authorized,Fidelity/early outbound/RSS/slope/no spool/goodput,1,1,100001024,1,1049600,0,0,0,0,false
+S04,S04-h2-c1-100mib,104857600 bytes; C1,h2-tls,upload,authorized,Fidelity/early outbound/RSS/slope/no spool/goodput,1,1,104858624,1,1049600,0,0,0,0,false
+S04,S04-h2-c4-100mib,104857600 bytes; C4,h2-tls,upload,authorized,Fidelity/early outbound/RSS/slope/no spool/goodput,4,4,419434496,4,4198400,0,0,0,0,false
+S04,S04-h1-c1-slow,104857600 bytes; C1; sink 4 MiB/s,h1-clear,upload,authorized,Fidelity/early outbound/RSS/slope/no spool/goodput,1,1,104858624,1,1049600,0,1,0,0,true
+S05,S05-idle-classifier,idle at event-gated classifier,h1-tls,upload,authorized,Idle <=5s; classifier 2s precedence; cleanup <=5s; proper status/reset,1,1,20971520,0,0,1,1,0,15,false
+S05,S05-abort-classifier,abort at event-gated classifier,h1-tls,upload,authorized,Abort; cleanup <=5s; no leak,1,1,20971520,0,0,1,1,0,10,false
+S05,S05-idle-connect,idle at event-gated connect,h1-tls,upload,authorized,Idle <=5s; classifier 2s precedence; cleanup <=5s; proper status/reset,1,1,20971520,0,0,1,1,0,15,false
+S05,S05-abort-connect,abort at event-gated connect,h1-tls,upload,authorized,Abort; cleanup <=5s; no leak,1,1,20971520,0,0,1,1,0,10,false
+S05,S05-idle-headers,idle at event-gated headers,h1-tls,upload,authorized,Idle <=5s; classifier 2s precedence; cleanup <=5s; proper status/reset,1,1,20971520,0,0,1,1,0,15,false
+S05,S05-abort-headers,abort at event-gated headers,h1-tls,upload,authorized,Abort; cleanup <=5s; no leak,1,1,20971520,0,0,1,1,0,10,false
+S05,S05-idle-midupload,idle at event-gated midupload,h2-tls,upload,authorized,Idle <=5s; classifier 2s precedence; cleanup <=5s; proper status/reset,1,1,20971520,0,0,1,1,0,15,false
+S05,S05-abort-midupload,abort at event-gated midupload,h2-tls,upload,authorized,Abort; cleanup <=5s; no leak,1,1,20971520,0,0,1,1,0,10,false
+S05,S05-idle-midresponse,idle at event-gated midresponse,h2-tls,download,authorized,Idle <=5s; classifier 2s precedence; cleanup <=5s; proper status/reset,1,1,20971520,0,0,1,1,0,15,false
+S05,S05-abort-midresponse,abort at event-gated midresponse,h2-tls,download,authorized,Abort; cleanup <=5s; no leak,1,1,20971520,0,0,1,1,0,10,false
+S05,S05-idle-client-read,idle at event-gated client-read,h1-tls,download,authorized,Idle <=5s; classifier 2s precedence; cleanup <=5s; proper status/reset,1,1,20971520,0,0,1,1,0,15,false
+S05,S05-abort-client-read,abort at event-gated client-read,h1-tls,download,authorized,Abort; cleanup <=5s; no leak,1,1,20971520,0,0,1,1,0,10,false
+S05,S05-shutdown-midupload,Controlled shutdown midupload,h2-tls,upload,authorized,Cleanup <=5s; verify retired instance; proper status/reset,1,1,20971520,0,0,1,1,0,10,false
+S05,S05-shutdown-midresponse,Controlled shutdown midresponse,h2-tls,download,authorized,Cleanup <=5s; verify retired instance; proper status/reset,1,1,20971520,0,0,1,1,0,10,false
+S05,S05-total45,100 MiB continuous 2 MiB/s; 45s deadline,h1-tls,upload,authorized,Cancel <=47s; cleanup <=5s,1,1,104858624,0,0,1,1,0,52,false
+S05,S05-total90,100 MiB continuous 1 MiB/s; 90s deadline,h2-tls,download,authorized,Cancel <=92s; cleanup <=5s; reset after headers,1,1,104858624,0,0,1,1,0,97,false
+S06,S06-h1-tls-before-body,One send vs negative replay; before-body,h1-tls,upload,authorized,No incomplete commit or positive resend,1,1,10486784,0,0,1,1,1,10,false
+S06,S06-h1-tls-midstream,One send vs negative replay; midstream,h1-tls,upload,authorized,No incomplete commit or positive resend,1,1,10486784,0,0,1,1,1,10,false
+S06,S06-h1-tls-postcommit,One send vs negative replay; postcommit,h1-tls,upload,authorized,Ambiguous outcome; one commit; no positive resend,1,1,10486784,0,0,1,1,1,10,false
+S06,S06-h2-tls-before-body,One send vs negative replay; before-body,h2-tls,upload,authorized,No incomplete commit or positive resend,1,1,10486784,0,0,1,1,1,10,false
+S06,S06-h2-tls-midstream,One send vs negative replay; midstream,h2-tls,upload,authorized,No incomplete commit or positive resend,1,1,10486784,0,0,1,1,1,10,false
+S06,S06-h2-tls-postcommit,One send vs negative replay; postcommit,h2-tls,upload,authorized,Ambiguous outcome; one commit; no positive resend,1,1,10486784,0,0,1,1,1,10,false

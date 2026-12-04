@@ -1,0 +1,7 @@
+qualification_control,batches,description,reserved_requests,reserved_traffic_bytes
+identity-controls,2,32 small identity/marker/isolation checks per lane,64,2359296
+H1-C4,8,Both lanes all four modes 150 MiB C4,32,8809013248
+H2-C4,2,Both lanes prefix 100 MiB C4,8,1678000128
+slow-sink,2,Both lanes prefix 100 MiB at 4 MiB/s,2,419500032
+long-progress,2,Both lanes prefix no-fault 100 MiB download over >=90s,2,419500032
+warmup,2,Both lanes prefix four paced 1 MiB streams,8,17055744

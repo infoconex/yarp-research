@@ -1,19 +1,11 @@
 # Activity 8C.1 — Streaming and classification
 
-**BLOCKED at static budget feasibility review; implementation and qualification authorized by owner, not completed. Scientific execution NOT authorized / NOT RUN.**
+**PROPOSED workload enumeration and budget amendment; owner acceptance pending. Qualification/science NOT RUN.**
 
-The owner authorized implementation and qualification of S01–S06 under the constrained-resource amendment on 2026-12-03 Pacific. The accepted workload, comparator, repetition and budget requirements are unchanged. No local operation or resource reservation was initiated.
+Owner authorized implementation/qualification under constrained-resource amendment, then full enumeration and proposed revised traffic budget while preserving all scientific requirements. No qualification before acceptance of budget disposition. Prior [static blocker](budget-feasibility.md) retained. Accepted 8B assessment 1174e56b42f1e487ad3bb3c01d0e6b00d182fc5a, closure 4ee268fae42f3c2a08feafe8d9a926e879ae98f1, 6A closure 7b0db6d96f16f28af84c9e0f3bd1451bae622e9c and constrained amendment b355f9446c86376ee441e87679415c70fea61a53 remain controlling; prior ancestry verified. Current snapshot f94527b6e7d61f2cccc398b8ba01ad2b69f97b0f; owned tree checked.
 
-At repository snapshot `b355f9446c86376ee441e87679415c70fea61a53`, accepted 8B assessment `1174e56b42f1e487ad3bb3c01d0e6b00d182fc5a`, closure `4ee268fae42f3c2a08feafe8d9a926e879ae98f1`, 6A closure `7b0db6d96f16f28af84c9e0f3bd1451bae622e9c`, and 8A.2 resource-release closure `78f2bd4c0b954234ead080c1e938f8935d337e91` verified reachable by compare (behind=0). Main was at the approved amendment. Owned directory previously absent.
+- [Workload and budget proposal](budget-proposal.md)
+- [Cell register](data/workload-cells.csv), [ordered science schedule](data/scientific-schedule.csv), [budget summary](data/budget-summary.csv)
+- [Qualification plan](qualification-plan.md), [qualification traffic allowance](data/qualification-controls.csv), [gate status](qualification-status.md)
 
-## Disposition
-
-The conservative S04 full-comparator schedule alone requires **83.92224455 GiB** of application payload traffic across both legs and lanes, including direct control counted as one leg. Package cap is 80 GiB for all six groups, warmup and controls. The comparator coverage assumption is explicit; a narrower direct-control interpretation is not silently adopted. No host performance conclusion follows.
-
-- [Budget feasibility and owner disposition](budget-feasibility.md)
-- [Reproducible payload arithmetic](data/s04-minimum-traffic.csv)
-- [Gate and scope status](qualification-status.md)
-
-Recommend preserving all scientific workloads, thresholds, controls and repetitions; freeze exact full-case traffic accounting and approve a revised package traffic ceiling before implementation/qualification proceeds. Do not reserve the shared workstation while this design conflict is unresolved. Central coordination owns shared status and token.
-
-No harness, builds, lock graph, local controls, scientific runs, resource measurements, production implementation, upstream action, or other activities were initiated. No acceptance or closure claimed.
+153 cells, 2028 variant/lane/repetition trials, 7632 science requests including controls/replays/warmups, 216.93 GiB reserved science traffic. Proposed ceilings **260 GiB / 9000 requests / 630 min wall**; original 80 GiB/4000/220 min still control until acceptance. Other resource/evidence limits unchanged. No measured feasibility; no token, local work, harness, build, lock, qualification, science, fixes, upstream action or subsequent activity. Central coordinator owns shared status and reservation. No closure.
