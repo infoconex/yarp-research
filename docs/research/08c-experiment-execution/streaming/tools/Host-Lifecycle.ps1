@@ -102,15 +102,15 @@ function InspectRole([string]$role,[string]$stage,[bool]$running=$false){
  }
  $network=if($role -in @('admit','export')){'none'}elseif($role -eq 'prepare'){$project+'_preparation'}else{$project+'_isolated'}
  Need ($hc.NetworkMode -eq $network) 'Unexpected network'
- if($running){Need ($obj.State.Running -and -not $obj.State.OOMKilled) 'Role did not remain running'}
- if($running -and $network -ne 'none'){
+ if($running){Need (-not $obj.State.OOMKilled -and ($obj.State.Running -or ($role -in @('prepare','admit','export') -and $obj.State.ExitCode -eq 0 -and $obj.State.Status -eq 'exited'))) 'Role did not remain running or complete successfully'}
+ if($running -and $obj.State.Running -and $network -ne 'none'){
   Need (@($obj.NetworkSettings.Networks.PSObject.Properties).Count -eq 1) 'Additional network'
   $net=(D @('network','inspect','--format','{{json .}}',$network))|ConvertFrom-Json
   Need ($net.Internal -eq ($role -ne 'prepare')) 'Actual bridge isolation mismatch'
  }
  WriteJson (Join-Path $ev "$stage-$role.inspect.json") @{role=$role;id=$id;image=$obj.Image;user=$obj.Config.User;
   cpu=$hc.NanoCpus;memory=$hc.Memory;swap=$hc.MemorySwap;pids=$hc.PidsLimit;capDrop=$hc.CapDrop;
-  securityOpt=$hc.SecurityOpt;readonly=$hc.ReadonlyRootfs;network=$network;running=$obj.State.Running;
+  securityOpt=$hc.SecurityOpt;readonly=$hc.ReadonlyRootfs;ipc=$hc.IpcMode;network=$network;running=$obj.State.Running;
   mounts=@($obj.Mounts|ForEach-Object{@{destination=$_.Destination;name=$_.Name;rw=$_.RW;type=$_.Type}})}
 }
 function CreateRoles([string[]]$roles,[string]$stage){
