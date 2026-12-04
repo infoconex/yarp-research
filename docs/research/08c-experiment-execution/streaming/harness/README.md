@@ -1,13 +1,10 @@
-# Streaming lab — candidate implementation, disabled
+# Streaming lab candidate harness
 
-Repository-only source during central reservation suspension. No restore, build, container launch, qualification or science performed. Project remains library-only; candidate Dockerfile and Compose entrypoints are deliberately /bin/false. Do not run or override them.
+**Execution disabled. Source integration incomplete.** [Current source review](static-review-03.md) and [static audit](static-audit-03.json); earlier reviews retained historically.
 
-- [Accepted input pins](inputs.json), [static workload plan](workload-plan.json), [qualification batches](qualification-batches.json), [fixture catalog](fixtures/README.md).
-- Bounded SOAP/JSON parsing, incremental body generation, configured YARP proxy, full-document sink validation, exact transport and synthetic TLS, generator, raw framing and gzip candidate drivers.
-- Boot-bound role runtime, role counters/metrics, phase gates, specific explicit negative replay, request/oracle materializer, loaded assembly identity checks.
-- [Preparation](preparation/README.md): exact archive import, independent cold/warm candidate build, graph/archive binding.
-- [Orchestration](orchestration/README.md) and [collector notes](orchestration/collector-notes.md): accepted trial expansion, fresh authority/one-use marker, read-only journal and control barriers.
-- [Evidence](evidence/README.md): candidate prospective assertions and bounded ZIP seal.
-- [Second static review](static-review-02.md), [static audit](static-audit-02.json), [prior interim review](static-review.md), [topology](assets/topology.svg).
+- C# role implementations, configured routing, streaming/fixture generation, TLS, bounds, phase barriers and transport telemetry.
+- [Frozen qualification trials](qualification-trials.json), [qualification topology](compose.qualification.json), [qualification-only entry](entry.py) and [Windows host adapter](../tools/Invoke-Qualification.ps1).
+- [Preparation](preparation/README.md), [orchestration](orchestration/README.md), [evidence](evidence/README.md). Some earlier subsystem notes describe prior revisions; the consolidated review controls current status.
+- [Accepted workload mapping](workload-plan.json), [S02 expectations](fixtures/s02-expectations.json), [scientific schedule materializer](orchestration/plans.py). No science entrypoint; full scientific integration still required.
 
-The complete host lifecycle, qualification-only executable, exact control/observation integration and evidence orchestration remain blocking. Source authored and read back only, no runtime result. Preserve all accepted CSVs, historical evidence and caches. No new reservation requested.
+[Release status](release-status.json): both launch flags false. No build, restore, qualification or science performed. No command should be run while reservation suspended. No new grant until full static review completed.

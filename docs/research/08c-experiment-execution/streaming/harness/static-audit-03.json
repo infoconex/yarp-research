@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "source_revision": "2cf2ecd7ed80d3e41ec6067db454ab1cd30368b7",
+  "accepted_blobs": {
+    "data/workload-cells.csv": "32c25b732e6b3ac22f18fe412e5bea2b6799a973",
+    "data/scientific-schedule.csv": "430ca1e62a2d36903075c7f10397f96e892c22f5",
+    "data/budget-summary.csv": "0d27d411ad82777c6ef9ba9552bbb1703c133691",
+    "data/qualification-controls.csv": "3c3bac6317db9076c84fa54287b317df880b4f3c"
+  },
+  "central_record_blob": "791cc424bbaa3c4db203d681fd0ceb72ca06484f",
+  "science": {
+    "cells": 153,
+    "trials": 2028,
+    "requests": 7632,
+    "reserved_bytes": 232926801408,
+    "max_slots": 4
+  },
+  "qualification": {
+    "trials": 18,
+    "requests": 116,
+    "reserved_bytes": 11345428480,
+    "identity_slots_per_lane": {
+      "S": 32,
+      "M": 32
+    }
+  },
+  "s02": {
+    "fixtures": 46,
+    "comparator_expectations": 132
+  },
+  "roles": [
+    {
+      "role": "proxy",
+      "cpu": 2,
+      "mib": 2048,
+      "pids": 192,
+      "swap": true,
+      "readonly": true
+    },
+    {
+      "role": "generator",
+      "cpu": 0.75,
+      "mib": 512,
+      "pids": 96,
+      "swap": true,
+      "readonly": true
+    },
+    {
+      "role": "sink-a",
+      "cpu": 0.375,
+      "mib": 512,
+      "pids": 64,
+      "swap": true,
+      "readonly": true
+    },
+    {
+      "role": "sink-b",
+      "cpu": 0.375,
+      "mib": 512,
+      "pids": 64,
+      "swap": true,
+      "readonly": true
+    },
+    {
+      "role": "collector",
+      "cpu": 0.5,
+      "mib": 512,
+      "pids": 96,
+      "swap": true,
+      "readonly": true
+    }
+  ],
+  "release": {
+    "schema": 1,
+    "qualification_launch_enabled": false,
+    "science_launch_enabled": false,
+    "reason": "Static integration review pending; central reservation suspended."
+  },
+  "compilation": "NOT RUN",
+  "runtime": "NOT RUN",
+  "disposition": "BLOCKED_INCOMPLETE_SOURCE_INTEGRATION"
+}
