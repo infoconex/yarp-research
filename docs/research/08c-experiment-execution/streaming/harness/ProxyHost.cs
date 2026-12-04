@@ -158,7 +158,7 @@ public static class ProxyHost
                 context.Items[AuthorityKey] is not string target)
             { context.Response.StatusCode = 403; return; }
             var actual = context.GetEndpoint()?.Metadata.GetMetadata<RouteModel>()?.Config;
-            if (actual?.RouteId != "route-" + target || actual.ClusterId != "cluster-" + target ||
+            if (actual is null || actual.RouteId != "route-" + target || actual.ClusterId != "cluster-" + target ||
                 !Admission.Authorized(identity.Role, target))
             {
                 journal.Event("final-deny", identity.Correlation, identity.Attempt, detail: target);
