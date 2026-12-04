@@ -204,7 +204,7 @@ def prepare_lane(lane, run, prior):
         output_name="Yarp.ReverseProxy.Tests"
     else:
         source=work/"host"; source.mkdir(); cwd=source
-        for name in ("Program.cs","LoopbackHost.cs","FunctionalCases.cs","ClusterReassignment.Functional.csproj"):
+        for name in ("Program.cs","LoopbackHost.cs","FunctionalCases.cs","FunctionalAdditionalCases.cs","ClusterReassignment.Functional.csproj"):
             shutil.copyfile(P/"functional"/name,source/name)
         for name in ("CrTrace.cs","RecordedClock.cs"):
             shutil.copyfile(P/"harness"/name,source/name)
