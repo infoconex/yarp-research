@@ -40,7 +40,7 @@ Where practical, improvements that benefit the broader community should be contr
 
 ## Project status
 
-Activities 1–4 are complete, owner-accepted and formally closed as of 2026-12-03. The refined remaining workstreams are approved as of 2026-12-03; seven first-wave research/planning chats are authorized to launch and unstarted. Experiment execution, architectural commitments, implementation, upstream submissions and formal acceptance remain separate gates. The individual activity closure records govern accepted findings and limitations. This repository does not yet provide a production-ready proxy or management interface.
+Activities 1–7 are complete, owner accepted and centrally reconciled (6 and 7 through accepted child workstreams). Activity 8A planning and both upstream validation experiments are accepted and integrated; Activity 8B enterprise experiment design and its three specifications are accepted. Activity 8C remains unstarted: separate package implementation/qualification approval, verified resources and exclusive reservation, scientific go/no-go and formal results acceptance are required. See [current experimental readiness](docs/coordination/experiment-readiness.md) and [accepted upstream results](docs/coordination/upstream-validation-reconciliation.md). Overall Activity 8 remains open. No fixes, production implementation, architectural commitments or upstream submissions authorized by this status update. Individual closure records govern findings and limitations. This repository does not yet provide a production-ready proxy or management interface.
 
 ## Research documentation
 
