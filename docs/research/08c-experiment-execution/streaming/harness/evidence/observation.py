@@ -36,7 +36,7 @@ def elapsed(first,last):
 
 def interval(event,calibration):
     if event is None:return None
-    c=calibration.get(event["role"])
+    c=calibration.get(event["boot"]) or calibration.get(event["role"])
     if not c or c["boot"]!=event["boot"] or c["frequency"]!=event["frequency"]:return None
     n=event["ticks"]*10**9//event["frequency"]
     return n+c["offset_low_ns"],n+c["offset_high_ns"]

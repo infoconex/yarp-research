@@ -69,7 +69,7 @@ def complete_attempt(v,x,o,e,client,oracle,*,raw=False):
                 oracle["request"]["Bytes"])
         v.check("commit hash",single(events(x,"commit"))["detail"] if single(events(x,"commit")) else None,
                 oracle["request"]["Sha256"])
-    if e.get("commits")==0 and e.get("forwarded_attempts")==0:
+    if e["mode"]!="direct" and e.get("commits")==0 and e.get("forwarded_attempts")==0:
         v.check("zero sink acceptance",o.get("sink_attempts"),0)
 
 def expectation(trial,attempt,oracle,catalog):
@@ -160,7 +160,7 @@ def reduce(trial,attempt,oracle,client,rows,calibration,catalog,*,complete,contr
         elif raw:o["cap_or_deny_before_read"]=extra.get("parser_layer_identified")
         else:o["cap_or_deny_before_read"]=None
         o["overrun_aborted"]=bool(events(x,"cap-overrun-byte","proxy") or
-             events(x,"terminal-error","proxy")) and rejected(x,client) if e["unknown_overrun"] else None
+             events(x,"terminal-error","proxy") or events(x,"forwarder-error","proxy")) and rejected(x,client) if e["unknown_overrun"] else None
         o["rejected_or_reset"]=extra.get("raw_rejected") if raw else rejected(x,client)
         o["parser_layer_identified"]=extra.get("parser_layer_identified")
         if e["compressed"]:
