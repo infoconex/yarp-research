@@ -1,7 +1,5 @@
 # Implementation and authority
 
-**BLOCKED — remaining scientific integration and review.** See [consolidated review](harness/static-review-03.md) and [static audit](harness/static-audit-03.json).
+**Source review complete for requesting qualification. Actual compilation, preparation, qualification and science NOT RUN.** [Consolidated review](harness/static-review-04.md) and [static audit](harness/static-audit-04.json).
 
-Candidate qualification path now integrates pinned preparation, admission, host lifecycle, isolated roles, frozen control catalog, collector, telemetry and bounded evidence export. Source only; not compiled or run. Scientific descriptors and mechanisms exist but full runner and independent all-group evidence integration are incomplete. Release denied in host and container entrypoints.
-
-Central reservation 8C1-QUAL-20261203-01 suspended at a63d9b3383ac73c24e04f27ace0f858ed8ac3b64; no local commands or cache mutation. Accepted workload/resource data unchanged. Earlier preflight retained; no new resource claim. No fresh grant requested, no formal acceptance, no upstream action. Activity remains open.
+Exact reviewed implementation 01af8e7c72635326605b73d7744bf556cbb42002. Qualification and scientific source paths integrated; separate entrypoints and evidence. Repository release is not execution authority. The central reservation 8C1-QUAL-20261203-01 remains suspended at a63d9b3383ac73c24e04f27ace0f858ed8ac3b64. [Fresh central reservation requested](reservation-request.md), not granted. No local commands or cache mutation before grant. Accepted inputs unchanged. All actual build/measurement/resource feasibility questions remain pending. No formal acceptance, no upstream action. Activity open.
