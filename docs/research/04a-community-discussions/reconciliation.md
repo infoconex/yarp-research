@@ -29,3 +29,11 @@ No validated contradiction or supersession. Accepted 8A.1 and 8A.2 results not d
 - 8B: early rejection, drain, queueing, startup readiness and declarative admission are overlap-review candidates only; no changes to accepted matrix.
 
 No accepted record changed. Full thematic/technical reconciliation remains pending.
+
+## Further evidence-based deltas
+
+- 2/3: #1561/#1404/#1834 confirm historical code-first scope; #1817/#1822/#2651/#2947 offer extension-author guidance. Source/API verification bounded; no new implementation.
+- 4/5: YARPad pinned candidate source inspection; #880 already has a historical working interception sample, strengthening route-preview design but not production readiness. KestrelWAF, YarpWebAuthn and discovery demo added as comparators, not selections.
+- 6C/8B: YARPad provider Applied notification triggered on GetConfig; do not confuse this with successful runtime activation. Proposed management review criterion only; accepted experiment specs untouched.
+- 7A/7B: self-registering discovery demo exists; #1992 discusses aggregated per-route metrics; #1828/#1640 open; #2957 historical official image limitation. No change to accepted deployment alternatives.
+- 3: #900/#2758 merged; do not duplicate keyed routes/schema contributions. #124/#261/#1640/#1828 already track related demand. #2597/#2808/#3046 are reports or workaround/hypothesis, not defect reproductions.
