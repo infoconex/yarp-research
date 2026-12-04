@@ -191,6 +191,15 @@ public static class RoleRuntime
     private static async Task<object> RunBatch(PreparedRequest[] batch,RoleContext c,
         GeneratorClient client,Journal journal,RoleCounters counters,CancellationToken token)
     {
+        if(batch.Any(a=>a.Descriptor.TlsProbe is not null))
+        {
+            if(c.Trial.Group!="Q00" || batch.Length!=1 || c.Root is null)
+                throw new InvalidDataException("Invalid TLS qualification batch");
+            var a=batch[0];
+            using var active=counters.Enter();
+            return await QualificationTls.ProbeAsync(a.Descriptor.TlsProbe!,a.Request.Correlation,
+                a.Request.Attempt,c.Root,journal,token);
+        }
         if(batch.Any(a=>a.RawCell is not null))
         {
             if(batch.Length!=1||batch[0].RawCell is null||batch[0].RawBody is null)

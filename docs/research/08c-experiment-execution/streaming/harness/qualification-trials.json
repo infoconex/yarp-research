@@ -1,0 +1,2824 @@
+{
+  "schema": 1,
+  "scope": "QUALIFICATION_ONLY_NOT_AUTHORITY",
+  "trials": [
+    {
+      "trial": "S-identity-controls-prefix",
+      "sequence": 1,
+      "group": "Q00",
+      "lane": "S",
+      "rep": 1,
+      "seed": 8101,
+      "cell_id": "identity-controls",
+      "mode": "prefix",
+      "transport": "h1-tls",
+      "direction": "upload",
+      "concurrency": 1,
+      "roles": [
+        "generator",
+        "sink-a",
+        "sink-b",
+        "collector",
+        "proxy"
+      ],
+      "reserved_requests": 32,
+      "reserved_traffic_bytes": 1179648,
+      "batches": [
+        [
+          {
+            "correlation": "q1-1",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "fixture_id": "S02-xml11-a",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-2",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "fixture_id": "S02-xml11-b",
+            "selector": "B",
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-3",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap12",
+            "fixture_id": "S02-xml12-a",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-4",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap12",
+            "fixture_id": "S02-xml12-b",
+            "selector": "B",
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-5",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "json",
+            "fixture_id": "S02-json-a",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-6",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "json",
+            "fixture_id": "S02-json-b",
+            "selector": "B",
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-7",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "fixture_id": "S02-xml11-a",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 403,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-8",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "json",
+            "fixture_id": "S02-json-b",
+            "selector": "B",
+            "qualification_expected": {
+              "status": 403,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-9",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "anonymous",
+            "format": "soap11",
+            "fixture_id": "S02-xml11-a",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 403,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-10",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "fixture_id": "S02-xml-dtd-internal",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 400,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-11",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "fixture_id": "S02-xml-dtd-external",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 400,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-12",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "json",
+            "fixture_id": "S02-json-duplicate-early-conflict",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 400,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-13",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "fixture_id": "S02-xml-spoof-a",
+            "selector": "B",
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-14",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "json",
+            "fixture_id": "S02-json-spoof-b",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-15",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "fixture_id": null,
+            "selector": "A",
+            "qualification_expected": {
+              "status": null,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": true
+            },
+            "tls_probe": "tls-hostname"
+          }
+        ],
+        [
+          {
+            "correlation": "q1-16",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "fixture_id": null,
+            "selector": "A",
+            "qualification_expected": {
+              "status": null,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": true
+            },
+            "tls_probe": "tls-root"
+          }
+        ],
+        [
+          {
+            "correlation": "q1-17",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "fixture_id": "S02-xml11-a",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-18",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "fixture_id": "S02-xml11-b",
+            "selector": "B",
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-19",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap12",
+            "fixture_id": "S02-xml12-a",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-20",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap12",
+            "fixture_id": "S02-xml12-b",
+            "selector": "B",
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-21",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "json",
+            "fixture_id": "S02-json-a",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-22",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "json",
+            "fixture_id": "S02-json-b",
+            "selector": "B",
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-23",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "fixture_id": "S02-xml11-a",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 403,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-24",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "json",
+            "fixture_id": "S02-json-b",
+            "selector": "B",
+            "qualification_expected": {
+              "status": 403,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-25",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "anonymous",
+            "format": "soap11",
+            "fixture_id": "S02-xml11-a",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 403,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-26",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "fixture_id": "S02-xml-dtd-internal",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 400,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-27",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "fixture_id": "S02-xml-dtd-external",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 400,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-28",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "json",
+            "fixture_id": "S02-json-duplicate-early-conflict",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 400,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-29",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "fixture_id": "S02-xml-spoof-a",
+            "selector": "B",
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-30",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "json",
+            "fixture_id": "S02-json-spoof-b",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q1-31",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "fixture_id": null,
+            "selector": "A",
+            "qualification_expected": {
+              "status": null,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": true
+            },
+            "tls_probe": "tls-hostname"
+          }
+        ],
+        [
+          {
+            "correlation": "q1-32",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "fixture_id": null,
+            "selector": "A",
+            "qualification_expected": {
+              "status": null,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": true
+            },
+            "tls_probe": "tls-root"
+          }
+        ]
+      ],
+      "explicit_proxy_replay": 0,
+      "execution_permitted": false
+    },
+    {
+      "trial": "S-H1-C4-direct",
+      "sequence": 2,
+      "group": "Q00",
+      "lane": "S",
+      "rep": 1,
+      "seed": 8101,
+      "cell_id": "H1-C4",
+      "mode": "direct",
+      "transport": "h1-clear",
+      "direction": "upload",
+      "concurrency": 4,
+      "roles": [
+        "generator",
+        "sink-a",
+        "sink-b",
+        "collector"
+      ],
+      "reserved_requests": 4,
+      "reserved_traffic_bytes": 629215232,
+      "batches": [
+        [
+          {
+            "correlation": "q2-1",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 0,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q2-2",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "selector": "B",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 0,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q2-3",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 0,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q2-4",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "selector": "B",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 0,
+              "commits": 1,
+              "tls_failure": false
+            }
+          }
+        ]
+      ],
+      "explicit_proxy_replay": 0,
+      "execution_permitted": false
+    },
+    {
+      "trial": "S-H1-C4-native",
+      "sequence": 3,
+      "group": "Q00",
+      "lane": "S",
+      "rep": 1,
+      "seed": 8101,
+      "cell_id": "H1-C4",
+      "mode": "native",
+      "transport": "h1-clear",
+      "direction": "upload",
+      "concurrency": 4,
+      "roles": [
+        "generator",
+        "sink-a",
+        "sink-b",
+        "collector",
+        "proxy"
+      ],
+      "reserved_requests": 4,
+      "reserved_traffic_bytes": 1258430464,
+      "batches": [
+        [
+          {
+            "correlation": "q3-1",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q3-2",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "selector": "B",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q3-3",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q3-4",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "selector": "B",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          }
+        ]
+      ],
+      "explicit_proxy_replay": 0,
+      "execution_permitted": false
+    },
+    {
+      "trial": "S-H1-C4-header",
+      "sequence": 4,
+      "group": "Q00",
+      "lane": "S",
+      "rep": 1,
+      "seed": 8101,
+      "cell_id": "H1-C4",
+      "mode": "header",
+      "transport": "h1-clear",
+      "direction": "upload",
+      "concurrency": 4,
+      "roles": [
+        "generator",
+        "sink-a",
+        "sink-b",
+        "collector",
+        "proxy"
+      ],
+      "reserved_requests": 4,
+      "reserved_traffic_bytes": 1258430464,
+      "batches": [
+        [
+          {
+            "correlation": "q4-1",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q4-2",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "selector": "B",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q4-3",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q4-4",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "selector": "B",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          }
+        ]
+      ],
+      "explicit_proxy_replay": 0,
+      "execution_permitted": false
+    },
+    {
+      "trial": "S-H1-C4-prefix",
+      "sequence": 5,
+      "group": "Q00",
+      "lane": "S",
+      "rep": 1,
+      "seed": 8101,
+      "cell_id": "H1-C4",
+      "mode": "prefix",
+      "transport": "h1-clear",
+      "direction": "upload",
+      "concurrency": 4,
+      "roles": [
+        "generator",
+        "sink-a",
+        "sink-b",
+        "collector",
+        "proxy"
+      ],
+      "reserved_requests": 4,
+      "reserved_traffic_bytes": 1258430464,
+      "batches": [
+        [
+          {
+            "correlation": "q5-1",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q5-2",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "selector": "B",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q5-3",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q5-4",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "selector": "B",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          }
+        ]
+      ],
+      "explicit_proxy_replay": 0,
+      "execution_permitted": false
+    },
+    {
+      "trial": "S-H2-C4-prefix",
+      "sequence": 6,
+      "group": "Q00",
+      "lane": "S",
+      "rep": 1,
+      "seed": 8101,
+      "cell_id": "H2-C4",
+      "mode": "prefix",
+      "transport": "h2-tls",
+      "direction": "upload",
+      "concurrency": 4,
+      "roles": [
+        "generator",
+        "sink-a",
+        "sink-b",
+        "collector",
+        "proxy"
+      ],
+      "reserved_requests": 4,
+      "reserved_traffic_bytes": 839000064,
+      "batches": [
+        [
+          {
+            "correlation": "q6-1",
+            "phase": "main",
+            "request_bytes": 104857600,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q6-2",
+            "phase": "main",
+            "request_bytes": 104857600,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "selector": "B",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q6-3",
+            "phase": "main",
+            "request_bytes": 104857600,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q6-4",
+            "phase": "main",
+            "request_bytes": 104857600,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "selector": "B",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          }
+        ]
+      ],
+      "explicit_proxy_replay": 0,
+      "execution_permitted": false
+    },
+    {
+      "trial": "S-slow-sink-prefix",
+      "sequence": 7,
+      "group": "Q00",
+      "lane": "S",
+      "rep": 1,
+      "seed": 8101,
+      "cell_id": "slow-sink",
+      "mode": "prefix",
+      "transport": "h1-clear",
+      "direction": "upload",
+      "concurrency": 1,
+      "roles": [
+        "generator",
+        "sink-a",
+        "sink-b",
+        "collector",
+        "proxy"
+      ],
+      "reserved_requests": 1,
+      "reserved_traffic_bytes": 209750016,
+      "batches": [
+        [
+          {
+            "correlation": "q7-1",
+            "phase": "main",
+            "request_bytes": 104857600,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 4194304,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          }
+        ]
+      ],
+      "explicit_proxy_replay": 0,
+      "execution_permitted": false
+    },
+    {
+      "trial": "S-long-progress-prefix",
+      "sequence": 8,
+      "group": "Q00",
+      "lane": "S",
+      "rep": 1,
+      "seed": 8101,
+      "cell_id": "long-progress",
+      "mode": "prefix",
+      "transport": "h1-clear",
+      "direction": "download",
+      "concurrency": 1,
+      "roles": [
+        "generator",
+        "sink-a",
+        "sink-b",
+        "collector",
+        "proxy"
+      ],
+      "reserved_requests": 1,
+      "reserved_traffic_bytes": 209750016,
+      "batches": [
+        [
+          {
+            "correlation": "q8-1",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 104857600,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 1048576,
+            "pace_seconds": null,
+            "total_seconds": 120,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          }
+        ]
+      ],
+      "explicit_proxy_replay": 0,
+      "execution_permitted": false
+    },
+    {
+      "trial": "S-warmup-prefix",
+      "sequence": 9,
+      "group": "Q00",
+      "lane": "S",
+      "rep": 1,
+      "seed": 8101,
+      "cell_id": "warmup",
+      "mode": "prefix",
+      "transport": "h1-clear",
+      "direction": "upload",
+      "concurrency": 4,
+      "roles": [
+        "generator",
+        "sink-a",
+        "sink-b",
+        "collector",
+        "proxy"
+      ],
+      "reserved_requests": 4,
+      "reserved_traffic_bytes": 8527872,
+      "batches": [
+        [
+          {
+            "correlation": "q9-1",
+            "phase": "warmup",
+            "request_bytes": 1048576,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": 15,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q9-2",
+            "phase": "warmup",
+            "request_bytes": 1048576,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "selector": "B",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": 15,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q9-3",
+            "phase": "warmup",
+            "request_bytes": 1048576,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": 15,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q9-4",
+            "phase": "warmup",
+            "request_bytes": 1048576,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "selector": "B",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": 15,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          }
+        ]
+      ],
+      "explicit_proxy_replay": 0,
+      "execution_permitted": false
+    },
+    {
+      "trial": "M-identity-controls-prefix",
+      "sequence": 10,
+      "group": "Q00",
+      "lane": "M",
+      "rep": 1,
+      "seed": 8101,
+      "cell_id": "identity-controls",
+      "mode": "prefix",
+      "transport": "h1-tls",
+      "direction": "upload",
+      "concurrency": 1,
+      "roles": [
+        "generator",
+        "sink-a",
+        "sink-b",
+        "collector",
+        "proxy"
+      ],
+      "reserved_requests": 32,
+      "reserved_traffic_bytes": 1179648,
+      "batches": [
+        [
+          {
+            "correlation": "q10-1",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "fixture_id": "S02-xml11-a",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-2",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "fixture_id": "S02-xml11-b",
+            "selector": "B",
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-3",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap12",
+            "fixture_id": "S02-xml12-a",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-4",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap12",
+            "fixture_id": "S02-xml12-b",
+            "selector": "B",
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-5",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "json",
+            "fixture_id": "S02-json-a",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-6",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "json",
+            "fixture_id": "S02-json-b",
+            "selector": "B",
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-7",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "fixture_id": "S02-xml11-a",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 403,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-8",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "json",
+            "fixture_id": "S02-json-b",
+            "selector": "B",
+            "qualification_expected": {
+              "status": 403,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-9",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "anonymous",
+            "format": "soap11",
+            "fixture_id": "S02-xml11-a",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 403,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-10",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "fixture_id": "S02-xml-dtd-internal",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 400,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-11",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "fixture_id": "S02-xml-dtd-external",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 400,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-12",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "json",
+            "fixture_id": "S02-json-duplicate-early-conflict",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 400,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-13",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "fixture_id": "S02-xml-spoof-a",
+            "selector": "B",
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-14",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "json",
+            "fixture_id": "S02-json-spoof-b",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-15",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "fixture_id": null,
+            "selector": "A",
+            "qualification_expected": {
+              "status": null,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": true
+            },
+            "tls_probe": "tls-hostname"
+          }
+        ],
+        [
+          {
+            "correlation": "q10-16",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "fixture_id": null,
+            "selector": "A",
+            "qualification_expected": {
+              "status": null,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": true
+            },
+            "tls_probe": "tls-root"
+          }
+        ],
+        [
+          {
+            "correlation": "q10-17",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "fixture_id": "S02-xml11-a",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-18",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "fixture_id": "S02-xml11-b",
+            "selector": "B",
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-19",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap12",
+            "fixture_id": "S02-xml12-a",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-20",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap12",
+            "fixture_id": "S02-xml12-b",
+            "selector": "B",
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-21",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "json",
+            "fixture_id": "S02-json-a",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-22",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "json",
+            "fixture_id": "S02-json-b",
+            "selector": "B",
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-23",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "fixture_id": "S02-xml11-a",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 403,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-24",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "json",
+            "fixture_id": "S02-json-b",
+            "selector": "B",
+            "qualification_expected": {
+              "status": 403,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-25",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "anonymous",
+            "format": "soap11",
+            "fixture_id": "S02-xml11-a",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 403,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-26",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "fixture_id": "S02-xml-dtd-internal",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 400,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-27",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "fixture_id": "S02-xml-dtd-external",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 400,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-28",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "json",
+            "fixture_id": "S02-json-duplicate-early-conflict",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 400,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-29",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "fixture_id": "S02-xml-spoof-a",
+            "selector": "B",
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-30",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "json",
+            "fixture_id": "S02-json-spoof-b",
+            "selector": "A",
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            },
+            "tls_probe": null
+          }
+        ],
+        [
+          {
+            "correlation": "q10-31",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "fixture_id": null,
+            "selector": "A",
+            "qualification_expected": {
+              "status": null,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": true
+            },
+            "tls_probe": "tls-hostname"
+          }
+        ],
+        [
+          {
+            "correlation": "q10-32",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "fixture_id": null,
+            "selector": "A",
+            "qualification_expected": {
+              "status": null,
+              "target": null,
+              "forwards": 0,
+              "commits": 0,
+              "tls_failure": true
+            },
+            "tls_probe": "tls-root"
+          }
+        ]
+      ],
+      "explicit_proxy_replay": 0,
+      "execution_permitted": false
+    },
+    {
+      "trial": "M-H1-C4-direct",
+      "sequence": 11,
+      "group": "Q00",
+      "lane": "M",
+      "rep": 1,
+      "seed": 8101,
+      "cell_id": "H1-C4",
+      "mode": "direct",
+      "transport": "h1-clear",
+      "direction": "upload",
+      "concurrency": 4,
+      "roles": [
+        "generator",
+        "sink-a",
+        "sink-b",
+        "collector"
+      ],
+      "reserved_requests": 4,
+      "reserved_traffic_bytes": 629215232,
+      "batches": [
+        [
+          {
+            "correlation": "q11-1",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 0,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q11-2",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "selector": "B",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 0,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q11-3",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 0,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q11-4",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "selector": "B",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 0,
+              "commits": 1,
+              "tls_failure": false
+            }
+          }
+        ]
+      ],
+      "explicit_proxy_replay": 0,
+      "execution_permitted": false
+    },
+    {
+      "trial": "M-H1-C4-native",
+      "sequence": 12,
+      "group": "Q00",
+      "lane": "M",
+      "rep": 1,
+      "seed": 8101,
+      "cell_id": "H1-C4",
+      "mode": "native",
+      "transport": "h1-clear",
+      "direction": "upload",
+      "concurrency": 4,
+      "roles": [
+        "generator",
+        "sink-a",
+        "sink-b",
+        "collector",
+        "proxy"
+      ],
+      "reserved_requests": 4,
+      "reserved_traffic_bytes": 1258430464,
+      "batches": [
+        [
+          {
+            "correlation": "q12-1",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q12-2",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "selector": "B",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q12-3",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q12-4",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "selector": "B",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          }
+        ]
+      ],
+      "explicit_proxy_replay": 0,
+      "execution_permitted": false
+    },
+    {
+      "trial": "M-H1-C4-header",
+      "sequence": 13,
+      "group": "Q00",
+      "lane": "M",
+      "rep": 1,
+      "seed": 8101,
+      "cell_id": "H1-C4",
+      "mode": "header",
+      "transport": "h1-clear",
+      "direction": "upload",
+      "concurrency": 4,
+      "roles": [
+        "generator",
+        "sink-a",
+        "sink-b",
+        "collector",
+        "proxy"
+      ],
+      "reserved_requests": 4,
+      "reserved_traffic_bytes": 1258430464,
+      "batches": [
+        [
+          {
+            "correlation": "q13-1",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q13-2",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "selector": "B",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q13-3",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q13-4",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "selector": "B",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          }
+        ]
+      ],
+      "explicit_proxy_replay": 0,
+      "execution_permitted": false
+    },
+    {
+      "trial": "M-H1-C4-prefix",
+      "sequence": 14,
+      "group": "Q00",
+      "lane": "M",
+      "rep": 1,
+      "seed": 8101,
+      "cell_id": "H1-C4",
+      "mode": "prefix",
+      "transport": "h1-clear",
+      "direction": "upload",
+      "concurrency": 4,
+      "roles": [
+        "generator",
+        "sink-a",
+        "sink-b",
+        "collector",
+        "proxy"
+      ],
+      "reserved_requests": 4,
+      "reserved_traffic_bytes": 1258430464,
+      "batches": [
+        [
+          {
+            "correlation": "q14-1",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q14-2",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "selector": "B",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q14-3",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q14-4",
+            "phase": "main",
+            "request_bytes": 157286400,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "selector": "B",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          }
+        ]
+      ],
+      "explicit_proxy_replay": 0,
+      "execution_permitted": false
+    },
+    {
+      "trial": "M-H2-C4-prefix",
+      "sequence": 15,
+      "group": "Q00",
+      "lane": "M",
+      "rep": 1,
+      "seed": 8101,
+      "cell_id": "H2-C4",
+      "mode": "prefix",
+      "transport": "h2-tls",
+      "direction": "upload",
+      "concurrency": 4,
+      "roles": [
+        "generator",
+        "sink-a",
+        "sink-b",
+        "collector",
+        "proxy"
+      ],
+      "reserved_requests": 4,
+      "reserved_traffic_bytes": 839000064,
+      "batches": [
+        [
+          {
+            "correlation": "q15-1",
+            "phase": "main",
+            "request_bytes": 104857600,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q15-2",
+            "phase": "main",
+            "request_bytes": 104857600,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "selector": "B",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q15-3",
+            "phase": "main",
+            "request_bytes": 104857600,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q15-4",
+            "phase": "main",
+            "request_bytes": 104857600,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "selector": "B",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          }
+        ]
+      ],
+      "explicit_proxy_replay": 0,
+      "execution_permitted": false
+    },
+    {
+      "trial": "M-slow-sink-prefix",
+      "sequence": 16,
+      "group": "Q00",
+      "lane": "M",
+      "rep": 1,
+      "seed": 8101,
+      "cell_id": "slow-sink",
+      "mode": "prefix",
+      "transport": "h1-clear",
+      "direction": "upload",
+      "concurrency": 1,
+      "roles": [
+        "generator",
+        "sink-a",
+        "sink-b",
+        "collector",
+        "proxy"
+      ],
+      "reserved_requests": 1,
+      "reserved_traffic_bytes": 209750016,
+      "batches": [
+        [
+          {
+            "correlation": "q16-1",
+            "phase": "main",
+            "request_bytes": 104857600,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 4194304,
+            "rate": 0,
+            "pace_seconds": null,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          }
+        ]
+      ],
+      "explicit_proxy_replay": 0,
+      "execution_permitted": false
+    },
+    {
+      "trial": "M-long-progress-prefix",
+      "sequence": 17,
+      "group": "Q00",
+      "lane": "M",
+      "rep": 1,
+      "seed": 8101,
+      "cell_id": "long-progress",
+      "mode": "prefix",
+      "transport": "h1-clear",
+      "direction": "download",
+      "concurrency": 1,
+      "roles": [
+        "generator",
+        "sink-a",
+        "sink-b",
+        "collector",
+        "proxy"
+      ],
+      "reserved_requests": 1,
+      "reserved_traffic_bytes": 209750016,
+      "batches": [
+        [
+          {
+            "correlation": "q17-1",
+            "phase": "main",
+            "request_bytes": 1024,
+            "response_bytes": 104857600,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 1048576,
+            "pace_seconds": null,
+            "total_seconds": 120,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          }
+        ]
+      ],
+      "explicit_proxy_replay": 0,
+      "execution_permitted": false
+    },
+    {
+      "trial": "M-warmup-prefix",
+      "sequence": 18,
+      "group": "Q00",
+      "lane": "M",
+      "rep": 1,
+      "seed": 8101,
+      "cell_id": "warmup",
+      "mode": "prefix",
+      "transport": "h1-clear",
+      "direction": "upload",
+      "concurrency": 4,
+      "roles": [
+        "generator",
+        "sink-a",
+        "sink-b",
+        "collector",
+        "proxy"
+      ],
+      "reserved_requests": 4,
+      "reserved_traffic_bytes": 8527872,
+      "batches": [
+        [
+          {
+            "correlation": "q18-1",
+            "phase": "warmup",
+            "request_bytes": 1048576,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": 15,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q18-2",
+            "phase": "warmup",
+            "request_bytes": 1048576,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "selector": "B",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": 15,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q18-3",
+            "phase": "warmup",
+            "request_bytes": 1048576,
+            "response_bytes": 1024,
+            "role": "A",
+            "format": "soap11",
+            "selector": "A",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": 15,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "A",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          },
+          {
+            "correlation": "q18-4",
+            "phase": "warmup",
+            "request_bytes": 1048576,
+            "response_bytes": 1024,
+            "role": "B",
+            "format": "soap11",
+            "selector": "B",
+            "sink_read_rate": 0,
+            "rate": 0,
+            "pace_seconds": 15,
+            "total_seconds": null,
+            "qualification_expected": {
+              "status": 200,
+              "target": "B",
+              "forwards": 1,
+              "commits": 1,
+              "tls_failure": false
+            }
+          }
+        ]
+      ],
+      "explicit_proxy_replay": 0,
+      "execution_permitted": false
+    }
+  ]
+}

@@ -34,6 +34,7 @@ public sealed record AttemptDescriptor
     public int? IdleSeconds { get; init; }
     public bool ExplicitProxyReplay { get; init; }
     public int? PaceSeconds { get; init; }
+    public string? TlsProbe { get; init; }
     public string Attempt => Correlation + ".1";
 }
 
@@ -57,7 +58,7 @@ public sealed record TrialDescriptor
     public required int ExplicitProxyReplay { get; init; }
     public required bool ExecutionPermitted { get; init; }
 
-    public static TrialDescriptor Read(Stream input)
+    public static TrialDescriptor Read(Stream input, bool qualificationOnly = false)
     {
         var trial=JsonSerializer.Deserialize<TrialDescriptor>(input,new JsonSerializerOptions
         {
@@ -69,7 +70,9 @@ public sealed record TrialDescriptor
         if(trial.ExecutionPermitted || trial.Lane is not ("S" or "M") ||
             trial.Rep is <1 or >3 || trial.Seed!=8100+trial.Rep ||
             trial.Sequence is <1 or >2028 || trial.Concurrency is <1 or >4 ||
-            trial.Group is not ("S01" or "S02" or "S03" or "S04" or "S05" or "S06") ||
+            (qualificationOnly ? trial.Group != "Q00" || trial.Sequence > 18 ||
+                trial.Mode is not ("direct" or "native" or "header" or "prefix")
+                : trial.Group is not ("S01" or "S02" or "S03" or "S04" or "S05" or "S06")) ||
             trial.Batches.Length==0 || trial.Batches.Any(x=>x.Length<1 || x.Length>trial.Concurrency))
             throw new InvalidDataException("Invalid trial identity or topology");
         var attempts=trial.Batches.SelectMany(x=>x).ToArray();
@@ -81,6 +84,12 @@ public sealed record TrialDescriptor
                 x.Phase is not ("pre" or "main" or "warmup" or "post")) ||
             trial.ExplicitProxyReplay!=(trial.Mode=="negative-replay"?1:0))
             throw new InvalidDataException("Attempt accounting mismatch");
+        if (qualificationOnly && (trial.ExplicitProxyReplay != 0 ||
+            attempts.Any(x => x.Fault is not null || x.Gate is not null || x.ExplicitProxyReplay ||
+                x.LockedFeature is not null || x.RawCellId is not null || x.Kind is not null ||
+                x.TlsProbe is not (null or "tls-hostname" or "tls-root") ||
+                x.TotalSeconds is not (null or 120))))
+            throw new InvalidDataException("Science or unsupported fault in qualification plan");
         var roles=new HashSet<string>(new[]{"generator","collector","sink-a","sink-b"},StringComparer.Ordinal);
         if(trial.Mode!="direct") roles.Add("proxy");
         if(trial.Roles.Length!=roles.Count || !roles.SetEquals(trial.Roles))
@@ -165,7 +174,7 @@ public static class RequestPlans
         CancellationToken token)
     {
         token.ThrowIfCancellationRequested();
-        string selector=a.Selector??"A",target="A";
+        string selector=a.Selector??"A",target=a.Selector??"A";
         var headers=new Dictionary<string,string>(StringComparer.Ordinal);
         string attempt=a.Attempt;
         bool fault=a.Outcome=="fault",trailers=a.Outcome=="trailer";
@@ -212,10 +221,10 @@ public static class RequestPlans
             {
                 "json"=>"application/json",
                 "soap11"=>"text/xml; charset=utf-8",
-                "soap12"=>"application/soap+xml; charset=utf-8; action=\"urn:lab:A:Invoke\"",
+                "soap12"=>$"application/soap+xml; charset=utf-8; action=\"urn:lab:{target}:Invoke\"",
                 _=>throw new InvalidDataException("Unknown format")
             });
-            if(a.Format=="soap11") headers.Add("SOAPAction","\"urn:lab:A:Invoke\"");
+            if(a.Format=="soap11") headers.Add("SOAPAction",$"\"urn:lab:{target}:Invoke\"");
             if(a.Kind=="gzip-boundary")
             {
                 if(a.DecodedBytes is not long decoded || !a.RequestIsUpperBound)
