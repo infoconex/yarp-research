@@ -59,6 +59,7 @@ public static class RoleRuntime
     {
         Check(c);
         if(c.Role=="generator")throw new InvalidDataException("Server role expected");
+        using var guard=new NoSpoolGuard(c.EvidenceDirectory,c.Role);
         using var journal=new Journal(Path.Combine(c.EvidenceDirectory,"events.jsonl"),c.Role,c.JournalLimit);
         RuntimeIdentity.Verify(c.Identity,journal);
         using var telemetry=new HttpTelemetryTrace(journal);
@@ -108,6 +109,7 @@ public static class RoleRuntime
         {
             telemetry.Dispose();
             telemetry.Verify();
+            guard.Verify(journal);
             journal.Event("role-stopped",bytes:counters.Peak);
             journal.Event("journal-sealed");
         }
@@ -117,6 +119,7 @@ public static class RoleRuntime
     {
         Check(c);
         if(c.Role!="generator")throw new InvalidDataException("Generator role expected");
+        using var guard=new NoSpoolGuard(c.EvidenceDirectory,c.Role);
         using var journal=new Journal(Path.Combine(c.EvidenceDirectory,"events.jsonl"),c.Role,c.JournalLimit);
         RuntimeIdentity.Verify(c.Identity,journal);
         using var telemetry=new HttpTelemetryTrace(journal);
@@ -187,6 +190,7 @@ public static class RoleRuntime
                 if(abortWatcher is not null)
                     try{await abortWatcher;}catch(OperationCanceledException) when(requestLifetime.IsCancellationRequested){}
                 WriteNew(Path.Combine(c.EvidenceDirectory,"batch-"+(++index)+".json"),observed);
+                journal.Event("batch-drained",bytes:counters.Active,detail:"batch-"+index);
                 journal.Event("batch-end",bytes:batch.Length,detail:batch[0].Descriptor.Phase);
                 // No next batch without a fresh boot-bound release signal.
             }
@@ -200,6 +204,7 @@ public static class RoleRuntime
         }
         telemetry.Dispose();
         telemetry.Verify();
+        guard.Verify(journal);
         journal.Event("role-complete",bytes:counters.Peak);
         journal.Event("journal-sealed");
     }

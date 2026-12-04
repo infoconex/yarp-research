@@ -161,6 +161,9 @@ function InspectRole([string]$role,[string]$stage,[bool]$running=$false){
   $hc.PidsLimit -eq $cfg.pids_limit -and $hc.CapDrop -contains 'ALL' -and $hc.SecurityOpt -match '^no-new-privileges(:true)?$' -and
   $hc.ReadonlyRootfs -eq $cfg.read_only) 'Actual role profile mismatch'
  Need (-not $hc.Devices -and ($null -eq $hc.PortBindings -or @($hc.PortBindings.PSObject.Properties).Count -eq 0)) 'Public ports or devices'
+ if($role -in @('generator','proxy','sink-a','sink-b')){
+  Need ($hc.IpcMode -eq 'none' -and @($obj.Config.Env|Where-Object{$_ -eq 'DOTNET_EnableDiagnostics=0'}).Count -eq 1) 'Writable IPC/diagnostic profile mismatch'
+ }
  $volumeMounts=@($obj.Mounts|Where-Object{$_.Type -eq 'volume'})
  $otherMounts=@($obj.Mounts|Where-Object{$_.Type -ne 'volume'})
  Need ($volumeMounts.Count -eq @($cfg.volumes).Count -and

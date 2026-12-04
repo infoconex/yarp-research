@@ -134,6 +134,8 @@ class QualificationCollector(Collector):
             if role!="generator":self.wait(lambda:len(self.matching("role-stopped",role=role))==1,10)
         self.wait(lambda:all(r.complete() for r in self.readers.values()),5)
         require(not self.matching("http-unbound-event"),"unbound transport telemetry")
+        require(all(len(self.matching("no-spool-observed",role=role))==1 for role in self.readers),
+                "missing writable-filesystem observation")
         durations=[]
         for a in self.attempts.values():
             corr=a["correlation"];control=self.trial["cell_id"]

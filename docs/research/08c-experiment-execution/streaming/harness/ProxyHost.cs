@@ -96,11 +96,21 @@ public static class ProxyHost
                 return;
             }
 
-            using var deadline = CancellationTokenSource.CreateLinkedTokenSource(context.RequestAborted);
-            if (opt.TotalTimeout is TimeSpan timeout) deadline.CancelAfter(timeout);
             var previous = context.RequestAborted;
+            using var totalDeadline=new CancellationTokenSource();
+            using var deadline=CancellationTokenSource.CreateLinkedTokenSource(previous,totalDeadline.Token);
+            using var totalRegistration=totalDeadline.Token.Register(()=>
+                journal.Event("proxy-total-expired",identity.Correlation,identity.Attempt));
+            if(opt.TotalTimeout is TimeSpan timeout)
+            {
+                journal.Event("proxy-total-start",identity.Correlation,identity.Attempt);
+                totalDeadline.CancelAfter(timeout);
+            }
             context.RequestAborted = deadline.Token;
             var original = context.Request.Body;
+            var originalResponse=context.Response.Body;
+            using var responseTrace=new ObservedWriteBody(originalResponse,journal,identity.Correlation,identity.Attempt);
+            context.Response.Body=responseTrace;
             var originalLimit = context.Features.Get<IHttpMaxRequestBodySizeFeature>();
             try
             {
@@ -181,6 +191,14 @@ public static class ProxyHost
             }
             finally
             {
+                totalDeadline.CancelAfter(Timeout.InfiniteTimeSpan);
+                totalRegistration.Dispose();
+                var forwarderError=context.Features.Get<IForwarderErrorFeature>();
+                if(forwarderError is not null)
+                    journal.Event("forwarder-error",identity.Correlation,identity.Attempt,
+                        detail:forwarderError.Error.ToString());
+                responseTrace.Complete();
+                context.Response.Body=originalResponse;
                 context.Request.Body = original;
                 context.RequestAborted = previous;
                 context.Features.Set(originalLimit);

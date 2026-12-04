@@ -203,7 +203,8 @@
         "LAB_TRIAL": "${LAB_TRIAL:-none}",
         "PYTHONDONTWRITEBYTECODE": "1",
         "DOTNET_CLI_HOME": "/tmp",
-        "LAB_ROLE": "proxy"
+        "LAB_ROLE": "proxy",
+        "DOTNET_EnableDiagnostics": "0"
       },
       "entrypoint": [
         "python3",
@@ -226,7 +227,8 @@
         "control:/control:ro",
         "proxy-evidence:/evidence",
         "proxy-tls:/tls:ro"
-      ]
+      ],
+      "ipc": "none"
     },
     "sink-a": {
       "image": "${LAB_IMAGE:?required}",
@@ -259,7 +261,8 @@
         "LAB_TRIAL": "${LAB_TRIAL:-none}",
         "PYTHONDONTWRITEBYTECODE": "1",
         "DOTNET_CLI_HOME": "/tmp",
-        "LAB_ROLE": "sink-a"
+        "LAB_ROLE": "sink-a",
+        "DOTNET_EnableDiagnostics": "0"
       },
       "entrypoint": [
         "python3",
@@ -282,7 +285,8 @@
         "control:/control:ro",
         "sink-a-evidence:/evidence",
         "sink-a-tls:/tls:ro"
-      ]
+      ],
+      "ipc": "none"
     },
     "sink-b": {
       "image": "${LAB_IMAGE:?required}",
@@ -315,7 +319,8 @@
         "LAB_TRIAL": "${LAB_TRIAL:-none}",
         "PYTHONDONTWRITEBYTECODE": "1",
         "DOTNET_CLI_HOME": "/tmp",
-        "LAB_ROLE": "sink-b"
+        "LAB_ROLE": "sink-b",
+        "DOTNET_EnableDiagnostics": "0"
       },
       "entrypoint": [
         "python3",
@@ -338,7 +343,8 @@
         "control:/control:ro",
         "sink-b-evidence:/evidence",
         "sink-b-tls:/tls:ro"
-      ]
+      ],
+      "ipc": "none"
     },
     "generator": {
       "image": "${LAB_IMAGE:?required}",
@@ -371,7 +377,8 @@
         "LAB_TRIAL": "${LAB_TRIAL:-none}",
         "PYTHONDONTWRITEBYTECODE": "1",
         "DOTNET_CLI_HOME": "/tmp",
-        "LAB_ROLE": "generator"
+        "LAB_ROLE": "generator",
+        "DOTNET_EnableDiagnostics": "0"
       },
       "entrypoint": [
         "python3",
@@ -393,7 +400,8 @@
         "state:/state:ro",
         "control:/control:ro",
         "generator-evidence:/evidence"
-      ]
+      ],
+      "ipc": "none"
     },
     "export": {
       "image": "${LAB_IMAGE:?required}",
