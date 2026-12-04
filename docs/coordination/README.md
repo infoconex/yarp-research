@@ -1,5 +1,9 @@
 # Research coordination
 
+## Project-wide continuous improvement
+
+Owner approved 2026-12-04: [continuous improvement and correction](coordination-rules.md#continuous-improvement-and-correction) applies to all current, previously accepted and future activities. Correct and consolidate canonical research artifacts autonomously within assigned ownership and authorized scope, using Git history rather than redundant versions or routine correction registers. Preserve necessary original scientific evidence; material changes to accepted conclusions, scientific criteria or architectural decisions require owner review and renewed acceptance. The current policy supersedes earlier general routine-preservation instructions, not ownership, specific approvals, scientific specifications, security requirements or execution/resource gates. Read it before resuming any activity or starting a new one.
+
 ## Supplementary Activity 4A — authorized 2026-12-04
 
 Owner approved 2026-12-04 Pacific: Activity 4A is a supplementary, independently executable documentary research assessment, authorized under existing autonomous research governance. No prerequisite experiment or lab reservation; no dependency on 8C and no change to its gates. Accepted Activities 1–7, 8A and 8B remain closed and unchanged. Formal 4A acceptance and central integration remain separate. [Standalone prompt](prompts/4a.md). Read accepted predecessors as evidence inputs (1–7, 8A, 8B); no new approval gate from them and no blocking edge to 8C. Owned directory: `docs/research/04a-community-discussions/`. Access/coverage must be established before final acceptance; findings are proposed integration deltas until owner accepted. No experimental resources or reservation required.

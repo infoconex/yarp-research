@@ -34,6 +34,8 @@ Research will prioritize official documentation, upstream source code, tests, re
 
 Experiments should have clear objectives, reproducible configurations and measurable acceptance criteria. Laboratory results will be distinguished from production readiness.
 
+Research artifacts are living documents. Maintain the current best evidence-supported findings, replace superseded material and use Git history where sufficient. Preserve original scientific evidence needed for reproducibility, verification or significant conclusions. Routine in-scope corrections are autonomous; material changes to accepted conclusions, scientific criteria or architectural decisions require renewed owner acceptance. See [project-wide research governance](docs/coordination/coordination-rules.md#continuous-improvement-and-correction). Existing ownership and authorization gates remain in force.
+
 Architecture decisions should consider normal operation, overload, dependency failures, maintenance, failover and recovery. Favor simplicity, failure isolation and incremental improvements.
 
 Where practical, improvements that benefit the broader community should be contributed upstream rather than maintained in a fork.

@@ -4,6 +4,34 @@ Central coordination owns root README, research plan, docs/coordination/ and sha
 
 Owner authorization 2026-12-03: apply all in-scope recommendations without routine interaction. Choose artifact structure and evidence methods, correct issues, document decisions, commit scoped research and continue to bounded readiness. Explicit approval remains for material scope changes, experiment execution and criteria, implementation, production architecture/adoption, new repositories, upstream communication/submission and formal acceptance. Owner can batch-accept exact assessment revisions in coordination; then record closure with designated directory ownership and reconcile central statuses. No implied acceptance. If prerequisites missing, preserve independent work and stop at gate; no promises of background work.
 
+## Continuous improvement and correction
+
+**Owner approved 2026-12-04. Applies to all current, previously accepted and future research activities.** Research artifacts are living documents and should represent the project's current best evidence-supported understanding. This policy controls over earlier general artifact-preservation, correction and routine approval instructions in activity prompts and research records. It does not override directory ownership, scope-specific owner decisions, experimental specifications, resource reservations, security requirements or separate authorization gates.
+
+### Autonomous maintenance
+
+Within assigned directory ownership and already authorized scope, activities may autonomously:
+- Correct inaccurate findings, documentation, research scripts and datasets; replace defective or superseded artifacts.
+- Improve research methodologies, analytical procedures and evidence collection; correct derived calculations and regenerate dependent outputs.
+- Reorganize and consolidate documentation; remove obsolete content and unnecessary intermediate artifacts.
+- Update diagrams, charts, conclusions and recommendations as evidence improves, subject to the material-change boundary below.
+
+Routine, evidence-supported corrections and improvements do not require separate owner approval, a correction register, a duplicate report, an appended correction note or a redundant historical version. Prefer fixing the canonical artifact in place and updating its dependent references, data, graphics and narrative together. Use ordinary meaningful Git commits and Git history for recoverable prior versions where sufficient. Do not retain superseded documents solely for procedural traceability. Verify supporting evidence, affected calculations, paths/links and downstream consistency as appropriate. A routine change does not automatically reopen an accepted activity or require renewed acceptance.
+
+### Previously accepted research and material changes
+
+Previously accepted artifacts are not frozen merely because they were accepted. Evidence-supported routine corrections within the owning activity are authorized. Preserve the exact previously accepted revision and owner decision as historical acceptance, not a claim that every later revision has been separately accepted.
+
+Material changes to accepted conclusions, findings that alter an engineering recommendation or dependency, scientific criteria (including hypotheses, controls, workloads, thresholds, versions or execution budgets where acceptance depends on them), or accepted architectural decisions require explicit owner review and renewed acceptance. Bring the evidence and material impact to the owner promptly; identify affected accepted claims and downstream dependencies and distinguish the proposed/current evidence-supported correction from the last accepted conclusion. Do not present a material revision as owner accepted, silently change accepted experimental requirements, or continue relying on a known-invalid conclusion as established fact. Preserve the accepted baseline by revision and retain required evidence; record renewed acceptance only after explicit owner decision. No special correction register is required for routine maintenance; use a proportionate assessment of material impact when review is needed. When uncertain whether a change materially alters an accepted decision, disclose the uncertainty and seek review of that decision, not routine edits.
+
+### Scientific evidence and preservation
+
+Preserve original scientific evidence when needed for reproducibility, independent verification or materially significant conclusions: relevant raw measurements/logs, original outcomes (including adverse, failed or inconclusive results), manifests, exact input/configuration and dependency identities, checksums, run/acceptance references and any necessary provenance. Git history can replace redundant tracked historical copies only where it actually preserves the required evidence and usable reproducibility; it is not a substitute for untracked or owner-retained evidence, inaccessible external sources, necessary retained experiment state, or preservation obligations already imposed by an accepted scope or owner decision. Correct derived analysis without silently rewriting observations or misrepresenting earlier execution. Distinguish recalculation, reinterpretation, source verification and a new experiment; a new run remains separately gated. Retain evidence and approvals sufficient to support material conclusions and exact accepted baselines. Remove redundant intermediate artifacts when they add no independent evidence or reproducibility value and removal respects explicit retention, security and ownership requirements.
+
+### Boundaries
+
+Existing ownership and concurrent-write safeguards remain mandatory. An activity may not modify another activity's owned files or central records under this policy; route cross-activity corrections to the responsible owner/coordinator. Coordination may maintain shared records within its authority. Routine maintenance of research scripts within approved scope is not authorization for new product implementation, executing scripts or experiments beyond existing approval, changing experimental criteria/budgets, local resource use, hardware/infrastructure changes, new repositories, upstream communication or submission, production architecture/adoption or formal acceptance. Respect the current reservation and all other existing gates. Apply the evidence and public vendor-neutral security standards below.
+
 ## Git procedure
 1. Verify current main HEAD and tree, permissions and accepted predecessor records.
 2. Before every write retrieve fresh HEAD/tree; compare owned paths for unexpected changes and pin consumed revisions.
