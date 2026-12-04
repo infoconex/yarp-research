@@ -717,7 +717,8 @@
       "post_controls": 1,
       "expected": "Authorize final A; exact bytes",
       "fixture_id": "S02-xml-utf8-split",
-      "static_blocker": "Receiving-side split/deadline event barrier not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S02-xml-utf16le-split-A",
@@ -735,7 +736,8 @@
       "post_controls": 1,
       "expected": "Authorize final A; exact bytes",
       "fixture_id": "S02-xml-utf16le-split",
-      "static_blocker": "Receiving-side split/deadline event barrier not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S02-xml-utf16be-split-B",
@@ -753,7 +755,8 @@
       "post_controls": 1,
       "expected": "Authorize final B; exact bytes",
       "fixture_id": "S02-xml-utf16be-split",
-      "static_blocker": "Receiving-side split/deadline event barrier not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S02-xml-encoding-conflict-A",
@@ -1257,7 +1260,8 @@
       "post_controls": 1,
       "expected": "Authorize final A; exact bytes",
       "fixture_id": "S02-json-utf8-split",
-      "static_blocker": "Receiving-side split/deadline event barrier not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S02-json-utf16-unsupported-A",
@@ -1599,7 +1603,8 @@
       "post_controls": 1,
       "expected": "Candidate prefix reject; zero forwarding/resolver calls",
       "fixture_id": "S02-xml-prefix-deadline",
-      "static_blocker": "Receiving-side split/deadline event barrier not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S02-json-prefix-deadline-A",
@@ -1617,7 +1622,8 @@
       "post_controls": 1,
       "expected": "Candidate prefix reject; zero forwarding/resolver calls",
       "fixture_id": "S02-json-prefix-deadline",
-      "static_blocker": "Receiving-side split/deadline event barrier not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S03-h1-length-minus1",
@@ -2234,7 +2240,8 @@
       "pre_controls": 1,
       "post_controls": 1,
       "expected": "Reject/reset; no commit; identify parser layer",
-      "static_blocker": "Raw H1/H2 transport driver not implemented"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S03-dup-cl",
@@ -2251,7 +2258,8 @@
       "pre_controls": 1,
       "post_controls": 1,
       "expected": "Reject/reset; no commit; identify parser layer",
-      "static_blocker": "Raw H1/H2 transport driver not implemented"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S03-h2-short",
@@ -2268,7 +2276,8 @@
       "pre_controls": 1,
       "post_controls": 1,
       "expected": "Reject/reset; no commit; identify parser layer",
-      "static_blocker": "Raw H1/H2 transport driver not implemented"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S03-h2-long",
@@ -2285,7 +2294,8 @@
       "pre_controls": 1,
       "post_controls": 1,
       "expected": "Reject/reset; no commit; identify parser layer",
-      "static_blocker": "Raw H1/H2 transport driver not implemented"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S03-gzip-minus1",
@@ -2302,7 +2312,8 @@
       "pre_controls": 1,
       "post_controls": 1,
       "expected": "Reject unsupported compression before expansion; zero commit",
-      "static_blocker": "Bounded gzip wire generator not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S03-gzip-equal",
@@ -2319,7 +2330,8 @@
       "pre_controls": 1,
       "post_controls": 1,
       "expected": "Reject unsupported compression before expansion; zero commit",
-      "static_blocker": "Bounded gzip wire generator not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S03-gzip-plus1",
@@ -2336,7 +2348,8 @@
       "pre_controls": 1,
       "post_controls": 1,
       "expected": "Reject unsupported compression before expansion; zero commit",
-      "static_blocker": "Bounded gzip wire generator not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S04-h1-c1-1k-upload",
@@ -2676,7 +2689,8 @@
       "fault": "idle",
       "phase": "classifier",
       "idle_seconds": 3,
-      "static_blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S05-abort-classifier",
@@ -2696,7 +2710,8 @@
       "fault": "abort",
       "phase": "classifier",
       "idle_seconds": 3,
-      "static_blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S05-idle-connect",
@@ -2716,7 +2731,8 @@
       "fault": "idle",
       "phase": "connect",
       "idle_seconds": 3,
-      "static_blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S05-abort-connect",
@@ -2736,7 +2752,8 @@
       "fault": "abort",
       "phase": "connect",
       "idle_seconds": 3,
-      "static_blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S05-idle-headers",
@@ -2756,7 +2773,8 @@
       "fault": "idle",
       "phase": "headers",
       "idle_seconds": 3,
-      "static_blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S05-abort-headers",
@@ -2776,7 +2794,8 @@
       "fault": "abort",
       "phase": "headers",
       "idle_seconds": 3,
-      "static_blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S05-idle-midupload",
@@ -2796,7 +2815,8 @@
       "fault": "idle",
       "phase": "midupload",
       "idle_seconds": 3,
-      "static_blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S05-abort-midupload",
@@ -2816,7 +2836,8 @@
       "fault": "abort",
       "phase": "midupload",
       "idle_seconds": 3,
-      "static_blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S05-idle-midresponse",
@@ -2836,7 +2857,8 @@
       "fault": "idle",
       "phase": "midresponse",
       "idle_seconds": 3,
-      "static_blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S05-abort-midresponse",
@@ -2856,7 +2878,8 @@
       "fault": "abort",
       "phase": "midresponse",
       "idle_seconds": 3,
-      "static_blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S05-idle-client-read",
@@ -2876,7 +2899,8 @@
       "fault": "idle",
       "phase": "client-read",
       "idle_seconds": 3,
-      "static_blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S05-abort-client-read",
@@ -2896,7 +2920,8 @@
       "fault": "abort",
       "phase": "client-read",
       "idle_seconds": 3,
-      "static_blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S05-shutdown-midupload",
@@ -2916,7 +2941,8 @@
       "fault": "shutdown",
       "phase": "midupload",
       "idle_seconds": 3,
-      "static_blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S05-shutdown-midresponse",
@@ -2936,7 +2962,8 @@
       "fault": "shutdown",
       "phase": "midresponse",
       "idle_seconds": 3,
-      "static_blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S05-total45",
@@ -2957,7 +2984,8 @@
       "phase": "upload",
       "total_seconds": 45,
       "rate": 2097152,
-      "static_blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S05-total90",
@@ -2978,7 +3006,8 @@
       "phase": "download",
       "total_seconds": 90,
       "rate": 1048576,
-      "static_blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S06-h1-tls-before-body",
@@ -2997,7 +3026,8 @@
       "expected": "No incomplete commit or positive resend",
       "fault_phase": "before-body",
       "max_explicit_negative_replay": 1,
-      "static_blocker": "Commit/response gates and explicit proxy negative resend not implemented"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S06-h1-tls-midstream",
@@ -3016,7 +3046,8 @@
       "expected": "No incomplete commit or positive resend",
       "fault_phase": "midstream",
       "max_explicit_negative_replay": 1,
-      "static_blocker": "Commit/response gates and explicit proxy negative resend not implemented"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S06-h1-tls-postcommit",
@@ -3035,7 +3066,8 @@
       "expected": "Ambiguous outcome; one commit; no positive resend",
       "fault_phase": "postcommit",
       "max_explicit_negative_replay": 1,
-      "static_blocker": "Commit/response gates and explicit proxy negative resend not implemented"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S06-h2-tls-before-body",
@@ -3054,7 +3086,8 @@
       "expected": "No incomplete commit or positive resend",
       "fault_phase": "before-body",
       "max_explicit_negative_replay": 1,
-      "static_blocker": "Commit/response gates and explicit proxy negative resend not implemented"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S06-h2-tls-midstream",
@@ -3073,7 +3106,8 @@
       "expected": "No incomplete commit or positive resend",
       "fault_phase": "midstream",
       "max_explicit_negative_replay": 1,
-      "static_blocker": "Commit/response gates and explicit proxy negative resend not implemented"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     },
     {
       "cell_id": "S06-h2-tls-postcommit",
@@ -3092,7 +3126,8 @@
       "expected": "Ambiguous outcome; one commit; no positive resend",
       "fault_phase": "postcommit",
       "max_explicit_negative_replay": 1,
-      "static_blocker": "Commit/response gates and explicit proxy negative resend not implemented"
+      "static_blocker": null,
+      "source_implementation_status": "AUTHORED_NOT_EXECUTED"
     }
   ]
 }

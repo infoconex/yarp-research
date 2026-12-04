@@ -115,7 +115,7 @@ def cancellation_facts(trial,attempt,client,rows,calibration,retirement=None):
     fault=attempt.get("fault")
     result={"phase_reached":None,"watchdog_terminated":bool(events(x,"gate-watchdog")),
             "cancel_from_last_progress":None,"cancel_from_start":None,"continuous_progress_proven":None,
-            "cleanup_seconds":None,"no_leak_proven":None,"status_reset_correct":None,
+            "classifier_deadline_seconds":None,"cleanup_seconds":None,"no_leak_proven":None,"status_reset_correct":None,
             "retired_instance_verified":None}
     gate=single(events(x,"gate-arrival"))
     expire=single(events(x,"proxy-total-expired","proxy"))
@@ -142,12 +142,26 @@ def cancellation_facts(trial,attempt,client,rows,calibration,retirement=None):
         if gate and gate["detail"]==PHASES.get(phase):result["phase_reached"]=gate["detail"]
         trigger=single(events(x,"generator-client-abort","generator")) if fault=="abort" else None
         if fault=="idle" and gate and proxy_end:
-            duration=span(gate,proxy_end,calibration)
-            if duration:
-                result["cancel_from_last_progress"]=duration[1] if duration[0]>=0 else None
+            # Use an actually observed progress witness before the pause, not
+            # the pause announcement as a fabricated last-byte timestamp. An
+            # older witness gives a conservative upper bound.
+            progress_phases={"proxy-inbound-progress","proxy-response-progress",
+                "sink-inbound-progress","sink-response-progress","generator-upload-progress",
+                "generator-download-progress","first-inbound-read","offered"}
+            witnesses=[z for z in x if z["phase"] in progress_phases and
+                before(z,gate,calibration) is True]
+            bounded=[span(z,proxy_end,calibration) for z in witnesses]
+            bounded=[b[1] for b in bounded if b is not None and b[0]>=0]
+            if bounded:result["cancel_from_last_progress"]=min(bounded)
+            if phase=="classifier":
+                start=single(events(x,"prefix-start","proxy"))
+                stop=single(events(x,"prefix-end","proxy"))
+                bounds=span(start,stop,calibration)
+                if bounds and bounds[0]>=0:result["classifier_deadline_seconds"]=bounds[1]
             # Independent cancellation/error indication, not simply a 2xx terminal.
-            if events(x,"gate-canceled") or events(x,"forwarder-error") or events(x,"terminal-error"):
-                trigger=proxy_end
+            canceled=events(x,"gate-canceled")+events(x,"forwarder-error")+events(x,"terminal-error")
+            candidates=[z for z in canceled if interval(z,calibration) is not None]
+            if candidates:trigger=min(candidates,key=lambda z:interval(z,calibration)[0])
         if fault=="shutdown":
             result["retired_instance_verified"]=retirement.get("verified") if retirement else None
             trigger=gate
@@ -158,7 +172,12 @@ def cancellation_facts(trial,attempt,client,rows,calibration,retirement=None):
     # Every started server connection must have an actual close at role exit.
     opened={(e["role"],e["boot"],e["detail"]) for e in events(rows,"server-connection-open")}
     closed={(e["role"],e["boot"],e["detail"]) for e in events(rows,"server-connection-close")}
-    result["no_leak_proven"]=opened==closed and all(e["bytes"]==0 for e in events(rows,"batch-drained")) and         len(events(rows,"batch-drained"))==len(trial["batches"]) and len(events(rows,"role-complete","generator"))==1
+    outgoing_open={(e["role"],e["boot"],e["bytes"]) for e in events(rows,"http-connection-established")}
+    outgoing_closed={(e["role"],e["boot"],e["bytes"]) for e in events(rows,"http-connection-closed")}
+    result["no_leak_proven"]=(opened==closed and outgoing_open==outgoing_closed
+        and all(e["bytes"]==0 for e in events(rows,"batch-drained"))
+        and len(events(rows,"batch-drained"))==len(trial["batches"])
+        and len(events(rows,"role-complete","generator"))==1)
     term=terminal(x,client);headers=events(x,"generator-headers","generator")
     if headers and headers[0]["bytes"]<400:
         result["status_reset_correct"]=term=="error"

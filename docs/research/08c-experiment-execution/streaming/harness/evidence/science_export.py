@@ -1,7 +1,8 @@
 """Offline science reduction and bounded evidence sealing. Never launches traffic."""
 import csv
 import json
-from collections import Counter
+from collections import Counter,defaultdict
+from statistics import median
 from contextlib import ExitStack
 from pathlib import Path
 from ..orchestration import prepared as p, science_authority as sa
@@ -136,13 +137,13 @@ def run():
         p.require(f.is_file() and not f.is_symlink(),"unexpected host evidence")
         budget.copy(f,"host/"+f.name)
     if marker:budget.copy(marker_path,"science-admitted.json")
-    counts=Counter()
+    counts=Counter();by_case=defaultdict(list)
     with ExitStack() as stack:
         def table(name,fields):
             w=csv.writer(budget.writer(stack,name));w.writerow(fields);return w
         cases=table("cases.csv",["trial","group","cell_id","lane","rep","mode","status","reason","reserved_requests","reserved_traffic_bytes"])
         assertions=table("assertions.csv",["trial","correlation","predicate","expected","observed","result"])
-        requests=table("requests.csv",["trial","correlation","phase","status","expected","observed"])
+        requests=table("requests.csv",["trial","correlation","phase","status","kind","expected","observed"])
         ledger=table("ledger.csv",["trial","role","boot","sequence","phase","correlation","attempt","bytes","detail"])
         metrics=table("metrics.csv",["trial","role","generation","sample_json"])
         events=budget.writer(stack,"events.jsonl")
@@ -184,7 +185,7 @@ def run():
                     corr=a["correlation"];prior=by.get(corr)
                     if not prior:
                         status="INCONCLUSIVE" if observed or reason else "NOT RUN"
-                        requests.writerow([name,corr,a["phase"],status,"",""]);result_status.append(status);continue
+                        requests.writerow([name,corr,a["phase"],status,"","",""]);result_status.append(status);continue
                     extra=prior["extra"]
                     if t["group"]=="S04" and a["phase"]=="main":
                         extra=paired_streaming(t,r["window"] or {},windows)
@@ -192,14 +193,25 @@ def run():
                                    complete=True,controls_valid=valid,extra=extra)
                     verdict=reduced.get("verdict",{});status=verdict.get("status","INCONCLUSIVE")
                     result_status.append(status)
-                    requests.writerow([name,corr,a["phase"],status,compact(reduced.get("expected")),compact(reduced.get("observed"))])
+                    requests.writerow([name,corr,a["phase"],status,verdict.get("characterization") or ("NEGATIVE_CONTROL" if verdict.get("negative_control") else "ASSERTION"),compact(reduced.get("expected")),compact(reduced.get("observed"))])
                     for v in verdict.get("assertions",[]):
                         assertions.writerow([name,corr,v["predicate"],compact(v["expected"]),compact(v["observed"]),v["result"]])
             status=("INCONCLUSIVE" if "INCONCLUSIVE" in result_status else "FAIL" if "FAIL" in result_status else
                     "PASS" if result_status and all(x=="PASS" for x in result_status) else "NOT RUN")
             if not valid:reason="paired direct control absent or failed"
             counts[status]+=1
+            w=windows.get(key(t),{})
+            by_case[(t["group"],t["cell_id"],t["lane"],t["mode"])].append((t["rep"],status,w.get("goodput_mib_s"),w.get("rss_increment_bytes")))
             cases.writerow([name,t["group"],t["cell_id"],t["lane"],t["rep"],t["mode"],status,reason,t["reserved_requests"],t["reserved_traffic_bytes"]])
+        summary=table("case-summary.csv",["group","cell_id","lane","mode","repetitions","rep_statuses","median_goodput_mib_s","max_incremental_rss_bytes","status"])
+        for k,reps in sorted(by_case.items()):
+            p.require(sorted(x[0] for x in reps)==[1,2,3],"case replication mismatch")
+            states=[x[1] for x in sorted(reps)]
+            good=[x[2] for x in reps if x[2] is not None and x[1]=="PASS"]
+            rss=[x[3] for x in reps if x[3] is not None and x[1]=="PASS"]
+            status="PASS" if states==["PASS"]*3 else "INCONCLUSIVE" if "INCONCLUSIVE" in states or "NOT RUN" in states else "FAIL"
+            summary.writerow([*k,3,compact(states),median(good) if len(good)==3 else "",
+                              max(rss) if len(rss)==3 else "",status])
         manifest=budget.writer(stack,"manifest.json")
         manifest.write(compact({"schema":1,"run":run,"scope":"SCIENCE","reservation":auth.reservation,
              "implementation_revision":auth.implementation_revision,"qualification_revision":auth.qualification_revision,

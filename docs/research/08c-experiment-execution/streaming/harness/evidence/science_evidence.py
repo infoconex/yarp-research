@@ -91,13 +91,15 @@ def expectation(trial,attempt,oracle,catalog):
     elif g=="S03":
         over=a["request_bytes"]>CAP
         e.update({"known_oversize":over and a.get("known_length",True),
-          "unknown_overrun":over and not a.get("known_length",True),
+          "unknown_overrun":over and not a.get("known_length",True) and not a.get("locked_feature"),
           "locked_feature":a.get("locked_feature"),"malformed":a.get("kind")=="malformed-framing",
           "compressed":a.get("kind")=="gzip-boundary","decoded_bytes":a.get("decoded_bytes"),
           "characterization_only":mode=="native-early"})
         if over or e["locked_feature"] or e["malformed"] or e["compressed"]:e["commits"]=0
         e["forwarded_attempts"]=0 if e["known_oversize"] or e["locked_feature"] or e["compressed"] else None if over or e["malformed"] else 1
         e["target"]="A" # an authorized partial forward can be observed without commit
+        if mode=="native-early" and e["locked_feature"] and not over:
+            e["commits"]=None # observe native behavior; do not impose candidate-only denial
     elif g=="S04":
         e["rss_slope_applicable"]=trial["cell_id"] in ("S04-h1-c1-150m-upload","S04-h1-c1-150m-download","S04-h1-c4-150m")
     elif g=="S05":
@@ -181,7 +183,7 @@ def reduce(trial,attempt,oracle,client,rows,calibration,catalog,*,complete,contr
     elif g=="S05":
         complete_attempt(v,x,o,e,client,oracle)
         for name in ("phase_reached","watchdog_terminated","cancel_from_last_progress",
-                     "cancel_from_start","continuous_progress_proven","cleanup_seconds",
+                     "cancel_from_start","continuous_progress_proven","classifier_deadline_seconds","cleanup_seconds",
                      "no_leak_proven","status_reset_correct","retired_instance_verified"):
             o[name]=extra.get(name)
         cancellation(v,o,e)

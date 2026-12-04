@@ -105,6 +105,8 @@ def cancellation(v,o,e):
     v.check("independent watchdog not used as success",o.get("watchdog_terminated"),False)
     if e["fault"]=="idle":
         v.check("idle cancellation after last progress seconds",o.get("cancel_from_last_progress"),5,lambda a,b:0<=a<=b)
+        if e["phase"]=="Classifier":
+            v.check("classifier deadline precedence seconds",o.get("classifier_deadline_seconds"),2,lambda a,b:0<=a<=b)
     if e["fault"]=="total":
         v.check("total deadline upper bound seconds",o.get("cancel_from_start"),e["total_seconds"]+2,lambda a,b:0<=a<=b)
         v.check("deadline actually reached",o.get("cancel_from_start"),e["total_seconds"],lambda a,b:a>=b)

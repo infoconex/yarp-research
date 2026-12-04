@@ -1,0 +1,146 @@
+{
+  "scope": "Historical source blockers cleared by authoring; not execution evidence",
+  "source_revision": "abd3c481f55656c627d5044a514000723dcf30ba",
+  "previous": [
+    {
+      "cell_id": "S02-xml-utf8-split-A",
+      "blocker": "Receiving-side split/deadline event barrier not wired"
+    },
+    {
+      "cell_id": "S02-xml-utf16le-split-A",
+      "blocker": "Receiving-side split/deadline event barrier not wired"
+    },
+    {
+      "cell_id": "S02-xml-utf16be-split-B",
+      "blocker": "Receiving-side split/deadline event barrier not wired"
+    },
+    {
+      "cell_id": "S02-json-utf8-split-A",
+      "blocker": "Receiving-side split/deadline event barrier not wired"
+    },
+    {
+      "cell_id": "S02-xml-prefix-deadline-A",
+      "blocker": "Receiving-side split/deadline event barrier not wired"
+    },
+    {
+      "cell_id": "S02-json-prefix-deadline-A",
+      "blocker": "Receiving-side split/deadline event barrier not wired"
+    },
+    {
+      "cell_id": "S03-cl-te",
+      "blocker": "Raw H1/H2 transport driver not implemented"
+    },
+    {
+      "cell_id": "S03-dup-cl",
+      "blocker": "Raw H1/H2 transport driver not implemented"
+    },
+    {
+      "cell_id": "S03-h2-short",
+      "blocker": "Raw H1/H2 transport driver not implemented"
+    },
+    {
+      "cell_id": "S03-h2-long",
+      "blocker": "Raw H1/H2 transport driver not implemented"
+    },
+    {
+      "cell_id": "S03-gzip-minus1",
+      "blocker": "Bounded gzip wire generator not wired"
+    },
+    {
+      "cell_id": "S03-gzip-equal",
+      "blocker": "Bounded gzip wire generator not wired"
+    },
+    {
+      "cell_id": "S03-gzip-plus1",
+      "blocker": "Bounded gzip wire generator not wired"
+    },
+    {
+      "cell_id": "S05-idle-classifier",
+      "blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+    },
+    {
+      "cell_id": "S05-abort-classifier",
+      "blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+    },
+    {
+      "cell_id": "S05-idle-connect",
+      "blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+    },
+    {
+      "cell_id": "S05-abort-connect",
+      "blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+    },
+    {
+      "cell_id": "S05-idle-headers",
+      "blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+    },
+    {
+      "cell_id": "S05-abort-headers",
+      "blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+    },
+    {
+      "cell_id": "S05-idle-midupload",
+      "blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+    },
+    {
+      "cell_id": "S05-abort-midupload",
+      "blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+    },
+    {
+      "cell_id": "S05-idle-midresponse",
+      "blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+    },
+    {
+      "cell_id": "S05-abort-midresponse",
+      "blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+    },
+    {
+      "cell_id": "S05-idle-client-read",
+      "blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+    },
+    {
+      "cell_id": "S05-abort-client-read",
+      "blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+    },
+    {
+      "cell_id": "S05-shutdown-midupload",
+      "blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+    },
+    {
+      "cell_id": "S05-shutdown-midresponse",
+      "blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+    },
+    {
+      "cell_id": "S05-total45",
+      "blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+    },
+    {
+      "cell_id": "S05-total90",
+      "blocker": "Phase gates, cancellation/cleanup and controlled shutdown not wired"
+    },
+    {
+      "cell_id": "S06-h1-tls-before-body",
+      "blocker": "Commit/response gates and explicit proxy negative resend not implemented"
+    },
+    {
+      "cell_id": "S06-h1-tls-midstream",
+      "blocker": "Commit/response gates and explicit proxy negative resend not implemented"
+    },
+    {
+      "cell_id": "S06-h1-tls-postcommit",
+      "blocker": "Commit/response gates and explicit proxy negative resend not implemented"
+    },
+    {
+      "cell_id": "S06-h2-tls-before-body",
+      "blocker": "Commit/response gates and explicit proxy negative resend not implemented"
+    },
+    {
+      "cell_id": "S06-h2-tls-midstream",
+      "blocker": "Commit/response gates and explicit proxy negative resend not implemented"
+    },
+    {
+      "cell_id": "S06-h2-tls-postcommit",
+      "blocker": "Commit/response gates and explicit proxy negative resend not implemented"
+    }
+  ]
+}
