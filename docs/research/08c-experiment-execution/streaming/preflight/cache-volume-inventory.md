@@ -1,0 +1,13 @@
+# Retained cache volume inventory — identity only
+
+Owner-local read-only Docker volume list and inspect output, provided after extended memory sampling. Eleven volumes total, including three historical YARP state volumes, three historical YARP evidence volumes and five unrelated volumes. All preserved; unrelated names and paths omitted. Central reservation verified active at 4be23d97dfe585782a245f3a88f136a05abac93e. No container launch.
+
+| Volume | Created UTC | Driver/scope | Compose project | Volume label | Config hash |
+|---|---|---|---|---|---|
+| yarp-8a-1_state | 2026-12-04T01:56:11Z | local/local | yarp-8a-1 | state | d78e7e04c03833c2b7c6d99254d7ff625287ff5b095b33ed0ea97814903b16b7 |
+| yarp-8a-2_state | 2026-12-04T02:56:47Z | local/local | yarp-8a-2 | state | 326c8bf3232f471e99cbcea7f826635628105bf3a3c80354cc392bef9797c8ad |
+| yarp-community-cold_state | 2026-12-04T00:44:34Z | local/local | yarp-community-cold | state | ac3a0d3dfa29543a1f7960b425120ff2b799f9f16ef0a77c40d9c63aa05ae592 |
+
+All reported Compose version 5.7.1, null volume options, expected Docker-managed mountpoints. Metadata confirms candidate identity, not content integrity. Earlier [8A.2 cache overlay](https://github.com/infoconex/yarp-research/blob/78f2bd4c0b954234ead080c1e938f8935d337e91/docs/research/08a-upstream-validation/experiments/cluster-reassignment/compose.cache.yaml) mounts historical archive seed read-only; its package.py verifies SHA-512 before copying and after copying. The expected archive directory is archives/ within the volume. [Accepted input lock](https://github.com/infoconex/yarp-research/blob/93d06245b93ca56cc6db8d7001a519b7eb83c7db/docs/research/08a-upstream-validation/experiments/labs/community/inputs.json) pins three archive inputs required for both functional lanes: SDK 10.0.100, SDK 12.0.100-alpha.1.26555.106 and ASP.NET Core runtime 10.0.15. Unit-only archives are not required for 8C.1. Prefer 8A.2 state as candidate seed because its preparation included both functional lanes; no historical workspace, graph, build or marker reuse implied. Verify the actual archive bytes and independent new lock graph before trusting them.
+
+Next read-only check: inspect locally retained 8A.2 foundation image metadata without pulling or building. Confirm project/engine storage and host reserve before any capped read-only archive inspection container; no uncontrolled WSL filesystem access, host configuration changes or volume modifications. Preparation/qualification remain held until applicable preflight evidence is satisfactory.
