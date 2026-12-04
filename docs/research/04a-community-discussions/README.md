@@ -31,3 +31,7 @@ Owner approved retaining this activity open and pursuing the read-only GraphQL e
 ## Stage 1 inventory verified — 2026-12-04
 
 [Inventory validation](stage1-inventory-validation.md): 352 unique discussions across five categories and eight terminally reconciled pages; 530 top-level comments, 17 closed, 337 marked answered. Provider metadata denominator established for this connection, not full-text review or atomic snapshot. Historical checkpoint limitations above describe the earlier retrieval phase. Stage 2 private collection pending; no shared records or accepted assessments changed.
+
+## Versioned collection tools
+
+[PowerShell scripts and run instructions](scripts/README.md). Stage 1 metadata already validated; do not repeat it. Stage 2 five-thread qualification is pending. Raw collection data stays outside the repository. No change to experiment reservations or acceptance status.
