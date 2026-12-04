@@ -1,5 +1,7 @@
 # 8C — Constrained-resource execution amendment
 
+**Subsequent 8C.1-only owner amendment:** [budget acceptance](../research/08c-experiment-execution/streaming/budget-acceptance.md) at 6b01035ef876a3f4136ba995cf572f1a47773fa2 replaces the 8C.1 workload interpretations and time/traffic/request ceilings documented historically below. [Active reservation](resource-reservations.md) 8C1-QUAL-20261203-01 was granted at a8e5f0c7527a20ed650e75363e39d12738cffe29 for preflight/preparation/qualification only. Aggregate resource constraints and scientific requirements preserved; no science or sibling authorization. Exact original amendment remains at b355f9446c86376ee441e87679415c70fea61a53.
+
 **Owner-approved resource direction and aggregate profile; qualification pending. No package implementation or scientific execution authorized.** December 3, 2026 Pacific. Prepared against repository HEAD 5e06235c1efed791460e9e40840e55ad6d6826f8.
 
 ## Owner decision and applicability
