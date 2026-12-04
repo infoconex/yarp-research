@@ -3,7 +3,7 @@ using System.Net.Http.Headers;
 
 namespace StreamingLab;
 
-public sealed record ContentContract(string Format, string? Action)
+public sealed record ContentContract(string Format, string? Action, string? Charset)
 {
     public static ContentContract Parse(string contentType, string? soapAction)
     {
@@ -20,14 +20,28 @@ public sealed record ContentContract(string Format, string? Action)
         return media.MediaType?.ToLowerInvariant() switch
         {
             "application/json" when (charset is null or "utf-8") && soapAction is null &&
-                Parameter("action") is null => new("json", null),
+                Parameter("action") is null => new("json", null, charset),
             "text/xml" when charset is null or "utf-8" or "utf-16" or "utf-16le" or "utf-16be"
-                => new("soap11", soapAction?.Trim('"') ?? throw new InvalidDataException("Missing SOAPAction")),
+                => new("soap11", soapAction?.Trim('"') ?? throw new InvalidDataException("Missing SOAPAction"), charset),
             "application/soap+xml" when soapAction is null &&
                 (charset is null or "utf-8" or "utf-16" or "utf-16le" or "utf-16be")
-                => new("soap12", Parameter("action") ?? throw new InvalidDataException("Missing SOAP12 action")),
+                => new("soap12", Parameter("action") ?? throw new InvalidDataException("Missing SOAP12 action"), charset),
             _ => throw new InvalidDataException("Unsupported media type or encoding")
         };
+    }
+
+    public void VerifyEncoding(string encoding)
+    {
+        bool allowed = Charset switch
+        {
+            null => true,
+            "utf-8" => encoding == "utf8",
+            "utf-16" => encoding is "utf16le" or "utf16be",
+            "utf-16le" => encoding == "utf16le",
+            "utf-16be" => encoding == "utf16be",
+            _ => false
+        };
+        if (!allowed) throw new InvalidDataException("Content-Type charset and body encoding disagree");
     }
 
     public void VerifyAction(string target)
@@ -56,6 +70,7 @@ public static class Classification
         else
         {
             string encoding = XmlAuthority.EncodingOf(captured.Bytes.Span);
+            contract.VerifyEncoding(encoding);
             // No extra full-prefix copy; expose the existing buffer as a read-only stream.
             using var prefix = new MemoryStream(captured.Buffer, 0, captured.Count, writable: false);
             target = await XmlAuthority.ParseAsync(prefix, encoding, contract.Format,

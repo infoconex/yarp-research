@@ -26,6 +26,9 @@ public sealed class JsonAuthority
                 reader.BytesConsumed - reader.TokenStartIndex > Bounds.TokenBytes)
                 throw new InvalidDataException("JSON encoded token exceeds bound");
             var type = reader.TokenType;
+            // Force strict UTF-8 decoding for all strings, not just the authority value.
+            if (type is JsonTokenType.String or JsonTokenType.PropertyName)
+                _ = reader.GetString();
             if (!_rootStarted)
             {
                 if (type != JsonTokenType.StartObject || reader.CurrentDepth != 0)
