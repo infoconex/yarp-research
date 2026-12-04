@@ -1,6 +1,6 @@
 # Activity 4A — GitHub Community Discussions Assessment
 
-**RESEARCH COMPLETE — awaiting formal owner acceptance.** 2026-12-04 UTC. Authorized [2d995560](https://github.com/infoconex/yarp-research/commit/2d995560b0fd1ea23ee689c5d89b3ca584635e68); [controlling prompt](../../coordination/prompts/4a.md).
+**CLOSED — owner accepted and formally closed 2026-12-04.** 2026-12-04 UTC. Authorized [2d995560](https://github.com/infoconex/yarp-research/commit/2d995560b0fd1ea23ee689c5d89b3ca584635e68); [controlling prompt](../../coordination/prompts/4a.md).
 
 All 352 API-visible discussions, five categories, 530 comments, 780 replies and 337 marked answers retrieved and reconciled; independent category/state/answer filters match, no inventory drift observed. Replaced all 54 misdecoded records directly. No further owner data collection needed. Not an atomic snapshot or claim about invisible/deleted content.
 
@@ -24,4 +24,13 @@ All 352 API-visible discussions, five categories, 530 comments, 780 replies and 
 
 [Coverage](coverage.md) · [Collection validation](stage2-collection-validation.md) · [Inventory](data/discussions.csv) · [Methodology](methodology.md) · [Engagement](engagement.md) · [Claims and decisions](claims.md) · [Themes](themes.md) · [Semantic review register](data/semantic-review.csv) · [Opportunities](opportunities.md) · [Reconciliation](reconciliation.md) · [Review](review.md) · [Collection scripts](scripts/README.md).
 
-[Stage 1 validation](stage1-inventory-validation.md) and [five-thread qualification](stage2-qualification.md) record completed initial checks. Existing accepted research and Activity 8C unchanged. No software implementation, experiments, upstream communication or formal closure. Raw corpus private.
+[Stage 1 validation](stage1-inventory-validation.md) and [five-thread qualification](stage2-qualification.md) record completed initial checks. Existing accepted research and Activity 8C unchanged. No software implementation, experiments or upstream communication. Raw corpus private.
+
+## Owner acceptance and formal closure
+
+- **Decision date:** 2026-12-04 (Pacific).
+- **Accepted assessment revision:** [0a6ab2bceee019e0c5a738ab0bf34395f4f48351](https://github.com/infoconex/yarp-research/commit/0a6ab2bceee019e0c5a738ab0bf34395f4f48351).
+- **Disposition:** Approved and formally closed, including findings, contribution recommendations, reconciliation and documented limitations.
+- **Owner instruction:** “I approve” — explicit acceptance in the Activity 4A chat immediately following the clarification that acceptance applies to the final assessment here and closure precedes the coordinator handoff.
+- **Scope:** Documentary assessment only; no implementation, experiments, production adoption, upstream submissions or subsequent activities authorized. All accepted predecessor records and resource restrictions unchanged. No independent human review, comprehensive security audit, test execution, or verified historical maintainer authority is claimed. Raw corpus remains private; no evidence deleted or republished.
+- **Central integration:** Pending coordinator handoff. Proposed deltas in [reconciliation.md](reconciliation.md) and [opportunities.md](opportunities.md) are inputs for coordination, not changes to accepted predecessor decisions or experiment specifications.

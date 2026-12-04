@@ -16,7 +16,8 @@
 - [x] Material technical findings and version-specific corrections verified against pinned source, selected test assertions, official docs and related issue state.
 - [x] Ranked opportunities consolidated with existing upstream work; 13 accepted predecessor pins and proposed deltas reconciled; current coordination state checked.
 - [x] Coverage figure and dependent report consistency corrected.
-- [ ] Formal owner acceptance of exact final assessment revision.
-- [ ] Post-acceptance closure and central integration by owning coordination.
+- [x] Formal owner acceptance of exact final assessment revision: [0a6ab2bceee019e0c5a738ab0bf34395f4f48351](https://github.com/infoconex/yarp-research/commit/0a6ab2bceee019e0c5a738ab0bf34395f4f48351), 2026-12-04 Pacific.
+- [x] Formal closure recorded within Activity 4A scope.
+- [ ] Central integration by owning coordination (separate handoff).
 
-**RESEARCH COMPLETE — awaiting formal owner acceptance.** No further collection, narrative-review task, user action or experiment required to complete the registered documentary research. Limitations above are inherent evidence boundaries, not an outstanding 254-thread review. No claim about deleted/private content, atomic snapshot, representative market demand, exhaustive dependency/security audit, historical maintainer authority, or verified production behavior. No upstream communication, implementation, experiment, reservation, shared coordination record or accepted predecessor modified.
+**CLOSED — owner accepted 2026-12-04.** No further collection, narrative-review task, user action or experiment required to complete the registered documentary research. Limitations above are inherent evidence boundaries, not an outstanding 254-thread review. No claim about deleted/private content, atomic snapshot, representative market demand, exhaustive dependency/security audit, historical maintainer authority, or verified production behavior. No upstream communication, implementation, experiment, reservation, shared coordination record or accepted predecessor modified.
