@@ -1,0 +1,209 @@
+using System.Security.Cryptography.X509Certificates;
+using System.Text.Json;
+using System.Xml;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.Features;
+using Microsoft.Extensions.DependencyInjection;
+using Yarp.ReverseProxy.Configuration;
+using Yarp.ReverseProxy.Forwarder;
+using Yarp.ReverseProxy.Model;
+
+namespace StreamingLab;
+
+public sealed record ProxyOptions(string Mode, TransportProfile Transport,
+    TimeSpan ActivityTimeout, TimeSpan? TotalTimeout, string? LockedFeature);
+
+public static class ProxyHost
+{
+    private const string AuthorityKey = "streaming-lab-authority";
+    private const string IdentityKey = "streaming-lab-identity";
+
+    // Source-authored candidate, not a launch command. No dynamic cluster or
+    // destination reassignment, no body buffering, no custom replay/retry policy.
+    public static WebApplication Create(ProxyOptions opt, Journal journal,
+        X509Certificate2? leaf, X509Certificate2? root)
+    {
+        if (opt.Mode is not ("native" or "native-early" or "header" or "prefix" or "pre-cap" or "one-send"))
+            throw new InvalidDataException("Unsupported or not-yet-implemented proxy mode");
+        if (opt.Transport.Tls && root is null) throw new InvalidDataException("Synthetic trust root required");
+        if (opt.ActivityTimeout <= TimeSpan.Zero ||
+            (opt.TotalTimeout is TimeSpan total && total <= TimeSpan.Zero))
+            throw new InvalidDataException("Invalid deadline");
+        if (opt.LockedFeature is not null && opt.LockedFeature is not ("effective" or "unverified"))
+            throw new InvalidDataException("Unknown synthetic lock feature");
+        var builder = WebApplication.CreateBuilder(new WebApplicationOptions { Args = [] });
+        // Native early-read characterization intentionally preserves Kestrel's
+        // initial 30,000,000 B setting until late YARP LimitsMiddleware.
+        builder.WebHost.ConfigureKestrel(k => opt.Transport.Configure(k, leaf, 30_000_000));
+        var routes = new[] { "A", "B" }.Select(target => new RouteConfig
+        {
+            RouteId = "route-" + target, ClusterId = "cluster-" + target,
+            Match = new RouteMatch { Path = "/" + target.ToLowerInvariant() + "/ingress",
+                Methods = new[] { "POST" } },
+            MaxRequestBodySize = Bounds.BodyBytes
+        }).ToArray();
+        var clusters = new[] { "A", "B" }.Select(target => new ClusterConfig
+        {
+            ClusterId = "cluster-" + target,
+            Destinations = new Dictionary<string, DestinationConfig>
+            {
+                [target] = new() { Address = opt.Transport.Address("sink-" + target.ToLowerInvariant()) }
+            },
+            HttpClient = new HttpClientConfig { DangerousAcceptAnyServerCertificate = false },
+            HttpRequest = new ForwarderRequestConfig
+            {
+                Version = opt.Transport.Version, VersionPolicy = HttpVersionPolicy.RequestVersionExact,
+                ActivityTimeout = opt.ActivityTimeout, AllowResponseBuffering = false
+            }
+        }).ToArray();
+        builder.Services.AddReverseProxy().LoadFromMemory(routes, clusters);
+        builder.Services.AddSingleton<IForwarderHttpClientFactory>(new LabForwarderFactory(root));
+        var app = builder.Build();
+
+        // Explicitly before UseRouting; only one synthetic ingress path.
+        app.Use(async (HttpContext context, RequestDelegate next) =>
+        {
+            if (context.Request.Path != "/ingress" || !HttpMethods.IsPost(context.Request.Method))
+            { context.Response.StatusCode = 404; return; }
+            SyntheticIdentity identity;
+            try { identity = SyntheticIdentity.Read(context.Request); }
+            catch (InvalidDataException)
+            { context.Response.StatusCode = 400; return; }
+            context.Items[IdentityKey] = identity;
+            journal.Event("offered", identity.Correlation, identity.Attempt, detail: context.Request.Protocol);
+            if (identity.Role == "anonymous")
+            {
+                journal.Event("coarse-deny", identity.Correlation, identity.Attempt);
+                context.Response.StatusCode = 403; return;
+            }
+
+            using var deadline = CancellationTokenSource.CreateLinkedTokenSource(context.RequestAborted);
+            if (opt.TotalTimeout is TimeSpan timeout) deadline.CancelAfter(timeout);
+            var previous = context.RequestAborted;
+            context.RequestAborted = deadline.Token;
+            var original = context.Request.Body;
+            var originalLimit = context.Features.Get<IHttpMaxRequestBodySizeFeature>();
+            try
+            {
+                if (opt.LockedFeature is not null)
+                    context.Features.Set<IHttpMaxRequestBodySizeFeature>(new LockedLimit(
+                        opt.LockedFeature == "effective" ? Bounds.BodyBytes : null));
+                string authority = identity.Selector;
+                if (opt.Mode is "prefix" or "pre-cap" or "header")
+                {
+                    var rejected = Admission.TrySetPreReadCap(context);
+                    if (rejected is int status)
+                    {
+                        journal.Event("pre-read-deny", identity.Correlation, identity.Attempt, detail: status.ToString());
+                        context.Response.StatusCode = status; return;
+                    }
+                    journal.Event("effective-cap", identity.Correlation, identity.Attempt, Bounds.BodyBytes);
+                    bool first = true;
+                    long inbound = 0;
+                    var capped = new CappedBody(original, Bounds.BodyBytes, n =>
+                    {
+                        inbound += n;
+                        if (first && n > 0)
+                        {
+                            first = false;
+                            journal.Event("first-inbound-read", identity.Correlation, identity.Attempt, n,
+                                context.Features.Get<IHttpMaxRequestBodySizeFeature>()?.IsReadOnly.ToString() ?? "missing");
+                        }
+                        if (n == 0) journal.Event("inbound-eof", identity.Correlation, identity.Attempt, inbound);
+                    });
+                    context.Request.Body = capped;
+                    if (opt.Mode is "prefix" or "pre-cap")
+                    {
+                        var result = await Classification.ReadPrefixAsync(capped,
+                            SyntheticIdentity.Contract(context.Request), deadline.Token);
+                        authority = result.Target;
+                        journal.Event("classified", identity.Correlation, identity.Attempt,
+                            result.Capture.Count, authority);
+                        context.Request.Body = result.Capture.Replay(capped);
+                    }
+                }
+                context.Items[AuthorityKey] = authority;
+                context.Request.Path = "/" + authority.ToLowerInvariant() + "/ingress";
+                await next(context);
+            }
+            catch (Exception ex) when (ex is InvalidDataException or JsonException or XmlException or
+                LimitExceededException or BadHttpRequestException or TimeoutException or OperationCanceledException)
+            {
+                journal.Event("terminal-error", identity.Correlation, identity.Attempt, detail: ex.GetType().Name);
+                if (context.Response.HasStarted) context.Abort();
+                else context.Response.StatusCode = ex switch
+                {
+                    LimitExceededException => 413,
+                    BadHttpRequestException bad => bad.StatusCode,
+                    TimeoutException or OperationCanceledException => 408,
+                    _ => 400
+                };
+            }
+            finally
+            {
+                context.Request.Body = original;
+                context.RequestAborted = previous;
+                context.Features.Set(originalLimit);
+                journal.Event("proxy-terminal", identity.Correlation, identity.Attempt,
+                    detail: context.Response.StatusCode.ToString());
+            }
+        });
+        app.UseRouting();
+        // Independently validate the actual configured route selected by routing,
+        // not a forwarded header or an assumed cluster mutation.
+        app.Use(async (HttpContext context, RequestDelegate next) =>
+        {
+            if (context.Items[IdentityKey] is not SyntheticIdentity identity ||
+                context.Items[AuthorityKey] is not string target)
+            { context.Response.StatusCode = 403; return; }
+            var actual = context.GetEndpoint()?.Metadata.GetMetadata<RouteModel>()?.Config;
+            if (actual?.RouteId != "route-" + target || actual.ClusterId != "cluster-" + target ||
+                !Admission.Authorized(identity.Role, target))
+            {
+                journal.Event("final-deny", identity.Correlation, identity.Attempt, detail: target);
+                context.Response.StatusCode = 403; return;
+            }
+            journal.Event("final-authorized", identity.Correlation, identity.Attempt, detail: actual.RouteId);
+            await next(context);
+        });
+        app.MapReverseProxy(proxy =>
+        {
+            if (opt.Mode == "native-early")
+            {
+                proxy.Use(async (HttpContext context, RequestDelegate next) =>
+                {
+                    var identity = (SyntheticIdentity)context.Items[IdentityKey]!;
+                    var before = context.Features.Get<IHttpMaxRequestBodySizeFeature>();
+                    journal.Event("native-limit-before-read", identity.Correlation, identity.Attempt,
+                        before?.MaxRequestBodySize ?? -1, before?.IsReadOnly.ToString() ?? "missing");
+                    byte[] one = new byte[1];
+                    var source = context.Request.Body;
+                    int n = await source.ReadAsync(one.AsMemory(), context.RequestAborted);
+                    var after = context.Features.Get<IHttpMaxRequestBodySizeFeature>();
+                    journal.Event("native-limit-after-read", identity.Correlation, identity.Attempt,
+                        after?.MaxRequestBodySize ?? -1, after?.IsReadOnly.ToString() ?? "missing");
+                    using var replay = new ReplayBody(source, one.AsMemory(0, n));
+                    context.Request.Body = replay;
+                    try { await next(context); }
+                    finally { context.Request.Body = source; }
+                });
+            }
+            proxy.UseSessionAffinity();
+            proxy.UseLoadBalancing();
+            proxy.UsePassiveHealthChecks();
+        });
+        return app;
+    }
+
+    // Explicit synthetic feature state only; not evidence of a real Kestrel cap.
+    private sealed class LockedLimit(long? cap) : IHttpMaxRequestBodySizeFeature
+    {
+        public bool IsReadOnly => true;
+        public long? MaxRequestBodySize
+        {
+            get => cap;
+            set => throw new InvalidOperationException("Synthetic feature is read-only");
+        }
+    }
+}

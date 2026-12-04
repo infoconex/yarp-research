@@ -1,0 +1,133 @@
+using System.Collections.Concurrent;
+using System.Diagnostics;
+using System.Security.Cryptography.X509Certificates;
+using System.Text.Json;
+using System.Xml;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+
+namespace StreamingLab;
+
+public sealed record SinkOracle(BodyDigest ExpectedRequest, PayloadPlan Response, int Status,
+    bool Trailers, long ReadBytesPerSecond, long WriteBytesPerSecond, string Role);
+
+// Per-process effects are deliberately synthetic, not application durability proof.
+public sealed class CommitLedger(Journal journal)
+{
+    private readonly ConcurrentDictionary<string, string> _commits = new(StringComparer.Ordinal);
+    public bool Commit(string correlation, string observedAttempt, BodyDigest digest)
+    {
+        bool first = _commits.TryAdd(correlation, observedAttempt);
+        journal.Event(first ? "commit" : "duplicate-commit-attempt",
+            correlation, observedAttempt, digest.Bytes, digest.Sha256);
+        return first;
+    }
+}
+
+public sealed class PacedReadBody(Stream inner, long rate) : ReadOnlyBody(inner)
+{
+    private readonly Stopwatch _clock = Stopwatch.StartNew();
+    private long _bytes;
+    public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken token = default)
+    {
+        if (buffer.IsEmpty) return 0;
+        int n = await Inner.ReadAsync(buffer[..Math.Min(buffer.Length, 16384)], token);
+        _bytes += n;
+        if (rate > 0 && n > 0)
+        {
+            var delay = TimeSpan.FromSeconds(_bytes / (double)rate) - _clock.Elapsed;
+            if (delay > TimeSpan.Zero) await Task.Delay(delay, token);
+        }
+        return n;
+    }
+}
+
+public static class SinkHost
+{
+    public static WebApplication Create(string target, TransportProfile transport,
+        X509Certificate2? leaf, IReadOnlyDictionary<string, SinkOracle> oracles, Journal journal)
+    {
+        if (target is not ("A" or "B")) throw new InvalidDataException("Unknown sink");
+        var builder = WebApplication.CreateBuilder(new WebApplicationOptions { Args = [] });
+        builder.WebHost.ConfigureKestrel(k => transport.Configure(k, leaf, Bounds.BodyBytes));
+        var app = builder.Build();
+        var ledger = new CommitLedger(journal);
+        app.MapPost("/" + target.ToLowerInvariant() + "/ingress", async (HttpContext context) =>
+        {
+            SyntheticIdentity id;
+            try { id = SyntheticIdentity.Read(context.Request); }
+            catch (InvalidDataException) { context.Response.StatusCode = 400; return; }
+            // Unique sink attempt ID, independent of the forwarded client attempt ID.
+            string observed = Guid.NewGuid().ToString("N");
+            journal.Event("sink-attempt", id.Correlation, observed, detail: id.Attempt);
+            journal.Event("sink-protocol", id.Correlation, observed, detail: context.Request.Protocol);
+            if (!oracles.TryGetValue(id.Correlation, out var oracle) ||
+                oracle.Role != id.Role || !Admission.Authorized(id.Role, target))
+            {
+                journal.Event("sink-deny", id.Correlation, observed, detail: target);
+                context.Response.StatusCode = 403; return;
+            }
+            if (context.Request.Headers.ContainsKey("Content-Encoding"))
+            { context.Response.StatusCode = 415; return; }
+            bool firstRead = true, firstWrite = true;
+            try
+            {
+                using var paced = new PacedReadBody(context.Request.Body, oracle.ReadBytesPerSecond);
+                var validated = await FullBodyValidation.ValidateAsync(paced,
+                    SyntheticIdentity.Contract(context.Request), (n, count) =>
+                    {
+                        if (firstRead && n > 0)
+                        {
+                            firstRead = false;
+                            journal.Event("sink-first-read", id.Correlation, observed, count);
+                        }
+                        if (n == 0) journal.Event("sink-read-eof", id.Correlation, observed, count);
+                    }, context.RequestAborted);
+                if (validated.Target != target || validated.Digest != oracle.ExpectedRequest)
+                    throw new InvalidDataException("Full-body authority or oracle mismatch");
+                journal.Event("sink-validated", id.Correlation, observed,
+                    validated.Digest.Bytes, validated.Digest.Sha256);
+                // Application fault responses are not successful effects.
+                if (oracle.Status < 400 && !ledger.Commit(id.Correlation, observed, validated.Digest))
+                { context.Response.StatusCode = 409; return; }
+                context.Response.StatusCode = oracle.Status;
+                context.Response.ContentType = SyntheticIdentity.Contract(context.Request).Format switch
+                { "soap11" => "text/xml", "soap12" => "application/soap+xml", _ => "application/json" };
+                if (oracle.Trailers)
+                {
+                    if (!context.Response.SupportsTrailers())
+                        throw new InvalidDataException("Trailers not supported on negotiated transport");
+                    context.Response.DeclareTrailer("X-Lab-Trailer");
+                }
+                else context.Response.ContentLength = oracle.Response.Length;
+                var digest = await oracle.Response.WriteAsync(context.Response.Body,
+                    oracle.WriteBytesPerSecond, (count, _) =>
+                    {
+                        if (firstWrite)
+                        {
+                            firstWrite = false;
+                            journal.Event("sink-first-response", id.Correlation, observed, count);
+                        }
+                        return ValueTask.CompletedTask;
+                    }, context.RequestAborted);
+                if (oracle.Trailers) context.Response.AppendTrailer("X-Lab-Trailer", "synthetic");
+                journal.Event("sink-last-response", id.Correlation, observed, digest.Bytes, digest.Sha256);
+            }
+            catch (Exception ex) when (ex is InvalidDataException or JsonException or XmlException or
+                LimitExceededException or BadHttpRequestException or OperationCanceledException)
+            {
+                journal.Event("sink-reject", id.Correlation, observed, detail: ex.GetType().Name);
+                if (context.Response.HasStarted) context.Abort();
+                else context.Response.StatusCode = ex switch
+                {
+                    LimitExceededException => 413,
+                    BadHttpRequestException bad => bad.StatusCode,
+                    OperationCanceledException => 408,
+                    _ => 400
+                };
+            }
+            finally { journal.Event("sink-terminal", id.Correlation, observed); }
+        });
+        return app;
+    }
+}
