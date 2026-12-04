@@ -127,7 +127,13 @@ public static class ProxyHost
                         context.Response.StatusCode = status; return;
                     }
                     journal.Event("effective-cap", identity.Correlation, identity.Attempt, Bounds.BodyBytes);
-                    var capped = new CappedBody(observedBody, Bounds.BodyBytes, _ => { });
+                    long observed=0;
+                    var capped = new CappedBody(observedBody, Bounds.BodyBytes, n =>
+                    {
+                        observed=checked(observed+n);
+                        if(observed>Bounds.BodyBytes)
+                            journal.Event("cap-overrun-byte",identity.Correlation,identity.Attempt,observed);
+                    });
                     context.Request.Body = capped;
                     if (opt.Mode is "prefix" or "pre-cap")
                     {
@@ -156,7 +162,11 @@ public static class ProxyHost
                 LimitExceededException or BadHttpRequestException or TimeoutException or OperationCanceledException)
             {
                 journal.Event("terminal-error", identity.Correlation, identity.Attempt, detail: ex.GetType().Name);
-                if (context.Response.HasStarted) context.Abort();
+                if (context.Response.HasStarted)
+                {
+                    journal.Event("proxy-abort-after-headers",identity.Correlation,identity.Attempt);
+                    context.Abort();
+                }
                 else context.Response.StatusCode = ex switch
                 {
                     LimitExceededException => 413,

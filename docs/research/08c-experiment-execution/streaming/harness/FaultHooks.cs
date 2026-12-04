@@ -40,6 +40,7 @@ public sealed class ObservedReadBody(Stream inner, Journal journal, string corre
 {
     private bool _first = true, _eof;
     private long _count;
+    private readonly ProgressTrace _progress=new(journal,"proxy-inbound-progress",correlation,attempt);
     public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken token = default)
     {
         if (_eof || buffer.IsEmpty) return 0;
@@ -54,12 +55,14 @@ public sealed class ObservedReadBody(Stream inner, Journal journal, string corre
         {
             _eof = true;
             journal.Event("inbound-eof", correlation, attempt, _count);
+            _progress.Observe(_count,final:true);
         }
         else
         {
             if (_count == 0) journal.Event("first-inbound-read", correlation, attempt, n);
             long before = _count;
             _count = checked(_count+n);
+            _progress.Observe(_count);
             if (declaredLength is long length && _count==length)
                 journal.Event("inbound-last-declared-byte",correlation,attempt,_count);
             if (splitOffsets is not null)

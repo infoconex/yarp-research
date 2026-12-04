@@ -178,7 +178,12 @@ class Collector:
             elif self.trial["group"]=="S05":
                 fault=a.get("fault")
                 if fault=="idle":
-                    # Leave gate held; candidate cancellation must be observed.
+                    # A paused client reader cannot itself observe an incoming reset.
+                    # Release it only after actual proxy termination, not a timer.
+                    if phase=="ClientRead":
+                        if not self.matching("proxy-terminal",role="proxy",correlation=corr):continue
+                        self.gate_signal(event,"Release")
+                    # Leave other gates held; candidate cancellation must be observed.
                     # Native predispatch lacks classifier deadline and needs
                     # separate bounded characterization policy.
                     if phase=="Classifier" and self.trial["mode"]=="native":

@@ -99,6 +99,7 @@ public static class SinkHost
                         context.Abort, context.RequestAborted);
                 using var paced = new PacedReadBody(context.Request.Body, oracle.ReadBytesPerSecond);
                 using var gateBody = new AfterReadGateBody(paced, hooks, id.Correlation, id.Attempt, context.Abort);
+                var inboundProgress=new ProgressTrace(journal,"sink-inbound-progress",id.Correlation,observed);
                 var validated = await FullBodyValidation.ValidateAsync(gateBody,
                     SyntheticIdentity.Contract(context.Request), (n, count) =>
                     {
@@ -107,6 +108,7 @@ public static class SinkHost
                             firstRead = false;
                             journal.Event("sink-first-read", id.Correlation, observed, count);
                         }
+                        inboundProgress.Observe(count,final:n==0);
                         if (n == 0) journal.Event("sink-read-eof", id.Correlation, observed, count);
                     }, context.RequestAborted);
                 if (validated.Target != target || validated.Digest != oracle.ExpectedRequest)
