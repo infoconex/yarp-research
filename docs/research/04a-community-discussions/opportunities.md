@@ -1,33 +1,21 @@
-# Preliminary prioritized opportunities
+# Prioritized contribution opportunities — bounded documentary assessment
 
-Ranking is analytical judgment based on impact and overlap, not representative demand; no work authorized beyond documentary assessment.
+Ranking is engineering judgment: operational/safety impact, recurrence across discussion evidence, direct verification, overlap with accepted research and existing upstream work. Not a popularity ranking or authorization to implement. Current issue and source checks recorded in [claims](claims.md); [themes](themes.md) records candidate-source limits. Prefer upstream correction when appropriate; favor composable host extensions where core non-goal explicit. No duplicate issue, PR, code change, experiment, deployment or product choice authorized.
 
-| Priority | Candidate | Evidence / next documentary action |
-|---|---|---|
-| High | Early rejection diagnostics and streaming semantics | #2968 / open #1501 / closed #2731. Review issue comments, dependency versions, existing tests and approved S05 scope before proposing any later experiment delta; no spec change. |
-| High | Drain completion observability / safe scale-in guidance | #2869/#2942. Reconcile runtime snapshot and destination counters with accepted 8A.2 findings; inspect source and existing tests; avoid weak-reference/GC contract assumption. |
-| High | Evaluate YARPad reuse | #3034. Pinned docs, project and provider/LAN sources now inspected; prioritize actual activation semantics, warning suppression, security and package provenance. Add proposed comparator only; no product adoption. |
-| Medium | Extension-author examples and contract docs | #1935/#2947. Document outgoing handler vs middleware vs transform, applicability, DI lifetime and trust. Check existing docs/issues and examples first. |
-| Medium | Aggregation and dynamic endpoint examples | #2633/#2632. Check linked discussions/issues, separate endpoints, bounded fan-out and replay concerns; not broad core feature or standard plugin manager yet. |
-| Medium | Container package/release clarity and diagnostics | #3082/#259/#2740/#2461. Verify current release/image status and documentation/triage gaps before proposals. |
+| Priority | Opportunity | Evidence / confidence | Overlap and next authorized decision |
+|---|---|---|---|
+| High | Strict readiness/admission and unambiguous destination-selection guidance | #196/#1144/#2709/#609; stable policy and final fallback verified. High behavior confidence; guidance need judgment. | 6B/6C/7B/8A.1/8A.2. Docs already explain panic; target explicit strict-ready invariant and distinction from admission, not generic duplicate. Check existing tests/docs and accepted designs before any proposal. |
+| High | Early backend rejection diagnostics | #2968, open #1501, #2731 duplicate; source failure path inspected, report not reproduced. | 6A/8B S05 overlap. Follow existing issue and accepted validation; no new experiment or defect claim. |
+| High | Drain completion observability and safe scale-in | #545/#2869/#2942; removal statement, unknown completion contract. High need relevance; solution unverified. | 6C/7B/8A.2. Existing #126 rollout and #124 status open. Require per-revision effective state/in-flight semantics; do not treat weak references or GC as receipt. |
+| High | Evaluate YARPad reuse versus custom management | #3034, pinned .NET 10/YARP 2.3.0 source inspected; Applied event and warning suppression diligence. | 4/5/6C. Candidate only, not endorsement. Compare package provenance, auth, activation receipt, rollback, audit and multi-instance separation before decision. |
+| High | Safe route/config decision preview | #880 actual historical interceptor prototypes; #2182/#2566 config updates. High precedent confidence; production isolation unresolved. | 5/6C; leverage earlier code only after approved design, synthetic requests, no egress/side-effect policy, redact secrets, distinguish simulated decision from runtime. |
+| Medium | Extension author contract and representative examples | #1935/#1817/#1822/#2947/#2651/#2055; source verifies handler, transform order, probe path. | 2/3/6A. Docs already cover middleware/transforms; focus cross-phase ordering, lifetime, per-destination probes, trust and tests; no arbitrary dynamic DLL loader. |
+| Medium | Bounded streaming inspection examples | #270/#520/#1147/#1457/#2216/#2389; official docs already describe custom streaming. | 6A/8B; avoid duplicate generic body-transform example; target protocol-aware partial parsing and malformed/oversized/cancel behavior only after scoped review. No 100 MB proof. |
+| Medium | Declarative limiter registration and capacity policy | #609/#2684; named policy source/docs verified. | 6B; framework provides limiter, host config and validation needed. No cross-instance counter claim. Separate fairness from capacity and backpressure. |
+| Medium | External auth/identity integration and credential scoping | #1561/#375/#2055; code-first guidance, custom examples. | 2/6A/6B. Explicit secure failure policy, trusted backend, bounded latency and separate probe auth; no unsigned token/header trust. |
+| Medium | Operational metrics and queueing guidance | #1124/#1870/#2232/#2282; #124 open, #2323 completed. | 5/6C/7B/8B. Existing metrics first, separate protocol queues from availability, validate cardinality. |
+| Track | Retry, mirroring, rollout, migration, DNS, status API, packaging | Existing open #56/#105/#126/#2037/#2905/#124/#1640/#1828/#261. | 3/6A/7A/7B. Track/reuse existing issue; no duplicate proposal. Retry safety and replay not guaranteed; not an automatic retry feature request for uploads. |
+| Low / custom | Aggregation, translation, asynchronous jobs, dynamic single-destination routing | #673/#1439/#1677/#2632/#2633; historical explicit pass-through boundary. | 2/6A. Separate endpoint/app workflow or extension rather than core semantic aggregator; no implementation. |
+| Track | Package/container release clarity and deployment | #3082/#259/#2740/#2461 and #2797; mixed historical/reported evidence. | 1/7A. No release promise, verify exact image/artifact before claims. #2819 completed metadata only. |
 
-Upstream status checks limited to metadata listed in claims.md, not duplicate search or full maintainer feedback; no final submission priority. Existing validated upstream correctness contributions remain unchanged.
-
-Additional preliminary candidates from consolidated corpus:
-
-| Priority | Candidate | Evidence / overlap |
-|---|---|---|
-| High | Fail-closed and startup readiness documentation/example | #2709, #1144; stable default panic and policy tests source verified. Compare accepted 6C, 7B, 8A.1 and current docs before proposing upstream changes. |
-| High | Safe configuration/route decision preview | #880, #2182, #2566; adapt existing historical interception prototype; isolate simulation, redact secrets, verify no real effects and applied receipts. Reuse-first management interface work; not a product commitment. |
-| Medium | Declarative policy registration sample | #2684; route policy string source verified; explicit config validation, policy lifetime and update semantics. No distributed counter promise. |
-| Medium | Operational health/queue metrics guidance | #1124, #1870, #2204, #2232, #2282; verify existing metrics and versions, distinguish health state from capacity and protocol queueing. |
-
-Status and duplication review pending; no implementation or new validation requirements authorized.
-
-## Refined contribution disposition
-
-- High: safe route preview, based on #880's existing two examples; do not reinvent interception, and do not expose unrestricted simulation on production data plane.
-- High: compare YARPad as reusable management candidate; initial review identifies activation-event semantics and dependency security review as concrete diligence items, not proved defects.
-- Medium: cohesive extension-author samples covering scoped services, order, applicability and testing (#1817/#1822/#2947/#2651); review current docs before proposing new content.
-- Medium: external-auth integration sample using framework extension; #1561 shows repeated demand but code-first scope. Require secure failure policy and bounded auth latency; no selected implementation.
-- Track existing #124, #1640, #1828, #261 instead of filing duplicate proposals. #900 and #2758 already merged; remove missing-schema/keyed-route feature candidates. #1834 generic conversion explicitly non-focus, prioritize custom endpoints over core change.
+Do not re-propose keyed route objects or JSON schema as missing features: #900/#2758 merged. Do not infer release inclusion from closed issue. Material changes to accepted contribution priority or experiments require owner review; this register supplements, does not replace accepted Activity 3. Remaining 254 narrative-depth gap and unverified linked artifacts limit completeness of demand and opportunity ranking.

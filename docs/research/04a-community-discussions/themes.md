@@ -1,4 +1,4 @@
-# Thematic assessment — preliminary
+# Thematic assessment — bounded corpus-wide screening
 
 ## Plugin architecture and extension design
 
@@ -8,7 +8,7 @@
 
 ## Management and community projects
 
-YARPad #3034 is an additional comparator not found in accepted Activity 4 catalog. Its public repository metadata supports existence and license field only; author reports UI library/appliance with validation, profiles, identity and TLS. Before re-ranking existing candidates, inspect exact source/release, license text, dependencies, auth boundaries, config rollback, audit, runtime receipts, secrets and isolation. Documentation located at docs/README.md; pinned source assessment below supersedes earlier metadata-only status. No adoption or quality conclusion. #2942 shows demand for drain visibility; #2559 shows configured lookup need. Closed Q&A listing mentions Grafana dashboard, not evaluated.
+YARPad #3034 is an additional comparator not found in accepted Activity 4 catalog. Pinned source inspection now goes beyond repository metadata; author reports UI library/appliance with validation, profiles, identity and TLS. Before re-ranking existing candidates, inspect exact source/release, license text, dependencies, auth boundaries, config rollback, audit, runtime receipts, secrets and isolation. Documentation located at docs/README.md; pinned source assessment below supersedes earlier metadata-only status. No adoption or quality conclusion. #2942 shows demand for drain visibility; #2559 shows configured lookup need. Closed Q&A listing mentions Grafana dashboard, not evaluated.
 
 ## Production and undocumented limitations
 
@@ -16,7 +16,7 @@ YARPad #3034 is an additional comparator not found in accepted Activity 4 catalo
 
 ## Demand analysis boundary
 
-Threads substantiate specific requests, not market prevalence or ranking by vote. Open listing leads include service discovery, WAF, rate policies, claims routing, Redis output caching, Windows, Kubernetes health and schema; review complete threads before claims. No verified global category/temporal frequencies. No production adoption count, uptime, severity distribution or performance estimate. No contradiction with previously accepted assessments established.
+Threads substantiate specific requests, not market prevalence or ranking by vote. Open listing leads include service discovery, WAF, rate policies, claims routing, Redis output caching, Windows, Kubernetes health and schema; review complete threads before claims. Category and temporal frequencies verified for metadata; thematic screening counts are not prevalence of actual defects or market demand. No production adoption count, uptime, severity distribution or performance estimate. No contradiction with previously accepted assessments established.
 
 
 ## Population-wide title screening
@@ -27,7 +27,7 @@ New strongest management leads: route/config decision preview (#880), health/sta
 
 ## Detailed Ideas, ecosystem, unanswered and extension review
 
-[Per-thread semantic disposition](data/semantic-review.csv) records 42 unique threads, including every Ideas (17/17), Show and tell (4/4), and unmarked-answer thread (15/15; #3034 overlaps Show and tell), plus seven extension/routing questions. Narrative and relevant response-chain text inspected; embedded screenshots, every code snippet, external links and source versions not exhaustively verified. 51 top-level comments and 62 replies in this selected group. 310 threads lack a comparable per-thread narrative disposition, even though earlier selected body/answer and web checks exist. Do not use the group as a representative sample.
+[Per-thread semantic disposition](data/semantic-review.csv) records 42 unique threads, including every Ideas (17/17), Show and tell (4/4), and unmarked-answer thread (15/15; #3034 overlaps Show and tell), plus seven extension/routing questions. Narrative and relevant response-chain text inspected; embedded screenshots, every code snippet, external links and source versions not exhaustively verified. 51 top-level comments and 62 replies in this selected group. All 352 now have a content-based disposition; 98 narrative-level and 254 excerpt-screened. Do not use the group as a representative sample.
 
 ### Project direction and plugin design
 
@@ -51,3 +51,24 @@ New strongest management leads: route/config decision preview (#880), health/sta
 ### Contribution and release evidence
 
 #893 linked [PR #900](https://github.com/dotnet/yarp/pull/900) merged 2021-04-08, changing route arrays to named objects. #1856 [issue #1350](https://github.com/dotnet/yarp/issues/1350) closed completed; [PR #2758](https://github.com/dotnet/yarp/pull/2758) merged 2025-02-25 for JSON schema. Do not propose these as missing features. #1825 moved to [#1828](https://github.com/dotnet/yarp/issues/1828) and #1631 to [#1640](https://github.com/dotnet/yarp/issues/1640), both open in current inspection. #1992 related [ASP.NET Core #46361](https://github.com/dotnet/aspnetcore/issues/46361) closed; [YARP #124](https://github.com/dotnet/yarp/issues/124) remains open for proxy status REST/gRPC. #1404 relates [#261](https://github.com/dotnet/yarp/issues/261), open. #2957 explicitly no plans at time of response for official Windows image, not evidence self-hosted Windows containers impossible. #2654 generic UDP scope response is not a protocol specification; no assumption SMB uses HTTP/3. Linked implementation/version status not established for remaining proposals.
+
+## Corpus-wide synthesis
+
+Every returned discussion has a content-based disposition (352/352). Narrative depth is 98; remaining 254 are excerpt-screened. The 310 newly dispositioned rows initially used a single primary analytical label: 105 configuration/framework guidance, 39 report/troubleshooting unverified, 37 author-reported resolution, 30 custom extension/host integration, 22 historical version-specific, 21 design boundary/decision, 21 feature/docs demand, 15 framework/hosting/protocol boundary, 12 unresolved/insufficient, 8 administrative/historical release. This is a first-pass coding snapshot, not current defect counts; #681 subsequently corrected to author-reported resolution. Original 42 priority rows use finer labels and are excluded from this distribution. No representativeness claim for narrative subset.
+
+### Reliability and isolation
+
+- Destination availability is a candidate set, not a resource reservation. Default panic fallback when none healthy/unknown and final random fallback when several survive selection are separate behaviors. If a policy requires a unique authorized pool/destination, verify that invariant before forwarding; do not use health, warning logs or random selection as security/admission control.
+- Unknown health at startup is distinct from positively healthy. Config removal can prevent new selection without giving a safe-to-terminate receipt. Client disconnect/cancellation does not guarantee downstream work stops. Keep active/in-flight, health, readiness, admission, applied revision and drain completion distinct. Corroborates accepted 6C/7B/8A without changing them.
+- Retry, mirroring and rollout already have upstream tracking #56/#105/#126. Large payload replay is not an implicit safe operation. Body classifiers need bounded parsing/streaming, preservation of unread bytes, limits, cancellation, malformed-input policy and transport framing. Current Microsoft Learn documentation already addresses streaming wrappers, so target missing concrete examples, not generic duplicate guidance.
+- #446, #1627, #1757, #2201, #2232, #2282, #2423, #2937 and #2977 are heterogeneous troubleshooting leads, not a common reproducible defect. #1627 narrows failure to a tunnel; #2461 suggests intermediate firewall; #2968 links open early-rejection issue. No independent throughput, memory or reliability benchmark.
+
+### Plugin and management boundaries
+
+Code-first extension catalog with explicit phase, lifetime, applicability, ordering and failure policy is more directly grounded than marketplace or dynamic loading. User-supplied routing targets and identity material require allowlists and trusted credentials. Per-destination probes can differ from normal request transforms; handler reuse must respect cluster/connection lifetime. A simulation endpoint may intercept network send but cannot promise no side effects from preceding code. Separate management authorization, validation, published/applied receipts, effective health and rollback. No unified plugin ecosystem, adoption level or product selection established.
+
+### Production and community sustainability
+
+#1178 reports SaaS use and latency improvement; #384 later reports no longer needing YARP after static-hosting change; #790 reports production backend failure rather than a confirmed YARP defect; #550 reports prototype and low measured overhead without independently reproducible workload; #2797 reports ingress use. These are examples of real demand and self-report, not verified production installation counts, comparative throughput, reliability or market share. #651 historically refers to early-adopter sign-off and preview timelines, not current support policy. Historical release discussions and 2026 low discussion volume cannot be extrapolated to abandonment; accepted Activity 1 remains controlling.
+
+All significant new source cross-checks and current issue statuses are in claims.md. Remaining 254 full chains and linked artifacts are a depth limitation, not a collection gap.
