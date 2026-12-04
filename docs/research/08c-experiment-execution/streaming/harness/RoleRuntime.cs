@@ -67,9 +67,10 @@ public static class RoleRuntime
         var hooks=Hooks(c,journal);
         using var lifetime=CancellationTokenSource.CreateLinkedTokenSource(outer);
         var token=lifetime.Token;
+        using var shutdown=new CancellationTokenSource();
         WebApplication app;
         if(c.Role=="proxy")
-            app=ProxyHost.Create(RequestPlans.Proxy(c.Trial,hooks),journal,c.Leaf,c.Root,counters);
+            app=ProxyHost.Create(RequestPlans.Proxy(c.Trial,hooks,shutdown.Token),journal,c.Leaf,c.Root,counters);
         else
         {
             var requests=await PrepareRequests(c,fixtures,journal,hooks,token);
@@ -93,6 +94,11 @@ public static class RoleRuntime
             }
             await stop;
             journal.Event("role-stop-requested",bytes:counters.Active);
+            if(c.Role=="proxy")
+            {
+                shutdown.Cancel();
+                journal.Event("role-shutdown-cancel",bytes:counters.Active);
+            }
             using var drain=new CancellationTokenSource(TimeSpan.FromSeconds(5));
             await app.StopAsync(drain.Token);
             if(counters.Active!=0)throw new InvalidOperationException("Active request leak");

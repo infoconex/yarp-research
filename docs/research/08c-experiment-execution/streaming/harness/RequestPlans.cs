@@ -148,7 +148,7 @@ public static class RequestPlans
         return result.ToArray();
     }
 
-    public static ProxyOptions Proxy(TrialDescriptor trial,FaultHooks? hooks)
+    public static ProxyOptions Proxy(TrialDescriptor trial,FaultHooks? hooks,CancellationToken shutdown=default)
     {
         var main=trial.Batches.SelectMany(x=>x).Where(x=>x.Phase=="main").ToArray();
         var locked=main.SingleOrDefault(x=>x.LockedFeature is not null);
@@ -164,7 +164,7 @@ public static class RequestPlans
             trial.Group=="S05" || (trial.Group=="Q00" && trial.CellId=="long-progress")
                 ?Bounds.IdleTimeout:TimeSpan.FromSeconds(100),
             trial.Mode=="prefix" && total is int seconds?TimeSpan.FromSeconds(seconds):null,
-            locked?.LockedFeature,locked?.Correlation,hooks,replay,ReceiverSplits(trial));
+            locked?.LockedFeature,locked?.Correlation,hooks,replay,ReceiverSplits(trial),shutdown);
     }
 
     // Uses independently planned body recipes/known fixture digests, never

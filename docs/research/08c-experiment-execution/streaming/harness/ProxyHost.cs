@@ -15,7 +15,8 @@ namespace StreamingLab;
 public sealed record ProxyOptions(string Mode, TransportProfile Transport,
     TimeSpan ActivityTimeout, TimeSpan? TotalTimeout, string? LockedFeature,
     string? LockedCorrelation = null, FaultHooks? Hooks = null, NegativeReplayPlan? NegativeReplay = null,
-    IReadOnlyDictionary<string,int[]>? SplitOffsets = null);
+    IReadOnlyDictionary<string,int[]>? SplitOffsets = null,
+    CancellationToken ShutdownToken = default);
 
 public static class ProxyHost
 {
@@ -98,7 +99,7 @@ public static class ProxyHost
 
             var previous = context.RequestAborted;
             using var totalDeadline=new CancellationTokenSource();
-            using var deadline=CancellationTokenSource.CreateLinkedTokenSource(previous,totalDeadline.Token);
+            using var deadline=CancellationTokenSource.CreateLinkedTokenSource(previous,totalDeadline.Token,opt.ShutdownToken);
             using var totalRegistration=totalDeadline.Token.Register(()=>
                 journal.Event("proxy-total-expired",identity.Correlation,identity.Attempt));
             if(opt.TotalTimeout is TimeSpan timeout)

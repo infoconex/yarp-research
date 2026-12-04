@@ -153,7 +153,8 @@ def reserve(t,marker):
         require(len(names)==1,"missing predecessor")
         previous=p.read(p.CONTROL/names[0]/"host-trial-closed.json",65536)
         require(previous["trial"]==names[0] and previous["sequence"]==seq-1
-                and previous["continue_permitted"] is True and previous["all_owned_roles_exited"] is True,
+                and previous["marker_sha256"]==marker and previous["continue_permitted"] is True
+                and previous["all_owned_roles_exited"] is True,
                 "previous trial not safely closed")
     write_once(control/"reserved.json",{"trial":t["trial"],"sequence":seq,"marker_sha256":marker,
                "requests":t["reserved_requests"],"traffic_bytes":t["reserved_traffic_bytes"]})
