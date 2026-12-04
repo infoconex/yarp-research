@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Sockets;
 using System.Security.Cryptography.X509Certificates;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Yarp.ReverseProxy.Forwarder;
@@ -54,7 +55,8 @@ public static class SyntheticTrust
     }
 }
 
-public sealed class LabForwarderFactory(X509Certificate2? root) : ForwarderHttpClientFactory
+public sealed class LabForwarderFactory(X509Certificate2? root, Journal journal,
+    FaultHooks? hooks = null, NegativeReplayPlan? negative = null) : ForwarderHttpClientFactory
 {
     protected override void ConfigureHandler(ForwarderHttpClientContext context, SocketsHttpHandler handler)
     {
@@ -63,5 +65,28 @@ public sealed class LabForwarderFactory(X509Certificate2? root) : ForwarderHttpC
             throw new InvalidOperationException("TLS bypass prohibited");
         handler.MaxResponseHeadersLength = 8;
         if (root is not null) SyntheticTrust.Apply(handler, root);
+        if (hooks?.HasConnectGate == true)
+        {
+            // Explicit fault-only connection lifecycle; apply equally to its controls.
+            // Verify actual fresh connection and phase arrival, not a sleep-based inference.
+            handler.PooledConnectionLifetime = TimeSpan.Zero;
+            handler.ConnectCallback = async (ctx, token) =>
+            {
+                var (correlation, attempt) = OutboundEvidenceHandler.ReadIdentity(ctx.InitialRequestMessage);
+                if (ctx.DnsEndPoint.Host is not ("sink-a" or "sink-b") || ctx.DnsEndPoint.Port != 8080)
+                    throw new InvalidDataException("Unexpected destination in fault transport");
+                await hooks.ReachAsync(correlation, attempt, GatePhase.Connect, 0, null, token);
+                var socket = new Socket(SocketType.Stream, ProtocolType.Tcp);
+                try
+                {
+                    await socket.ConnectAsync(ctx.DnsEndPoint, token);
+                    return new NetworkStream(socket, ownsSocket:true);
+                }
+                catch { socket.Dispose(); throw; }
+            };
+        }
     }
+
+    protected override HttpMessageHandler WrapHandler(ForwarderHttpClientContext context, HttpMessageHandler handler)
+        => new OutboundEvidenceHandler(handler, journal, negative);
 }

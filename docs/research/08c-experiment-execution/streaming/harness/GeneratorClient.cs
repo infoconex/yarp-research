@@ -67,9 +67,12 @@ public sealed class GeneratorClient : IDisposable
     private readonly HttpClient _client;
     private readonly Journal _journal;
     private readonly TransportProfile _transport;
-    public GeneratorClient(TransportProfile transport, X509Certificate2? root, Journal journal)
+    private readonly FaultHooks? _hooks;
+    public GeneratorClient(TransportProfile transport, X509Certificate2? root, Journal journal,
+        FaultHooks? hooks = null)
     {
         _transport = transport;
+        _hooks = hooks;
         _journal = journal;
         var handler = new SocketsHttpHandler
         {
@@ -105,6 +108,8 @@ public sealed class GeneratorClient : IDisposable
         long began = Stopwatch.GetTimestamp();
         _journal.Event("generator-offered", spec.Correlation, spec.Attempt, spec.Body.Length,
             (began - offeredAt).ToString());
+        using var requestCancellation = CancellationTokenSource.CreateLinkedTokenSource(token);
+        token = requestCancellation.Token;
         int? status = null;
         string? protocol = null;
         try
@@ -152,7 +157,17 @@ public sealed class GeneratorClient : IDisposable
                 }
             });
             byte[] buffer = new byte[16384];
-            while (await hashing.ReadAsync(buffer.AsMemory(), token) != 0) { }
+            bool gated = false;
+            int received;
+            while ((received = await hashing.ReadAsync(buffer.AsMemory(), token)) != 0)
+            {
+                if (!gated && _hooks is not null)
+                {
+                    gated = true;
+                    await _hooks.ReachAsync(spec.Correlation, spec.Attempt, GatePhase.ClientRead,
+                        received, requestCancellation.Cancel, token);
+                }
+            }
             var digest = hashing.CompletedDigest;
             string? trailer = null;
             if (response.TrailingHeaders.TryGetValues("X-Lab-Trailer", out var trailers))

@@ -12,7 +12,8 @@ using Yarp.ReverseProxy.Model;
 namespace StreamingLab;
 
 public sealed record ProxyOptions(string Mode, TransportProfile Transport,
-    TimeSpan ActivityTimeout, TimeSpan? TotalTimeout, string? LockedFeature);
+    TimeSpan ActivityTimeout, TimeSpan? TotalTimeout, string? LockedFeature,
+    string? LockedCorrelation = null, FaultHooks? Hooks = null, NegativeReplayPlan? NegativeReplay = null);
 
 public static class ProxyHost
 {
@@ -24,7 +25,7 @@ public static class ProxyHost
     public static WebApplication Create(ProxyOptions opt, Journal journal,
         X509Certificate2? leaf, X509Certificate2? root)
     {
-        if (opt.Mode is not ("native" or "native-early" or "header" or "prefix" or "pre-cap" or "one-send"))
+        if (opt.Mode is not ("native" or "native-early" or "header" or "prefix" or "pre-cap" or "one-send" or "negative-replay"))
             throw new InvalidDataException("Unsupported or not-yet-implemented proxy mode");
         if (opt.Transport.Tls && root is null) throw new InvalidDataException("Synthetic trust root required");
         if (opt.ActivityTimeout <= TimeSpan.Zero ||
@@ -32,6 +33,10 @@ public static class ProxyHost
             throw new InvalidDataException("Invalid deadline");
         if (opt.LockedFeature is not null && opt.LockedFeature is not ("effective" or "unverified"))
             throw new InvalidDataException("Unknown synthetic lock feature");
+        if (opt.LockedFeature is not null && string.IsNullOrEmpty(opt.LockedCorrelation))
+            throw new InvalidDataException("Synthetic lock must target only main correlation");
+        if ((opt.Mode == "negative-replay") != (opt.NegativeReplay is not null))
+            throw new InvalidDataException("Explicit negative replay plan required only for negative comparator");
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { Args = [] });
         // Native early-read characterization intentionally preserves Kestrel's
         // initial 30,000,000 B setting until late YARP LimitsMiddleware.
@@ -58,7 +63,7 @@ public static class ProxyHost
             }
         }).ToArray();
         builder.Services.AddReverseProxy().LoadFromMemory(routes, clusters);
-        builder.Services.AddSingleton<IForwarderHttpClientFactory>(new LabForwarderFactory(root));
+        builder.Services.AddSingleton<IForwarderHttpClientFactory>(new LabForwarderFactory(root, journal, opt.Hooks, opt.NegativeReplay));
         var app = builder.Build();
 
         // Explicitly before UseRouting; only one synthetic ingress path.
@@ -86,10 +91,23 @@ public static class ProxyHost
             var originalLimit = context.Features.Get<IHttpMaxRequestBodySizeFeature>();
             try
             {
-                if (opt.LockedFeature is not null)
+                if (opt.LockedFeature is not null && identity.Correlation == opt.LockedCorrelation)
                     context.Features.Set<IHttpMaxRequestBodySizeFeature>(new LockedLimit(
                         opt.LockedFeature == "effective" ? Bounds.BodyBytes : null));
                 string authority = identity.Selector;
+                // Native comparators have no classifier. Label equivalent predispatch
+                // gate separately; watchdog termination is not candidate cancellation.
+                if (opt.Mode is not ("prefix" or "pre-cap") && opt.Hooks is not null &&
+                    opt.Hooks.Applies(identity.Correlation, identity.Attempt, GatePhase.Classifier))
+                {
+                    journal.Event("native-predispatch-gate", identity.Correlation, identity.Attempt);
+                    await opt.Hooks.ReachAsync(identity.Correlation, identity.Attempt,
+                        GatePhase.Classifier, 0, context.Abort, deadline.Token);
+                }
+                using var observedBody = new ObservedReadBody(original, journal, identity.Correlation,
+                    identity.Attempt, opt.Mode is "prefix" or "pre-cap" ? opt.Hooks : null,
+                    GatePhase.Classifier, context.Abort);
+                context.Request.Body = observedBody;
                 if (opt.Mode is "prefix" or "pre-cap" or "header")
                 {
                     var rejected = Admission.TrySetPreReadCap(context);
@@ -99,28 +117,25 @@ public static class ProxyHost
                         context.Response.StatusCode = status; return;
                     }
                     journal.Event("effective-cap", identity.Correlation, identity.Attempt, Bounds.BodyBytes);
-                    bool first = true;
-                    long inbound = 0;
-                    var capped = new CappedBody(original, Bounds.BodyBytes, n =>
-                    {
-                        inbound += n;
-                        if (first && n > 0)
-                        {
-                            first = false;
-                            journal.Event("first-inbound-read", identity.Correlation, identity.Attempt, n,
-                                context.Features.Get<IHttpMaxRequestBodySizeFeature>()?.IsReadOnly.ToString() ?? "missing");
-                        }
-                        if (n == 0) journal.Event("inbound-eof", identity.Correlation, identity.Attempt, inbound);
-                    });
+                    var capped = new CappedBody(observedBody, Bounds.BodyBytes, _ => { });
                     context.Request.Body = capped;
                     if (opt.Mode is "prefix" or "pre-cap")
                     {
-                        var result = await Classification.ReadPrefixAsync(capped,
-                            SyntheticIdentity.Contract(context.Request), deadline.Token);
-                        authority = result.Target;
-                        journal.Event("classified", identity.Correlation, identity.Attempt,
-                            result.Capture.Count, authority);
-                        context.Request.Body = result.Capture.Replay(capped);
+                        journal.Event("prefix-start", identity.Correlation, identity.Attempt);
+                        try
+                        {
+                            var result = await Classification.ReadPrefixAsync(capped,
+                                SyntheticIdentity.Contract(context.Request), deadline.Token);
+                            authority = result.Target;
+                            journal.Event("classified", identity.Correlation, identity.Attempt,
+                                result.Capture.Count, authority);
+                            context.Request.Body = result.Capture.Replay(capped);
+                        }
+                        finally
+                        {
+                            journal.Event("prefix-end", identity.Correlation, identity.Attempt,
+                                capped.BytesObserved);
+                        }
                     }
                 }
                 context.Items[AuthorityKey] = authority;

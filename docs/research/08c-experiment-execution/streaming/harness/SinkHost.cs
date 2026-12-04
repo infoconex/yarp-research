@@ -45,7 +45,8 @@ public sealed class PacedReadBody(Stream inner, long rate) : ReadOnlyBody(inner)
 public static class SinkHost
 {
     public static WebApplication Create(string target, TransportProfile transport,
-        X509Certificate2? leaf, IReadOnlyDictionary<string, SinkOracle> oracles, Journal journal)
+        X509Certificate2? leaf, IReadOnlyDictionary<string, SinkOracle> oracles, Journal journal,
+        FaultHooks? hooks = null)
     {
         if (target is not ("A" or "B")) throw new InvalidDataException("Unknown sink");
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { Args = [] });
@@ -72,8 +73,12 @@ public static class SinkHost
             bool firstRead = true, firstWrite = true;
             try
             {
+                if (hooks is not null)
+                    await hooks.ReachAsync(id.Correlation, id.Attempt, GatePhase.BeforeBody, 0,
+                        context.Abort, context.RequestAborted);
                 using var paced = new PacedReadBody(context.Request.Body, oracle.ReadBytesPerSecond);
-                var validated = await FullBodyValidation.ValidateAsync(paced,
+                using var gateBody = new AfterReadGateBody(paced, hooks, id.Correlation, id.Attempt, context.Abort);
+                var validated = await FullBodyValidation.ValidateAsync(gateBody,
                     SyntheticIdentity.Contract(context.Request), (n, count) =>
                     {
                         if (firstRead && n > 0)
@@ -90,6 +95,13 @@ public static class SinkHost
                 // Application fault responses are not successful effects.
                 if (oracle.Status < 400 && !ledger.Commit(id.Correlation, observed, validated.Digest))
                 { context.Response.StatusCode = 409; return; }
+                if (hooks is not null)
+                {
+                    await hooks.ReachAsync(id.Correlation, id.Attempt, GatePhase.PostCommit,
+                        validated.Digest.Bytes, context.Abort, context.RequestAborted);
+                    await hooks.ReachAsync(id.Correlation, id.Attempt, GatePhase.Headers,
+                        validated.Digest.Bytes, context.Abort, context.RequestAborted);
+                }
                 context.Response.StatusCode = oracle.Status;
                 context.Response.ContentType = SyntheticIdentity.Contract(context.Request).Format switch
                 { "soap11" => "text/xml", "soap12" => "application/soap+xml", _ => "application/json" };
@@ -101,14 +113,16 @@ public static class SinkHost
                 }
                 else context.Response.ContentLength = oracle.Response.Length;
                 var digest = await oracle.Response.WriteAsync(context.Response.Body,
-                    oracle.WriteBytesPerSecond, (count, _) =>
+                    oracle.WriteBytesPerSecond, async (count, token) =>
                     {
                         if (firstWrite)
                         {
                             firstWrite = false;
                             journal.Event("sink-first-response", id.Correlation, observed, count);
+                            if (hooks is not null)
+                                await hooks.ReachAsync(id.Correlation, id.Attempt, GatePhase.MidResponse,
+                                    count, context.Abort, token);
                         }
-                        return ValueTask.CompletedTask;
                     }, context.RequestAborted);
                 if (oracle.Trailers) context.Response.AppendTrailer("X-Lab-Trailer", "synthetic");
                 journal.Event("sink-last-response", id.Correlation, observed, digest.Bytes, digest.Sha256);
