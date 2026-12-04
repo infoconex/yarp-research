@@ -75,7 +75,7 @@ class Collector:
         require(set(role_dirs)==expected,"unexpected role set")
         self.dirs=role_dirs
         self.readers={r:JournalReader(r,path/"events.jsonl") for r,path in role_dirs.items()}
-        self.events=[];self.seen_gates=set()
+        self.events=[];self.seen_gates=set();self.gate_observed_at={}
         self.attempts={x["correlation"]:x for b in trial["batches"] for x in b}
         require(len(self.attempts)==sum(len(b) for b in trial["batches"]),"duplicate correlation")
         self.phase_started=time.monotonic()
@@ -163,9 +163,12 @@ class Collector:
                         # and rejection assertions are independent of this decision.
                         if not self.matching("prefix-end",role="proxy",correlation=corr):continue
                     else:
-                        # Header comparator deadline policy needs explicit
-                        # integration review; do not silently substitute a sleep.
-                        raise RuntimeError("Header deadline comparator disposition required")
+                        # Header comparator has no prefix deadline. Hold the
+                        # actual receiver split for >2s, then release; no
+                        # inference that a timer alone proves correctness.
+                        split_key=(event["role"],event["boot"],event["seq"])
+                        observed_at=self.gate_observed_at.setdefault(split_key,time.monotonic())
+                        if time.monotonic()-observed_at<2.1:continue
                 self.gate_signal(event,"Release")
             elif self.trial["group"]=="S05":
                 fault=a.get("fault")
@@ -174,7 +177,12 @@ class Collector:
                     # Native predispatch lacks classifier deadline and needs
                     # separate bounded characterization policy.
                     if phase=="Classifier" and self.trial["mode"]=="native":
-                        raise RuntimeError("Native predispatch characterization not integrated")
+                        # Native predispatch is not a candidate timeout. Hold
+                        # actual arrival beyond the candidate 5s bound, then
+                        # release and characterize observed outcome.
+                        arrived=self.gate_observed_at.setdefault(key,time.monotonic())
+                        if time.monotonic()-arrived<5.1:continue
+                        self.gate_signal(event,"Release")
                 elif fault=="abort":
                     self.role_signal("generator","abort",corr)
                 elif fault=="shutdown":
