@@ -91,6 +91,7 @@ public sealed partial class CommunityClusterReassignmentCases
             await request.Release.Task.WaitAsync(Gate);
             switch(request.Outcome)
             {
+                case "http500": context.Response.StatusCode=500; return ForwarderError.None;
                 case "throw": throw new InvalidOperationException("synthetic thrown failure");
                 case "cancel-throw": context.RequestAborted.ThrowIfCancellationRequested(); throw new InvalidOperationException("Cancellation gate not armed");
                 case "request-error":
@@ -144,12 +145,13 @@ public sealed partial class CommunityClusterReassignmentCases
         private readonly ProxyPipelineInitializerMiddleware _initialize;
         private int _serial;
         private readonly List<Request> _owned=new();
-        internal Fixture(CrTrace trace,bool emptyB=false,bool passiveA=false,bool passiveB=false,string policyA="RoundRobin",string policyB="RoundRobin")
+        internal Fixture(CrTrace trace,bool emptyB=false,bool passiveA=false,bool passiveB=false,string policyA="RoundRobin",string policyB="RoundRobin",
+            IEnumerable<IPassiveHealthCheckPolicy>? realPolicies=null,string rateA=".8",string rateB=".2")
         {
             Trace=trace; Telemetry=new CrTelemetry(trace); Logger=new CrLogger<ForwarderMiddleware>(trace);
             A1=Dest("a1"); A2=Dest("a2"); B1=Dest("b1"); B2=Dest("b2");
-            A=Cluster("A",InvA,new[]{A1,A2},11,policyA,passiveA,"SpyA");
-            B=Cluster("B",InvB,emptyB?Array.Empty<DestinationState>():new[]{B1,B2},23,policyB,passiveB,"SpyB");
+            A=Cluster("A",InvA,new[]{A1,A2},11,policyA,passiveA,realPolicies is null?"SpyA":"TransportFailureRate",rateA,5);
+            B=Cluster("B",InvB,emptyB?Array.Empty<DestinationState>():new[]{B1,B2},23,policyB,passiveB,realPolicies is null?"SpyB":"TransportFailureRate",rateB,20);
             RA=new RouteModel(new RouteConfig { RouteId="rA",ClusterId="A",Match=new RouteMatch { Path="/a/{**rest}" } },A,new Marker("A"));
             RB=new RouteModel(new RouteConfig { RouteId="rB",ClusterId="B",Match=new RouteMatch { Path="/b/{**rest}" } },B,new Marker("B"));
             EA=new Endpoint(_=>Task.CompletedTask,new EndpointMetadataCollection(RA),"rA");
@@ -157,7 +159,7 @@ public sealed partial class CommunityClusterReassignmentCases
             _services=new ServiceCollection().AddOptions().BuildServiceProvider();
             PassiveA=new SpyPassive(this,"SpyA"); PassiveB=new SpyPassive(this,"SpyB");
             var forwarder=new ForwarderMiddleware(_=>Task.CompletedTask,Logger,new FakeForwarder(this),new RandomFactory());
-            var passive=new PassiveHealthCheckMiddleware(forwarder.Invoke,new[]{PassiveA,PassiveB});
+            var passive=new PassiveHealthCheckMiddleware(forwarder.Invoke,realPolicies??new IPassiveHealthCheckPolicy[]{PassiveA,PassiveB});
             var balance=new LoadBalancingMiddleware(passive.Invoke,NullLogger<LoadBalancingMiddleware>.Instance,
                 new ILoadBalancingPolicy[]{new RoundRobinLoadBalancingPolicy(),new LeastRequestsLoadBalancingPolicy(),
                     new PowerOfTwoChoicesLoadBalancingPolicy(new RandomFactory()),BalanceA,BalanceB});
@@ -179,13 +181,16 @@ public sealed partial class CommunityClusterReassignmentCases
                 invA=trace.Id(InvA),invB=trace.Id(InvB),rA=trace.Id(RA),rB=trace.Id(RB),modelA=trace.Id(A.Model),modelB=trace.Id(B.Model),seed=1750 });
         }
         private static DestinationState Dest(string id)=>new(id,new DestinationModel(new DestinationConfig { Address="http://"+id+".test/" }));
-        private static ClusterState Cluster(string id,HttpMessageInvoker invoker,DestinationState[] destinations,int timeout,string policy,bool passive,string passivePolicy)
+        private static ClusterState Cluster(string id,HttpMessageInvoker invoker,DestinationState[] destinations,int timeout,string policy,bool passive,string passivePolicy,string rate,int period)
         {
             var c=new ClusterState(id,new ClusterModel(new ClusterConfig
             {
                 ClusterId=id,LoadBalancingPolicy=policy,HttpRequest=new ForwarderRequestConfig
                 { ActivityTimeout=TimeSpan.FromSeconds(timeout),Version=HttpVersion.Version11,VersionPolicy=HttpVersionPolicy.RequestVersionExact },
-                HealthCheck=new HealthCheckConfig { Passive=new PassiveHealthCheckConfig { Enabled=passive,Policy=passivePolicy } }
+                Metadata=new Dictionary<string,string> { [TransportFailureRateHealthPolicyOptions.FailureRateLimitMetadataName]=rate },
+                HealthCheck=new HealthCheckConfig { AvailableDestinationsPolicy="HealthyAndUnknown",
+                    Active=new ActiveHealthCheckConfig { Enabled=false },
+                    Passive=new PassiveHealthCheckConfig { Enabled=passive,Policy=passivePolicy,ReactivationPeriod=TimeSpan.FromSeconds(period) } }
             },invoker));
             foreach(var d in destinations)c.Destinations.TryAdd(d.DestinationId,d);
             c.DestinationsState=new ClusterDestinationsState(destinations,destinations);

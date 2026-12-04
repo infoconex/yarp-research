@@ -8,13 +8,13 @@
 | CR02 | Paired gates, direct B control, C perturbation, exact cleanup | Not applicable |
 | CR03 | Empty B N/R/C, status/error, no send, counter/event/structured warning and activity | Pending default/custom real HTTP |
 | CR04 | Real passive middleware, distinct spies, all three specified enable combinations; default host comparison pending | Not applicable |
-| CR05 | Pending native real policy and controlled updater drain | Pending |
-| CR06 | Pending native outcome classification | Pending |
+| CR05 | Actual TransportFailureRate, actual async updater drained after each callback, strict available list, threshold and period permutations with recorded clock | Pending |
+| CR06 | Native policy 500/client-cancel/success/uncanceled timeout classification; disabled effective B control | Pending |
 | CR07 | Real RoundRobin and load balancing middleware, direct rotations, interleaved N A/R and N A/C, N B/C | Pending real HTTP |
 | CR08 | Distinct policy spies and exact candidate/state identity, single candidate bypass | Not applicable |
 | CR09 | Native LeastRequests and P2C with real held b1, two candidates | Not applicable |
 | CR10–11 | Not applicable | Pending |
-| CR12 | Pending | Not applicable |
+| CR12 | Real affinity middleware and native provider-created response transform, request/failure/response policy spies and canceled/disabled controls | Not applicable |
 | CR13–14 | Not applicable | Pending |
 | CR15 | Gated normal/returned/thrown/canceled/timeout paths and passive post-await spy; additional state/error observations pending | Pending |
 | CR16–17 | Not applicable | Pending |
@@ -22,3 +22,7 @@
 Source checked on both pinned baselines for ForwarderMiddleware, ProxyPipelineInitializerMiddleware, LoadBalancingMiddleware, PowerOfTwoChoicesLoadBalancingPolicy, and upstream existing ForwarderMiddleware and passive controls. Stable P2C explicitly redraws until the second index differs, as does main, so two candidates guarantee comparison of both. The source-derived C accounting/log mismatch and RR identity hypotheses remain untested. Unit fixture uses real initializer and terminal middleware, synthetic endpoint metadata and custom marker transformer, native balancing and passive middleware, deterministic signal gates and no-network invokers. Synthetic transform marker is actually invoked by the fake forwarder; real HTTP transform validation is separate. Reference tokens are lab-assigned, not object hash codes. Event/activity listeners are registered before fixture pipeline execution. Fresh provider per fixture; all direct controls first. Baseline control failure throws and must invalidate dependent rows. No attempt to infer authorization from synthetic endpoint metadata.
 
 Known limitations and review work: candidate C# not compiled; inspect analyzers, actual event payloads/activity correlation, error feature type and logger field names on next local qualification. CR04 default pipeline and CR03 functional equivalence outstanding. CR15 real policy destination-fault classification belongs to CR06, not spy results. Fixture cleanup on exceptional gates, request cap accounting, telemetry coverage, full runner and stage-specific controls require further implementation/review. Do not run candidate cases with a custom filter outside approved package runner. No changes to scientific scope, thresholds, timing, toolchain or resource limits; no fixes or upstream action. Only test harness additions in owned directory. Package preparation will compile the candidate sources but scientific mode stays rejected; actual new build and controls need qualification before any scientific assertion.
+
+## Additional unit candidate work
+
+CR05–06 use a forwarding adapter that captures and awaits the actual internal SetPassiveAsync task; the native transport policy still makes the decision, the real updater and availability policy perform the state change, and the clock uses ordinary eligible callback delivery only. No stale callback seam is exercised. CR12 uses actual native transform provider and request middleware, while direct test invocation of the provider-created response transform isolates policy capture (not proof of real HTTP cookie behavior). Candidate methods now exist for all eleven applicable unit groups. Full unit implementation review and native compilation remain outstanding; CR04 default host and CR15 classification details still require cross-checks. All eleven functional case groups and the final scientific dispatcher/resource/evidence gates remain outstanding. No scientific test has run.
