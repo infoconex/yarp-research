@@ -1,0 +1,29 @@
+{
+  "source": "Owner-supplied read-only sha512sum output from existing running Docker Desktop WSL distribution; no assistant-local execution",
+  "reservation": "8C1-QUAL-20261203-01",
+  "verifiedRepositoryHead": "d08fa72c28c826be5caf189adf9b20f8271c86f6",
+  "manifestRevision": "93d06245b93ca56cc6db8d7001a519b7eb83c7db",
+  "manifestPath": "docs/research/08a-upstream-validation/experiments/labs/community/inputs.json",
+  "manifestBlob": "fadae5c47624791de0ea7e012f730e42e99f3671",
+  "volume": "yarp-8a-2_state",
+  "records": [
+    {
+      "file": "dotnet-sdk-10.0.100-linux-x64.tar.gz",
+      "expected": "f78dbac30c9af2230d67ff5c224de3a5dbf63f8a78d1c206594dedb80e6909d2cc8a9d865d5105c72c2fd2aa266fc0c6c77dedac60408cbccf272b116bd11b07",
+      "observed": "f78dbac30c9af2230d67ff5c224de3a5dbf63f8a78d1c206594dedb80e6909d2cc8a9d865d5105c72c2fd2aa266fc0c6c77dedac60408cbccf272b116bd11b07",
+      "match": true
+    },
+    {
+      "file": "dotnet-sdk-12.0.100-alpha.1.26555.106-linux-x64.tar.gz",
+      "expected": "c5696e102ffc6dbb73c3c926b5daf36fc6fac8fe781a880414d8a98651dd5fd34d7717697279f268fb91ff6e626274d1ff5bb3b243de3c9852518a1b102a3c99",
+      "observed": "c5696e102ffc6dbb73c3c926b5daf36fc6fac8fe781a880414d8a98651dd5fd34d7717697279f268fb91ff6e626274d1ff5bb3b243de3c9852518a1b102a3c99",
+      "match": true
+    },
+    {
+      "file": "aspnetcore-runtime-10.0.15-linux-x64.tar.gz",
+      "expected": "704751c6d671b720935a18849e8f10cdb6938549e9cf25493050ebc838a95eb5cb1caa9936d2edae3b85c5975778ed926e9b736e3a2582d861411babba3229c3",
+      "observed": "704751c6d671b720935a18849e8f10cdb6938549e9cf25493050ebc838a95eb5cb1caa9936d2edae3b85c5975778ed926e9b736e3a2582d861411babba3229c3",
+      "match": true
+    }
+  ]
+}
