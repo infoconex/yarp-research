@@ -18,7 +18,7 @@ This is a living research plan for an independent, vendor-neutral and industry-i
 | 2 | Source code architecture and extension points | Understand the request pipeline, configuration model, implementation, tests and supported customization mechanisms. | Complete — owner accepted 2026-12-03 |
 | 3 | Open issues, pull requests and contribution opportunities | Investigate unresolved defects, proposed features and practical upstream contributions in depth. | Complete — owner accepted 2026-12-03 |
 | 4 | Existing YARP ecosystem and extensions | Identify existing libraries, tools, integrations and management solutions; assess compatibility, maintenance and gaps. | Complete — owner accepted 2026-12-03 |
-| 4A | GitHub Community Discussions Assessment | Systematic historical and current public discussion coverage, evidence-based community demand, decisions, engineering gaps and contribution opportunities. | Authorized — supplementary research; independent of 8C |
+| 4A | GitHub Community Discussions Assessment | Systematic historical and current public discussion coverage, evidence-based community demand, decisions, engineering gaps and contribution opportunities. | Complete — owner accepted, closed and integrated 2026-12-04 |
 | 5 | Management web interface opportunities | Assess whether a secure, extensible web interface would provide meaningful community value before committing to development. | Complete — owner accepted |
 | 6 | Native capabilities and engineering gaps | Determine what YARP supports natively, through configuration, through custom extensions or with external dependencies. | Complete — 6A–6C accepted and reconciled |
 | 7 | Enterprise reliability and deployment architectures | Evaluate scalable, secure, resilient deployment designs, including resource isolation, overload protection and geographic redundancy. | Complete — 7A–7B accepted and reconciled |
@@ -36,6 +36,7 @@ Reconciled against the individual owner acceptance records and closure commits o
 | 2 | [Source code architecture and extension points](research/02-source-code-architecture/README.md) | [860ede3](https://github.com/infoconex/yarp-research/commit/860ede3620db68487221723edb0b066632a65d65) |
 | 3 | [Open issues, pull requests and contribution opportunities](research/03-contribution-opportunities/README.md) | [13bd620](https://github.com/infoconex/yarp-research/commit/13bd620f9be3c1e50ec1027f38d7ec28549b37cb) |
 | 4 | [Existing YARP ecosystem and extensions](research/04-ecosystem-research/README.md) | [4228747](https://github.com/infoconex/yarp-research/commit/4228747866d21e018e7f20a396595ae4ccd3ffea) |
+| 4A | [GitHub Community Discussions Assessment](research/04a-community-discussions/README.md) | [39fda256](https://github.com/infoconex/yarp-research/commit/39fda256f78fb5d13093974f49a8edec139f19b8) |
 
 Historical pending-acceptance or unstarted wording in accepted activity documents describes the earlier preparation state, not current project status. No scope, execution sequence, experiment or implementation is approved by this reconciliation.
 
@@ -139,7 +140,7 @@ Survey existing libraries, tools, deployment integrations and management interfa
 
 ### Activity 4A — GitHub Community Discussions Assessment
 
-Owner approved 2026-12-04 Pacific: Activity 4A is a supplementary, independently executable documentary research assessment, authorized under existing autonomous research governance. No prerequisite experiment or lab reservation; no dependency on 8C and no change to its gates. Accepted Activities 1–7, 8A and 8B remain closed and unchanged. Formal 4A acceptance and central integration remain separate. Assess all accessible categories and states at https://github.com/dotnet/yarp/discussions with explicit inventory, pagination, reply coverage, source provenance, completeness limits, community engagement and technical verification. Reconcile findings with accepted research via proposed deltas only. [Execution specification](coordination/prompts/4a.md). Owned directory: `docs/research/04a-community-discussions/`. No implementation, experiments, upstream communication or automatic closure.
+Owner accepted and closed Activity 4A on 2026-12-04. [Accepted assessment 0a6ab2bceee019e0c5a738ab0bf34395f4f48351](https://github.com/infoconex/yarp-research/commit/0a6ab2bceee019e0c5a738ab0bf34395f4f48351), [formal closure 39fda256f78fb5d13093974f49a8edec139f19b8](research/04a-community-discussions/README.md). Complete API-visible corpus: 352 discussions, five categories, 530 comments, 780 nested replies and 352 narrative dispositions. [Integrated findings](coordination/consolidation.md#activity-4a--accepted-community-discussions-integration) reconcile 13 accepted predecessor assessments. Source-verified health/selection fallback, readiness and admission distinctions, configuration activation/drain observation, extension contracts, YARPad and historic route preview, HTTP/2 queuing and streaming diagnostics extend existing research without altering accepted conclusions. No new implementation, experiments, contribution submission or resource dependencies. Owned directory: `docs/research/04a-community-discussions/`.
 
 ### Activity 5 — Management web interface opportunities
 
@@ -163,7 +164,7 @@ Owner approval recorded 2026-12-03. See [coordination index](coordination/README
 
 | Workstream | Scope | Status |
 |---|---|---|
-| 4A | [GitHub Community Discussions Assessment](coordination/prompts/4a.md) | AUTHORIZED — independent research; formal acceptance pending |
+| 4A | [GitHub Community Discussions Assessment](coordination/prompts/4a.md) | CLOSED — owner accepted and integrated |
 | 5 | [Management interface feasibility](coordination/prompts/5.md) | CLOSED — owner accepted |
 | 6A | [Protocols, routing and streaming](coordination/prompts/6a.md) | CLOSED — owner accepted |
 | 6B | [Traffic management and admission](coordination/prompts/6b.md) | CLOSED — owner accepted |

@@ -4,9 +4,9 @@
 
 Owner approved 2026-12-04: [continuous improvement and correction](coordination-rules.md#continuous-improvement-and-correction) applies to all current, previously accepted and future activities. Correct and consolidate canonical research artifacts autonomously within assigned ownership and authorized scope, using Git history rather than redundant versions or routine correction registers. Preserve necessary original scientific evidence; material changes to accepted conclusions, scientific criteria or architectural decisions require owner review and renewed acceptance. The current policy supersedes earlier general routine-preservation instructions, not ownership, specific approvals, scientific specifications, security requirements or execution/resource gates. Read it before resuming any activity or starting a new one.
 
-## Supplementary Activity 4A — authorized 2026-12-04
+## Supplementary Activity 4A — closed and integrated 2026-12-04
 
-Owner approved 2026-12-04 Pacific: Activity 4A is a supplementary, independently executable documentary research assessment, authorized under existing autonomous research governance. No prerequisite experiment or lab reservation; no dependency on 8C and no change to its gates. Accepted Activities 1–7, 8A and 8B remain closed and unchanged. Formal 4A acceptance and central integration remain separate. [Standalone prompt](prompts/4a.md). Read accepted predecessors as evidence inputs (1–7, 8A, 8B); no new approval gate from them and no blocking edge to 8C. Owned directory: `docs/research/04a-community-discussions/`. Access/coverage must be established before final acceptance; findings are proposed integration deltas until owner accepted. No experimental resources or reservation required.
+Activity 4A is CLOSED — owner accepted and centrally integrated. Accepted [assessment 0a6ab2bceee019e0c5a738ab0bf34395f4f48351](https://github.com/infoconex/yarp-research/commit/0a6ab2bceee019e0c5a738ab0bf34395f4f48351); verified [closure 39fda256f78fb5d13093974f49a8edec139f19b8](../research/04a-community-discussions/README.md). All five API-visible categories, 352 discussions, 530 comments and 780 replies, 337 marked answers, 352/352 narrative dispositions. Reconciled with 13 accepted predecessor assessments; no verified contradiction or supersession of accepted findings. See [integrated findings](consolidation.md#activity-4a--accepted-community-discussions-integration). No experiment dependency, new execution authority or resource change.
 
 ## Current experimental readiness — 8C.1 fresh qualification grant; science held
 
@@ -41,7 +41,7 @@ Owner approved 2026-12-03: all recommended research plan refinements, repository
 
 | ID | Prompt | Wave | Prerequisite | Owned directory under docs/research |
 |---|---|---|---|---|
-| 4A | [GitHub Community Discussions Assessment](prompts/4a.md) | Independent | AUTHORIZED — research only; assessment not started; formal acceptance pending | `04a-community-discussions/` |
+| 4A | [GitHub Community Discussions Assessment](prompts/4a.md) | Independent | CLOSED — owner accepted and centrally integrated | `04a-community-discussions/` |
 | 5 | [Management interface feasibility](prompts/5.md) | 1 | CLOSED — owner accepted | `05-management-interface/` |
 | 6A | [Protocols, routing and streaming](prompts/6a.md) | 1 | CLOSED — owner accepted | `06a-protocols-routing-streaming/` |
 | 6B | [Traffic management and admission](prompts/6b.md) | 1 | CLOSED — owner accepted | `06b-traffic-management-admission/` |
