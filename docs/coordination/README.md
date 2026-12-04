@@ -1,8 +1,10 @@
 # Research coordination
 
-## Current 8A execution disposition — community foundation accepted
+## Current 8A execution disposition — 8A.1 closed
 
-[Formal acceptance and explicit sequential resumption](../research/08a-upstream-validation/experiments/labs/community/acceptance.md); accepted baseline 93d06245b93ca56cc6db8d7001a519b7eb83c7db. Foundation closed, both amendments/common delta accepted. 8A.1 OPEN and authorized to resume now; 8A.2 OPEN and authorized after 8A.1 releases local resources (no dependency on 8A.1 result). Package-specific implementation and exact restore/build/control qualification remain required; no experiments executed in coordination. Historical execution holds below are superseded only to this extent.
+Community foundation and both environment amendments accepted at 93d06245b93ca56cc6db8d7001a519b7eb83c7db; sequential resumption authorization 63c6f545d8452bf6e2088bcc0b4655a7420fdc6a. **8A.1 CLOSED — owner accepted** at [af939a7fa44de62f4723119f01159439b9a89c57](../research/08a-upstream-validation/experiments/passive-health/closure.md); accepted scientific assessment 09c70d9ba7cff4ef277bfcd615855ea14b126398. 90/90 repetitions completed, 54 case passes and 36 case failures (prospective correctness assertions, not runner failures), all 18 upstream baseline control results passed. #3083 reproduced on both pinned baselines; controlled stale-callback behavior demonstrated. See [scientific review](../research/08a-upstream-validation/experiments/passive-health/execution/20261204T022400710Z-14120431/review.md). Upstream comment draft deferred, not authorized for posting; no fix authorized.
+
+**8A.2 OPEN — already authorized to resume.** The 8A.1 closure records successful service stop and scoped Compose down, resources released, retained evidence/cache preserved. The documented sequential resource-release condition is met; verify live Docker engine has no running experiment containers and sufficient resources before using it. No additional resumption approval required. Actual 8A.2 package implementation, exact build/runner/control qualification and separate scientific results acceptance remain mandatory. No dependence on a successful scientific outcome from 8A.1. No experiments executed by coordination. Earlier hold records below are historical.
 
 
 Owner approved 2026-12-03: all recommended research plan refinements, repository structure, parallel execution strategy and autonomous research authorization. Separate explicit gates remain for experiments, implementation, architectural commitments, upstream submissions and formal acceptance. Launch each first-wave prompt to start its bounded work. Conditional prompts are not experimental authorization. No remaining activity has been executed by coordination.
@@ -24,8 +26,8 @@ Owner approved 2026-12-03: all recommended research plan refinements, repository
 | 7A | [Deployment foundations](prompts/7a.md) | 1 | A1–4 accepted; reconcile relevant 6A–6C accepted findings before final disposition; independent initial research | `07a-deployment-foundations/` |
 | 7B | [Enterprise reliability and geographic architecture](prompts/7b.md) | 1 | Independent initial research; final assessment requires accepted 5, 6A, 6B, 6C, 7A | `07b-enterprise-reliability/` |
 | 8A | [Upstream validation planning](prompts/8a.md) | 1 | A2–3 accepted; planning only; execution needs owner-approved specifications | `08a-upstream-validation/` |
-| 8A.1 | [Passive health validation execution](prompts/8a-1.md) | 2 | Accepted 8A specification for 8A.1 AND accepted shared foundation + applicable Docker amendment + explicit owner resumption | `08a-upstream-validation/experiments/passive-health/` |
-| 8A.2 | [Cluster reassignment validation execution](prompts/8a-2.md) | 2 | Accepted 8A specification for 8A.2 AND accepted shared foundation + applicable Docker amendment + explicit owner resumption | `08a-upstream-validation/experiments/cluster-reassignment/` |
+| 8A.1 | [Passive health validation execution](prompts/8a-1.md) | 2 | CLOSED; owner accepted, resource release recorded | `08a-upstream-validation/experiments/passive-health/` |
+| 8A.2 | [Cluster reassignment validation execution](prompts/8a-2.md) | 2 | Authorized; resource-release record verified; live engine check and package qualification required | `08a-upstream-validation/experiments/cluster-reassignment/` |
 | 8B | [Enterprise experiment design](prompts/8b.md) | 2 | Accepted 5, 6A–6C, 7A, 7B; independent upstream test outcomes optional unless directly required | `08b-experiment-design/` |
 | 8C.1 | [Streaming and classification experiments](prompts/8c-1.md) | 3 | Accepted 8B specification for 8C.1 AND explicit owner execution approval; verify relevant 6A closure | `08c-experiment-execution/streaming/` |
 | 8C.2 | [Admission and isolation experiments](prompts/8c-2.md) | 3 | Accepted 8B specification for 8C.2 AND explicit owner execution approval; verify relevant 6B/7A/7B closures | `08c-experiment-execution/admission/` |
@@ -33,7 +35,7 @@ Owner approved 2026-12-03: all recommended research plan refinements, repository
 
 Wave 2 includes independent 8A.1/8A.2 after their own approval and 8B after research acceptance; neither branch waits for the other unless a specific hypothesis requires it. Wave 3 is conditional. Parent activity completion requires coordination reconciliation of accepted child work. No automatic progression or assumed approval.
 
-## Shared Docker research lab — execution hold (2026-12-03)
+## Historical shared Docker research lab — execution hold (2026-12-03)
 
 Owner accepted and formally closed the validated [shared foundation](../research/08a-upstream-validation/experiments/labs/README.md). 8A.1 and 8A.2 are OPEN and SUSPENDED pending each experiment-specific Docker amendment acceptance and explicit owner resumption; foundation acceptance is complete. Original planning acceptance and execution authorization are preserved subject to these gates. Foundation local smoke passed; owner authorized amendment preparation only. No YARP-specific experiments. Historical preflight records are unchanged. See [acceptance checklist](../research/08a-upstream-validation/experiments/labs/acceptance.md).
 
