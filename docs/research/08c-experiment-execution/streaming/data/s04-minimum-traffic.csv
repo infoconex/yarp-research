@@ -1,0 +1,6 @@
+cell_group,direction_assumption,cells,requests_per_mode_lane_rep,payload_bytes_per_mode_lane_rep,three_proxy_modes_both_legs_both_lanes_three_reps_bytes,direct_one_leg_both_lanes_three_reps_bytes,total_bytes
+H1-C1,upload and download,10,10,745261568,26829416448,4471569408,31300985856
+H1-C4,one direction minimum,2,8,671088640,24159191040,4026531840,28185722880
+H2-C1,one direction minimum,2,2,204857600,7374873600,1229145600,8604019200
+H2-C4,one direction minimum,1,4,419430400,15099494400,2516582400,17616076800
+slow-sink-C1,upload minimum,1,1,104857600,3774873600,629145600,4404019200
