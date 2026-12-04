@@ -136,6 +136,13 @@ public static class RoleRuntime
             {
                 token.ThrowIfCancellationRequested();
                 if(metrics.IsCompleted){await metrics;throw new InvalidOperationException("Metrics ended");}
+                // Explicit release only after controller independently validates
+                // previous controls/evidence. No implicit advance.
+                var release=RoleSignals.WaitAsync(c.ControlDirectory,
+                    Signal(c,journal,"batch","batch-"+(index+1)),token);
+                if(await Task.WhenAny(release,metrics)==metrics)
+                {await metrics;throw new InvalidOperationException("Metrics ended before batch release");}
+                await release;
                 journal.Event("batch-start",bytes:batch.Length,detail:batch[0].Descriptor.Phase);
                 using var requestLifetime=CancellationTokenSource.CreateLinkedTokenSource(token);
                 Task? abortWatcher=null;
@@ -169,9 +176,7 @@ public static class RoleRuntime
                     try{await abortWatcher;}catch(OperationCanceledException) when(requestLifetime.IsCancellationRequested){}
                 WriteNew(Path.Combine(c.EvidenceDirectory,"batch-"+(++index)+".json"),observed);
                 journal.Event("batch-end",bytes:batch.Length,detail:batch[0].Descriptor.Phase);
-                // Controller must validate pre/post controls and safety assertions
-                // before releasing next batch; this source loop does not yet
-                // implement the inter-batch release barrier. Do not enable.
+                // No next batch without a fresh boot-bound release signal.
             }
             if(counters.Active!=0)throw new InvalidOperationException("Generator active request leak");
             journal.Event("role-complete",bytes:counters.Peak);

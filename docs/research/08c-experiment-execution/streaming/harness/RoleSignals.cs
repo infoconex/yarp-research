@@ -19,8 +19,8 @@ public static class RoleSignals
     }
     public static string FileName(RoleSignal expected)
     {
-        if(expected.Action is not ("start" or "stop" or "abort") ||
-            (expected.Action=="abort")!=(expected.Correlation is not null))
+        if(expected.Action is not ("start" or "stop" or "abort" or "batch") ||
+            (expected.Action is "abort" or "batch")!=(expected.Correlation is not null))
             throw new InvalidDataException("Invalid control action");
         return string.Join(".",new[]{Label(expected.Run),Label(expected.Trial),
             Label(expected.Role),Label(expected.Boot),Label(expected.Action),
