@@ -54,3 +54,7 @@ CR05–06 native health output and asynchronous availability evidence, real hand
 ## First scientific execution
 
 [Review](execution/20261204T041050244Z-7d49ae33/review.md) records 52 completed traces; native MTP failure exit2 was incorrectly treated as infrastructure mismatch by the Python wrapper, stopping stages1–4. Independent review reconciles exactly four rows, retains 52 original repetitions, and prepares only the 80 NOT RUN slots with the original immutable C# harness. Python exit-code correction and sealed-resume path require runtime verification; one bounded infrastructure continuation. Prior sealed evidence copied unchanged and cumulative request/time budgets enforced. No product changes, no upstream action, no formal acceptance.
+
+## Completed scientific assessment
+
+[Continuation and combined final review](execution/20261204T042136569Z-5dc92506/review.md): 80/80 outstanding slots completed; total 132/132, 54 PASS and 78 FAIL, 24,834 assertion rows, zero inconclusive, no stage stops; all 44 groups repeat identical failure-label signatures across three repetitions. Correction and one-use continuation worked; no new C# scientific assertions or product source changes. Original run and historical blocked evidence retained. No further execution authorized by this record. Await owner acceptance; do not initiate fixes or upstream submissions.
