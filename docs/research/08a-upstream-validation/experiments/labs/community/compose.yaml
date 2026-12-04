@@ -1,0 +1,33 @@
+x-lab: &lab
+  image: yarp-research-community-base:local
+  platform: linux/amd64
+  user: "10001:10001"
+  cpus: 2.0
+  mem_limit: 4g
+  memswap_limit: 4g
+  pids_limit: 256
+  init: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: "no"
+  volumes:
+    - state:/state
+    - evidence:/evidence
+  environment:
+    LAB_MODE: infrastructure-only
+services:
+  prepare:
+    <<: *lab
+    build:
+      context: .
+    command: ["prepare"]
+  runner:
+    <<: *lab
+    pull_policy: never
+    network_mode: none
+    command: ["runner"]
+    profiles: ["offline"]
+volumes:
+  state:
+  evidence:
+
