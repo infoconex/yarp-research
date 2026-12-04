@@ -1,0 +1,85 @@
+{
+  "source": "Owner-supplied PowerShell output; not independently observed",
+  "schedule": {
+    "status": "STATIC_SCHEDULE_VALID",
+    "cells": 153,
+    "trials": 2028,
+    "scienceRequests": 7632,
+    "scienceReservedBytes": 232926801408,
+    "qualificationPlannedRequests": 116,
+    "qualificationPlannedBytes": 11345428480,
+    "qualificationCapRequests": 256,
+    "qualificationCapBytes": 17179869184,
+    "packageCapRequests": 9000,
+    "packageCapBytes": 279172874240,
+    "wallCapMinutes": 630,
+    "scientificExecutionAuthorized": false
+  },
+  "inventory": {
+    "status": "INVENTORY_ONLY_REVIEW_REQUIRED",
+    "reservationId": "8C1-QUAL-20261203-01",
+    "grantRevision": "a8e5f0c7527a20ed650e75363e39d12738cffe29",
+    "sourceRevision": "72df7f4e099f3fe40bbe289122a4a8fb0a3eb102",
+    "utc": "2026-12-04T05:42:18.0871707+00:00",
+    "hostLogicalProcessors": 12,
+    "hostVisiblePhysicalBytes": 16853491712,
+    "hostFreePhysicalBytes": 4760858624,
+    "engineOS": "linux",
+    "engineArchitecture": "x86_64",
+    "engineCpu": 8,
+    "engineRamBytes": 8168050688,
+    "cgroupVersion": "2",
+    "cgroupDriver": "cgroupfs",
+    "kernelVersion": "6.18.58.1-microsoft-standard-WSL2",
+    "dockerServerVersion": "29.9.3",
+    "composeVersion": "5.7.1",
+    "runningContainers": 0,
+    "composeProjectCount": 1,
+    "retainedVolumeCount": 11,
+    "backingDriveOwnerConfirmed": true,
+    "backingFreeBytes": 587650142208,
+    "hostPressureSamples": [
+      {
+        "utc": "2026-12-04T05:42:12.8190977+00:00",
+        "availableBytes": 4728061952,
+        "committedBytes": 15759343616,
+        "commitLimitBytes": 46918262784,
+        "pagesInputPerSec": 0,
+        "pagesOutputPerSec": 0
+      },
+      {
+        "utc": "2026-12-04T05:42:14.1189923+00:00",
+        "availableBytes": 4728365056,
+        "committedBytes": 15758192640,
+        "commitLimitBytes": 46918262784,
+        "pagesInputPerSec": 26,
+        "pagesOutputPerSec": 0
+      },
+      {
+        "utc": "2026-12-04T05:42:15.4004481+00:00",
+        "availableBytes": 4620099584,
+        "committedBytes": 15874105344,
+        "commitLimitBytes": 46918262784,
+        "pagesInputPerSec": 9962,
+        "pagesOutputPerSec": 0
+      },
+      {
+        "utc": "2026-12-04T05:42:16.6964678+00:00",
+        "availableBytes": 4690870272,
+        "committedBytes": 15762640896,
+        "commitLimitBytes": 46918262784,
+        "pagesInputPerSec": 63,
+        "pagesOutputPerSec": 0
+      },
+      {
+        "utc": "2026-12-04T05:42:17.9961966+00:00",
+        "availableBytes": 4709298176,
+        "committedBytes": 15744053248,
+        "commitLimitBytes": 46918262784,
+        "pagesInputPerSec": 263,
+        "pagesOutputPerSec": 0
+      }
+    ],
+    "note": "Nominal checks only; backing location, cache integrity, engine storage, reserve rationale and live resource enforcement need review. No container launched."
+  }
+}
