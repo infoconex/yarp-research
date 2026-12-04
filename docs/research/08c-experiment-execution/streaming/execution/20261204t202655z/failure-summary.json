@@ -1,0 +1,43 @@
+{
+  "run": "20261204t202655z",
+  "phase": "Prepare",
+  "reservation": "8C1-QUAL-20261204-02",
+  "grant_revision": "c4678baaa37e82a6c4ea8893a9dea7c5ca7fe12a",
+  "implementation_revision": "01af8e7c72635326605b73d7744bf556cbb42002",
+  "preflight_sha256": "a67843070528d2474d47e73827180ac16ab4a10757839af782fffc9fce55272e",
+  "uploaded_diagnostics_sha256": "ac47176fb496e1c609ecc193532a220873739553f2ebc649cbbf279f8e0ddcec",
+  "status": "INCONCLUSIVE",
+  "reason": "Role failed: prepare",
+  "error": "QUALIFICATION_ENTRY_FAILED RuntimeError: preparation command failed: host-build.log",
+  "wall_seconds": 278.9211778,
+  "container": {
+    "start": "2026-12-04T20:33:43.328699439Z",
+    "finish": "2026-12-04T20:34:20.886199956Z",
+    "exit_code": 1,
+    "oom_killed": false
+  },
+  "bootstrap": {
+    "completed": true,
+    "manifest_list_sha256": "da2a2dd758f3ad4da9b1d5c733d449b00cd581689cc55d0e62dbce55bf7234bd"
+  },
+  "host_samples": {
+    "count": 168,
+    "min_available_bytes": 3661709312,
+    "max_available_bytes": 5868228608,
+    "min_cpu_percent": 0,
+    "max_cpu_percent": 45,
+    "max_processor_queue": 2,
+    "nonzero_page_output_samples": 1,
+    "max_pages_output_per_sec": 122,
+    "min_backing_free_bytes": 587263664128,
+    "max_other_running": 0
+  },
+  "cleanup": {
+    "owned_running": 0,
+    "remaining_owned_containers": 0,
+    "volumes_removed": false,
+    "retained_owned_volumes": 3
+  },
+  "qualification": "NOT RUN",
+  "science": "NOT RUN / NOT AUTHORIZED"
+}
