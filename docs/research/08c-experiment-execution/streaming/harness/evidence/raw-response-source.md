@@ -1,0 +1,5 @@
+# Bounded raw response observation
+
+Source-only change; no raw request executed. Raw H1 now requires connection EOF or explicit socket reset after observed status; bounded discard of response bytes. Raw H2 advertises header table size zero and requires peer SETTINGS acknowledgement; handles bounded HEADERS/CONTINUATION, static HPACK indexed and literal status, Huffman decoding, RST_STREAM, error GOAWAY and END_STREAM. A generic exception or observation exhaustion is not treated as a reset. No response payload or arbitrary header values logged.
+
+Numerical Huffman table source: [dotnet/runtime v10.0.15 Huffman.cs](https://github.com/dotnet/runtime/blob/v10.0.15/src/libraries/Common/src/System/Net/Http/aspnetcore/Http2/Hpack/Huffman.cs), MIT, blob 980bfbc35799955631e9ae3175449431276739dd; [RFC 7541](https://www.rfc-editor.org/rfc/rfc7541) Appendix A/B. No dynamic table or general HTTP client added. Exact wire parsing and Kestrel rejection attribution remain subject to review and qualification. This is a bounded synthetic lab observer, not a production HTTP parser.

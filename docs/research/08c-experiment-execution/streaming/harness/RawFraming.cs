@@ -9,7 +9,9 @@ namespace StreamingLab;
 
 public sealed record RawFrameObservation(byte Type, byte Flags, int Stream, int Length, uint? ErrorCode);
 public sealed record RawFramingResult(int? Http1Status, string? Alpn,
-    IReadOnlyList<RawFrameObservation> Frames, string? Error, bool EndObserved);
+    IReadOnlyList<RawFrameObservation> Frames, string? Error, bool EndObserved,
+    string Correlation, string Attempt, int? Http2Status, string Terminal,
+    long ObservedResponseBytes);
 
 // Four fixed malformed framing fixtures only, sent to the isolated lab proxy.
 // No arbitrary host/port, no general raw packet API, no payload logging.
@@ -34,7 +36,8 @@ public static class RawFraming
                 throw new InvalidDataException("Invalid raw fixture correlation");
         var frames = new List<RawFrameObservation>();
         string? alpn = null;
-        int? status = null;
+        int? status = null, h2Status=null;
+        long receivedBytes=0;
         try
         {
             using var tcp = new TcpClient();
@@ -57,7 +60,17 @@ public static class RawFraming
                 await network.FlushAsync(token);
                 journal.Event("raw-offered", correlation, attempt, 1024, cellId);
                 status = await ReadStatusAsync(network, token);
-                return new(status, null, frames, null, true);
+                // Connection: close was requested. Require actual EOF, not just
+                // a status line; bound all response bytes and never retain payload.
+                byte[] discard=new byte[4096];
+                int n;
+                while((n=await network.ReadAsync(discard.AsMemory(),token))!=0)
+                {
+                    receivedBytes+=n;
+                    if(receivedBytes>MaxObserved)throw new InvalidDataException("Raw H1 response bound");
+                }
+                journal.Event("raw-terminal",correlation,attempt,receivedBytes,"h1-eof");
+                return new(status,null,frames,null,true,correlation,attempt,null,"h1-eof",receivedBytes);
             }
             if (root is null) throw new InvalidDataException("Pinned synthetic CA required");
             using var tls = new SslStream(network, leaveInnerStreamOpen: false);
@@ -78,7 +91,9 @@ public static class RawFraming
                 throw new InvalidDataException("Exact H2 ALPN required");
             alpn = "h2";
             await tls.WriteAsync("PRI * HTTP/2.0\r\n\r\nSM\r\n\r\n"u8.ToArray(), token);
-            await FrameAsync(tls, 4, 0, 0, Array.Empty<byte>(), token);
+            // RFC 7541 dynamic table disabled for this bounded response observer.
+            // This changes header compression, not the registered framing fault.
+            await FrameAsync(tls,4,0,0,new byte[]{0,1,0,0,0,0},token);
             // HPACK static indexed pseudo-headers plus literal without indexing,
             // no Huffman/dynamic table dependency. Valid SOAP body, inconsistent length.
             var fields = new List<byte> { 0x83, 0x87 }; // POST, https
@@ -95,6 +110,8 @@ public static class RawFraming
             await FrameAsync(tls, 0, 1, 1, validSoapBody, token); // END_STREAM
             journal.Event("raw-offered", correlation, attempt, 1024, cellId);
             int seen = 0;
+            bool settingsAck=false, continuation=false, endHeadersStream=false;
+            using var headerBlock=new MemoryStream(8192);
             while (seen < MaxObserved && frames.Count < 64)
             {
                 byte[] header = new byte[9];
@@ -106,7 +123,7 @@ public static class RawFraming
                 int stream = BinaryPrimitives.ReadInt32BigEndian(header.AsSpan(5)) & int.MaxValue;
                 byte[] body = new byte[length];
                 await tls.ReadExactlyAsync(body.AsMemory(), token);
-                seen += 9 + length;
+                seen += 9 + length;receivedBytes=seen;
                 uint? error = type switch
                 {
                     3 when length == 4 => BinaryPrimitives.ReadUInt32BigEndian(body),
@@ -114,19 +131,73 @@ public static class RawFraming
                     _ => null
                 };
                 frames.Add(new(type, flags, stream, length, error));
-                if (type == 4 && (flags & 1) == 0 && stream == 0)
-                    await FrameAsync(tls, 4, 1, 0, Array.Empty<byte>(), token);
+                if(type==4 && stream==0)
+                {
+                    if((flags&1)!=0)
+                    {
+                        if(length!=0)throw new InvalidDataException("Invalid SETTINGS ACK");
+                        settingsAck=true;
+                    }
+                    else await FrameAsync(tls,4,1,0,Array.Empty<byte>(),token);
+                }
                 if (type == 6 && (flags & 1) == 0 && stream == 0 && length == 8)
                     await FrameAsync(tls, 6, 1, 0, body, token);
-                if (type == 7 || stream == 1 && (type == 3 || (type is 0 or 1) && (flags & 1) != 0))
-                    return new(null, alpn, frames, null, true);
+                if(continuation && (type!=9 || stream!=1))
+                    throw new InvalidDataException("Interrupted header block");
+                if(stream==1 && type is 1 or 9)
+                {
+                    if(type==1)
+                    {
+                        if(continuation||!settingsAck)throw new InvalidDataException("Header compression state unconfirmed");
+                        headerBlock.SetLength(0);
+                        endHeadersStream=(flags&1)!=0;
+                        int start=(flags&8)!=0?1:0;
+                        int padding=(flags&8)!=0?(length>0?body[0]:throw new InvalidDataException("Invalid padding")):0;
+                        if((flags&32)!=0)start+=5;
+                        if(start+padding>length)throw new InvalidDataException("Invalid HEADERS length");
+                        headerBlock.Write(body,start,length-start-padding);
+                    }
+                    else
+                    {
+                        if(!continuation)throw new InvalidDataException("Unexpected CONTINUATION");
+                        headerBlock.Write(body);
+                    }
+                    if(headerBlock.Length>8192)throw new InvalidDataException("HPACK header bound");
+                    continuation=(flags&4)==0;
+                    if(!continuation)
+                    {
+                        int? decoded=HpackStatus.Decode(headerBlock.ToArray());
+                        if(decoded is int value)
+                        {
+                            if(h2Status is >=200)throw new InvalidDataException("Duplicate final status");
+                            h2Status=value;
+                        }
+                        if(endHeadersStream)
+                        {
+                            journal.Event("raw-terminal",correlation,attempt,receivedBytes,"h2-end-stream");
+                            return new(null,alpn,frames,null,true,correlation,attempt,h2Status,"h2-end-stream",receivedBytes);
+                        }
+                    }
+                }
+                string? terminal=stream==1&&type==3&&length==4?"h2-reset":
+                    stream==1&&type==0&&(flags&1)!=0?"h2-end-stream":
+                    type==7&&stream==0&&length>=8&&error!=0?"h2-goaway-error":null;
+                if(terminal is not null)
+                {
+                    journal.Event("raw-terminal",correlation,attempt,receivedBytes,terminal);
+                    return new(null,alpn,frames,null,true,correlation,attempt,h2Status,terminal,receivedBytes);
+                }
             }
-            return new(null, alpn, frames, "ObservationBound", false);
+            return new(null,alpn,frames,"ObservationBound",false,correlation,attempt,h2Status,"bound",receivedBytes);
         }
-        catch (Exception ex) when (ex is IOException or SocketException or AuthenticationException or OperationCanceledException)
+        catch (Exception ex) when (ex is IOException or SocketException or AuthenticationException or OperationCanceledException or InvalidDataException)
         {
             journal.Event("raw-error", correlation, attempt, detail: ex.GetType().Name);
-            return new(status, alpn, frames, ex.GetType().Name, false);
+            var socket=ex as SocketException ?? ex.InnerException as SocketException;
+            bool reset=socket?.SocketErrorCode is SocketError.ConnectionReset or SocketError.ConnectionAborted;
+            if(reset)journal.Event("raw-terminal",correlation,attempt,receivedBytes,"connection-reset");
+            return new(status,alpn,frames,ex.GetType().Name,reset,correlation,attempt,h2Status,
+                reset?"connection-reset":"unconfirmed",receivedBytes);
         }
     }
 
