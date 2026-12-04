@@ -161,7 +161,8 @@ public static class RequestPlans
                 request.RequestBytes,"A");
         }
         return new(trial.Mode,TransportProfile.Parse(trial.Transport),
-            trial.Group=="S05"?Bounds.IdleTimeout:TimeSpan.FromSeconds(100),
+            trial.Group=="S05" || (trial.Group=="Q00" && trial.CellId=="long-progress")
+                ?Bounds.IdleTimeout:TimeSpan.FromSeconds(100),
             trial.Mode=="prefix" && total is int seconds?TimeSpan.FromSeconds(seconds):null,
             locked?.LockedFeature,locked?.Correlation,hooks,replay,ReceiverSplits(trial));
     }

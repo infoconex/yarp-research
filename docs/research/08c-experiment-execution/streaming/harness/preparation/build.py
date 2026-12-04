@@ -118,8 +118,21 @@ def build_lane(root, lane, archives, budget, prior=None):
     graph=inp.graph_records(work,cache,packages,budget)
     graph["packages"]=packages
     if prior is not None: inp.assert_same_lock(prior["graph"],graph)
-    # Preserve the actual runtime config; no post-build mutation concealing drift.
-    runtimeconfig=verify_runtimeconfig(output/"StreamingLab.runtimeconfig.json")
+    # Same explicit harness-only runtimeconfig procedure as accepted 8A.2.
+    # Preserve generated and effective configs. Never modify product source/DLL.
+    configpath=output/"StreamingLab.runtimeconfig.json"
+    generated=json.loads(configpath.read_text())
+    inp.write_json(logs/"generated.runtimeconfig.json",generated)
+    opts=generated["runtimeOptions"]
+    inp.require(opts.get("tfm")=="net10.0" and "includedFrameworks" not in opts,
+                "generated harness runtime target differs")
+    opts.pop("framework",None)
+    opts["frameworks"]=[{"name":n,"version":"10.0.15"} for n in
+                        ("Microsoft.NETCore.App","Microsoft.AspNetCore.App")]
+    opts["rollForward"]="Disable"
+    inp.write_json(logs/"effective.runtimeconfig.json",generated)
+    configpath.write_text(json.dumps(generated,indent=2,sort_keys=True)+"\n")
+    runtimeconfig=verify_runtimeconfig(configpath)
     identity={"lane":lane,"workspace":str(work),"installed":installed,"graph":graph,
               "harness_sha256":inp.digest(harness),"product_sha256":inp.digest(actual_product),
               "runtimeconfig_sha256":runtimeconfig,

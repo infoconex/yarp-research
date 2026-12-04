@@ -81,6 +81,8 @@ public static class RoleRuntime
         {
             await app.StartAsync(token);
             journal.Event("role-ready",detail:c.Trial.Trial);
+            await RoleSignals.WaitAsync(c.ControlDirectory,Signal(c,journal,"clock"),token);
+            journal.Event("clock-echo",detail:c.Trial.Trial);
             var stop=RoleSignals.WaitAsync(c.ControlDirectory,Signal(c,journal,"stop"),token);
             if(await Task.WhenAny(stop,metrics)==metrics)
             {
@@ -128,6 +130,8 @@ public static class RoleRuntime
         try
         {
             journal.Event("role-ready",detail:c.Trial.Trial);
+            await RoleSignals.WaitAsync(c.ControlDirectory,Signal(c,journal,"clock"),token);
+            journal.Event("clock-echo",detail:c.Trial.Trial);
             var start=RoleSignals.WaitAsync(c.ControlDirectory,Signal(c,journal,"start"),token);
             if(await Task.WhenAny(start,metrics)==metrics){await metrics;throw new InvalidOperationException("Metrics ended");}
             await start;

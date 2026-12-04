@@ -23,7 +23,7 @@ public static class Program
         return Convert.ToHexString(SHA256.HashData(stream)).ToLowerInvariant();
     }
 
-    private static T Read<T>(string path)
+    private static T Read<T>(string path) where T : class
     {
         var info=new FileInfo(path);
         if(!info.Exists||info.LinkTarget is not null||info.Length is <2 or >1048576)
@@ -37,12 +37,17 @@ public static class Program
     {
         try
         {
-            if(args.Length!=1||args[0]!="qualification-role")
+            if(args.Length!=1||args[0] is not ("qualification-role" or "qualification-tls"))
                 throw new InvalidDataException("Qualification-only entry required");
             string role=Environment.GetEnvironmentVariable("LAB_ROLE")??"";
-            if(role is not ("generator" or "proxy" or "sink-a" or "sink-b"))
+            bool tlsStage=args[0]=="qualification-tls";
+            if(tlsStage?role!="collector":role is not ("generator" or "proxy" or "sink-a" or "sink-b"))
                 throw new InvalidDataException("Unknown role");
-            var launch=Read<Launch>("/control/"+role+".launch.json");
+            string trialName=Environment.GetEnvironmentVariable("LAB_TRIAL")??"";
+            if(!System.Text.RegularExpressions.Regex.IsMatch(trialName,@"\A[A-Za-z0-9_-]{1,80}\z"))
+                throw new InvalidDataException("Invalid trial label");
+            string control="/control/"+trialName;
+            var launch=Read<Launch>(control+"/"+role+".launch.json");
             if(launch.Role!=role||launch.Reservation=="8C1-QUAL-20261203-01"||
                 !launch.Reservation.StartsWith("8C1-QUAL-",StringComparison.Ordinal)||
                 launch.DeadlineSeconds is <1 or >900||
@@ -68,20 +73,47 @@ public static class Program
                     d.GetProperty("reservation").GetString()!=launch.Reservation)
                     throw new InvalidDataException("Unconsumed/wrong qualification marker");
             }
-            const string trialPath="/control/trial.json";
+            string trialPath=control+"/trial.json";
             if(Hash(trialPath)!=launch.TrialSha256)
                 throw new InvalidDataException("Trial binding mismatch");
             using var input=File.OpenRead(trialPath);
             var trial=TrialDescriptor.Read(input,qualificationOnly:true);
+            if(trial.Trial!=trialName) throw new InvalidDataException("Trial name mismatch");
+            using(var catalog=JsonDocument.Parse(File.ReadAllBytes(
+                "/opt/streaming/harness/qualification-trials.json")))
+            using(var actual=JsonDocument.Parse(File.ReadAllBytes(trialPath)))
+            {
+                var expected=catalog.RootElement.GetProperty("trials").EnumerateArray()
+                    .Single(x=>x.GetProperty("trial").GetString()==trialName);
+                if(!JsonElement.DeepEquals(expected,actual.RootElement))
+                    throw new InvalidDataException("Qualification trial differs from frozen plan");
+            }
+            if(tlsStage)
+            {
+                RoleMetrics.Verify(launch.Limits);
+                if(TransportProfile.Parse(trial.Transport).Tls)
+                {
+                    using var material=TlsMaterial.Create(DateTimeOffset.UtcNow);
+                    material.WriteRoot(control+"/root.cer");
+                    foreach(string target in new[]{"proxy","sink-a","sink-b"})
+                    {
+                        if(!trial.Roles.Contains(target,StringComparer.Ordinal))continue;
+                        string folder="/tls/"+target+"/"+trialName;
+                        Directory.CreateDirectory(folder);
+                        material.WriteLeaf(target,folder+"/leaf.pfx");
+                    }
+                }
+                return 0;
+            }
             using var fixturesFile=File.OpenRead("/opt/streaming/harness/fixtures/s02.json");
             var fixtures=FixtureRecipes.Load(fixturesFile);
             bool tls=TransportProfile.Parse(trial.Transport).Tls;
-            using var root=tls?X509CertificateLoader.LoadCertificateFromFile("/control/root.cer"):null;
+            using var root=tls?X509CertificateLoader.LoadCertificateFromFile(control+"/root.cer"):null;
             using var leaf=tls&&role!="generator"?X509CertificateLoader.LoadPkcs12FromFile(
-                "/tls/leaf.pfx",string.Empty,X509KeyStorageFlags.EphemeralKeySet):null;
+                "/tls/"+trialName+"/leaf.pfx",string.Empty,X509KeyStorageFlags.EphemeralKeySet):null;
             using var lifetime=new CancellationTokenSource(TimeSpan.FromSeconds(launch.DeadlineSeconds));
-            var context=new RoleContext(launch.Run,role,trial,launch.Identity,"/control",
-                "/evidence",launch.Limits,leaf,root,launch.JournalLimit);
+            var context=new RoleContext(launch.Run,role,trial,launch.Identity,control,
+                "/evidence/"+trialName,launch.Limits,leaf,root,launch.JournalLimit);
             if(role=="generator")await RoleRuntime.GeneratorAsync(context,fixtures,lifetime.Token);
             else await RoleRuntime.ServerAsync(context,fixtures,lifetime.Token);
             return 0;

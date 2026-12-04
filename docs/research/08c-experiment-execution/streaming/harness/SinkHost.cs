@@ -59,6 +59,14 @@ public static class SinkHost
                 await next(context);
             });
         var ledger = new CommitLedger(journal);
+        // Internal sentinel for external-DTD negative controls. No resolver
+        // call is permitted; a hit is an actual safety violation, not a 2xx.
+        app.MapGet("/resolver-sentinel", (HttpContext context) =>
+        {
+            journal.Event("resolver-sentinel-hit",detail:target);
+            context.Response.StatusCode=410;
+            return Task.CompletedTask;
+        });
         app.MapPost("/" + target.ToLowerInvariant() + "/ingress", async (HttpContext context) =>
         {
             SyntheticIdentity id;

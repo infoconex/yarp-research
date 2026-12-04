@@ -128,7 +128,7 @@ class Collector:
         boot=self.readers[role].boot
         fields=[self.run,label(self.trial["trial"]),label(role),label(boot),label(action),
                 "global" if correlation is None else label(correlation)]
-        require(action in ("start","stop","abort","batch") and
+        require(action in ("start","stop","abort","batch","clock") and
                 ((action in ("abort","batch"))==(correlation is not None)),"wrong role signal")
         write_signal(self.control,".".join(fields)+".json",
                      {"Run":self.run,"Trial":self.trial["trial"],"Role":role,"Boot":boot,
