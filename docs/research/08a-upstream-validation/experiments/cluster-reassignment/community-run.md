@@ -1,6 +1,6 @@
 # Activity 8A.2 — qualification-only community package
 
-**Candidate, not executed.** Scientific harness is under implementation; all eleven unit and eleven functional case method candidates are present but not dispatched. No execute mode; attempting it is rejected. This stage establishes exact product builds, framework binding, package graph and named native controls only. It does not validate a reassignment hypothesis. Authority: [accepted community contract and sequential resumption](../labs/community/acceptance.md); [8A.1 closure](../passive-health/closure.md). See [resumption review](resumption-qualification.md).
+**Qualification-only candidate; prior functional build succeeded but dependency provenance blocked runner.** Scientific harness is under implementation; all eleven unit and eleven functional case method candidates are present but not dispatched. No execute mode; attempting it is rejected. This stage establishes exact product builds, framework binding, package graph and named native controls only. It does not validate a reassignment hypothesis. Authority: [accepted community contract and sequential resumption](../labs/community/acceptance.md); [8A.1 closure](../passive-health/closure.md). See [resumption review](resumption-qualification.md).
 
 ## Local Windows Docker Desktop
 
@@ -16,7 +16,7 @@ Confirm no experiment is running (wrapper conservatively requires no running con
 
     .\run.ps1 -BackingDrive D -ReuseFoundationCache
 
-This is a qualification-only invocation. The optional seed now defaults to retained yarp-8a-1_state and is read-only; only five archive files are copied and independently rehashed. If the seed is missing, stop the optional invocation and use the no-flag fresh acquisition path; no mutable workspace sharing. Other accepted seed volume may be selected using CR_CACHE_VOLUME. Do not rerun failed qualification without reviewing evidence and the one-infrastructure-retry rule.
+This is a qualification-only invocation. The optional seed now defaults to retained yarp-8a-1_state and is read-only; only five archive files are copied and independently rehashed. If the seed is missing, stop the optional invocation and use the no-flag fresh acquisition path; no mutable workspace sharing. Other accepted seed volume may be selected using CR_CACHE_VOLUME. The [reviewed blocked run](qualification/functional-blocked-20261204T034003889Z-dd84ca5b.md) permits one bounded retry with exact original package provenance reacquisition. Do not delete the retained graph lock. If this retry fails, stop and return evidence; further retries require review and separate authorization.
 
     .\run.ps1 -BackingDrive D
 

@@ -178,6 +178,28 @@ def verify_git(source, ref, allowed, log):
     require(revision==ref,"source revision changed")
     with log.open("a") as f: f.write("VERIFIED GIT "+revision+"\n"+p.stdout)
 
+def seed_original_objectmodel(lane, work, spec, env, out, upstream_config):
+    """Acquire the previously qualified archive from its original source, without editing upstream."""
+    rel="microsoft.testplatform.objectmodel/18.0.1/microsoft.testplatform.objectmodel.18.0.1.nupkg"
+    expected={"archive_sha512":"qZKcsS5mN7GMwtpd+tRfAt4Dmg8yVbtWkm9iGfqY2GNOG2qW95NH6zf/FrTLXTiS7rB7zqihWGEcSspOaSK8TQ==","content_sha512":"qT/mwMcLF9BieRkzOBPL2qCopl8hQu6A1P7JWAoj/FMu5i9vds/7cjbJ/LLtaiwWevWLAeD5v5wjQJ/l6jvhWQ==","source":"https://pkgs.dev.azure.com/dnceng/public/_packaging/dotnet-public/nuget/v3/index.json","signature_entry_present":True,"metadata_sha256":"4b1268a794f5108e598cde3ea82f5294258926a008421e7260e9e53280ccb266"}
+    source=expected["source"]
+    require(source in source_urls(upstream_config),"qualified package source not in pinned upstream config")
+    if QUALIFIED.exists():
+        require(read_json(QUALIFIED)["M-unit"][rel]==expected,"retained qualified record differs from reviewed original")
+    seed=work/"provenance-seed"; seed.mkdir()
+    write(seed/"global.json",{"sdk":{"version":spec["sdk"],"rollForward":"disable","allowPrerelease":True}})
+    config=seed/"NuGet.config"
+    config.write_text('<?xml version="1.0"?><configuration><packageSources><clear/><add key="dotnet-public" value="'+source+'"/></packageSources></configuration>\n')
+    project=seed/"seed.csproj"
+    project.write_text('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>'+spec["tfm"]+'</TargetFramework><NuGetAudit>false</NuGetAudit></PropertyGroup><ItemGroup><PackageDownload Include="Microsoft.TestPlatform.ObjectModel" Version="[18.0.1]" /></ItemGroup></Project>\n')
+    # A separate exact PackageDownload avoids transitive restore changes to the real project.
+    # Real NuGet creates its sidecar and metadata; do not fabricate either.
+    call([dotnet(lane),"restore",project,"--configfile",config,"--disable-parallel","--verbosity","normal"],
+         out/"provenance-seed.log",env,seed)
+    actual=package_record(work/"packages"/rel,[source])
+    write(out/"provenance-seed.json",{"package":rel,"expected":expected,"actual":actual})
+    require(actual==expected,"original qualified package bytes or provenance unavailable; stop without rebaselining")
+
 def prepare_lane(lane, run, prior):
     spec=LOCK["lanes"][lane]; work=PRODUCT/lane; work.mkdir()
     env=env_for(lane,work); tfm=spec["tfm"]; sdk=dotnet(lane)
@@ -220,6 +242,7 @@ def prepare_lane(lane, run, prior):
     call([sdk,"--version"],versionlog,env,cwd)
     require(spec["sdk"] in versionlog.read_text().splitlines(),"wrong actual SDK")
     call([sdk,"--info"],out/"sdk-info.log",env,cwd)
+    if lane=="M-unit": seed_original_objectmodel(lane,work,spec,env,out,config)
     call([sdk,"restore",project,"--configfile",config,"--disable-parallel","--verbosity","normal",*props],log,env,cwd)
     call([sdk,"build",project,"--no-restore","--configuration","Release","--framework",tfm,"-m:1",*props],log,env,cwd)
     packages=graph(work,source,run,lane,config)
