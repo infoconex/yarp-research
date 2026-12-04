@@ -26,3 +26,7 @@ Known limitations and review work: candidate C# not compiled; inspect analyzers,
 ## Additional unit candidate work
 
 CR05–06 use a forwarding adapter that captures and awaits the actual internal SetPassiveAsync task; the native transport policy still makes the decision, the real updater and availability policy perform the state change, and the clock uses ordinary eligible callback delivery only. No stale callback seam is exercised. CR12 uses actual native transform provider and request middleware, while direct test invocation of the provider-created response transform isolates policy capture (not proof of real HTTP cookie behavior). Candidate methods now exist for all eleven applicable unit groups. Full unit implementation review and native compilation remain outstanding; CR04 default host and CR15 classification details still require cross-checks. All eleven functional case groups and the final scientific dispatcher/resource/evidence gates remain outstanding. No scientific test has run.
+
+## Observed intermediate compilation qualification
+
+[Unit candidate compilation review](qualification/unit-build-20261204T031213358Z-2535da77.md): all eleven unit groups compiled on both pinned baselines, four actual bindings and ten named controls passed, no dependency or product drift. Earlier statements that the unit candidate has not compiled are historical. Scientific candidate methods have not been invoked, and the runtime control/instrumentation reviews remain outstanding. Functional host is still identity-only. No new scientific evidence.
