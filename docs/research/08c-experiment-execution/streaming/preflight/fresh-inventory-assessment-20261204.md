@@ -1,0 +1,9 @@
+# Fresh reservation inventory review — preparation hold
+
+Owner-pasted inventory at 2026-12-04T20:09:54.9779972Z, source c3d53c63abf0738e3f880344cc6ea9344dc9c37a; [transcribed observations](fresh-inventory-20261204.json). Central reservation 8C1-QUAL-20261204-02 verified ACTIVE at 2e82f409de72c7006195f88cc213a068471ed162. Implementation files unchanged. Local source differs from latest main only by recorded preflight evidence at the time of review; refresh checkout and inventory before any reviewed receipt.
+
+Static schedule valid; recovered Linux x86-64 engine, 8 CPU, 7.607 GiB engine RAM, cgroup v2, zero running containers, 11 retained volumes, one project, 547.276 GiB physical backing free. Docker server 29.10.1 and Compose 5.8.1 are newly observed versions, not the earlier 29.9.3/5.7.1. No host settings changed or authorized. Fresh guest storage and archive hashes still pending.
+
+Five memory samples over approximately five seconds: available 3.694–3.756 GiB, committed 15.303–15.376 GiB, all page inputs/outputs zero. Earlier owner snapshot 6.38 GiB is not current. Conservative available-minus-4-GiB arithmetic yields -0.306 GiB at minimum; this is not a measured incremental WSL allocation or proof of an inevitable OOM. Actual resource reserve not established. Earlier capped 8A.2 preparation experienced reclaim pressure.
+
+HOLD preparation and qualification; no reviewed receipt. Obtain one additional read-only settled host memory/CPU/paging baseline to distinguish transient startup from persistent inadequate reserve. This is continuing preflight assessment, not retry of a workload. No preparation, qualification or science has been attempted. Do not change host/engine settings or reduce caps. If adequate reserve cannot be established, stop and request central suspension; preserve all evidence and caches. No new fixed threshold introduced. No actual feasibility claim.
