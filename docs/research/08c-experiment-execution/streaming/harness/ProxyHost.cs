@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Yarp.ReverseProxy.Configuration;
 using Yarp.ReverseProxy.Forwarder;
 using Yarp.ReverseProxy.Model;
@@ -39,9 +40,10 @@ public static class ProxyHost
         if ((opt.Mode == "negative-replay") != (opt.NegativeReplay is not null))
             throw new InvalidDataException("Explicit negative replay plan required only for negative comparator");
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { Args = [] });
+        KestrelEvidence.Configure(builder.Logging,journal);
         // Native early-read characterization intentionally preserves Kestrel's
         // initial 30,000,000 B setting until late YARP LimitsMiddleware.
-        builder.WebHost.ConfigureKestrel(k => opt.Transport.Configure(k, leaf, 30_000_000));
+        builder.WebHost.ConfigureKestrel(k => opt.Transport.Configure(k, leaf, 30_000_000,journal));
         var routes = new[] { "A", "B" }.Select(target => new RouteConfig
         {
             RouteId = "route-" + target, ClusterId = "cluster-" + target,
@@ -84,6 +86,8 @@ public static class ProxyHost
             { context.Response.StatusCode = 400; return; }
             context.Items[IdentityKey] = identity;
             journal.Event("offered", identity.Correlation, identity.Attempt, detail: context.Request.Protocol);
+            journal.Event("proxy-connection",identity.Correlation,identity.Attempt,
+                detail:KestrelEvidence.SafeConnectionId(context.Connection.Id));
             if (identity.Role == "anonymous")
             {
                 journal.Event("coarse-deny", identity.Correlation, identity.Attempt);

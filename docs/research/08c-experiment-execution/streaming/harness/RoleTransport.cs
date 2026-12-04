@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Security.Cryptography.X509Certificates;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
+using Microsoft.AspNetCore.Connections;
 using Yarp.ReverseProxy.Forwarder;
 
 namespace StreamingLab;
@@ -26,13 +27,23 @@ public sealed record TransportProfile(string Name, Version Version, HttpProtocol
         return (Tls ? "https://" : "http://") + role + ":8080/";
     }
 
-    public void Configure(KestrelServerOptions options, X509Certificate2? leaf, long bodyLimit)
+    public void Configure(KestrelServerOptions options, X509Certificate2? leaf, long bodyLimit, Journal journal)
     {
         options.Limits.MaxRequestBodySize = bodyLimit;
         options.Limits.MaxRequestHeadersTotalSize = 8192;
         options.ListenAnyIP(8080, listen =>
         {
             listen.Protocols = Protocols;
+            // Observe TCP connection before HTTP parsing, including malformed
+            // requests that never reach the application pipeline.
+            listen.Use(next => async connection =>
+            {
+                string id=KestrelEvidence.SafeConnectionId(connection.ConnectionId);
+                long port=(connection.RemoteEndPoint as IPEndPoint)?.Port??0;
+                journal.Event("server-connection-open",bytes:port,detail:id);
+                try{await next(connection);}
+                finally{journal.Event("server-connection-close",bytes:port,detail:id);}
+            });
             if (Tls) listen.UseHttps(leaf ?? throw new InvalidOperationException("Synthetic leaf required"));
         });
     }

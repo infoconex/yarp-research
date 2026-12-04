@@ -43,7 +43,8 @@ public static class RawFraming
             using var tcp = new TcpClient();
             await tcp.ConnectAsync(Host, Port, token);
             using NetworkStream network = tcp.GetStream();
-            journal.Event("raw-connected", correlation, attempt, detail: cellId);
+            journal.Event("raw-connected",correlation,attempt,
+                (tcp.Client.LocalEndPoint as System.Net.IPEndPoint)?.Port??0,cellId);
             if (cellId is "S03-cl-te" or "S03-dup-cl")
             {
                 string header = "POST /ingress HTTP/1.1\r\nHost: proxy:8080\r\n" +

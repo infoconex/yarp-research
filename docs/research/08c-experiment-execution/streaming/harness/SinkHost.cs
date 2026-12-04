@@ -5,6 +5,7 @@ using System.Text.Json;
 using System.Xml;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Logging;
 
 namespace StreamingLab;
 
@@ -50,7 +51,8 @@ public static class SinkHost
     {
         if (target is not ("A" or "B")) throw new InvalidDataException("Unknown sink");
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { Args = [] });
-        builder.WebHost.ConfigureKestrel(k => transport.Configure(k, leaf, Bounds.BodyBytes));
+        KestrelEvidence.Configure(builder.Logging,journal);
+        builder.WebHost.ConfigureKestrel(k => transport.Configure(k, leaf, Bounds.BodyBytes,journal));
         var app = builder.Build();
         if (counters is not null)
             app.Use(async (HttpContext context, RequestDelegate next) =>
