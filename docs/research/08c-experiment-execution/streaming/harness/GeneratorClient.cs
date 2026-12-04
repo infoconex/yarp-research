@@ -113,6 +113,7 @@ public sealed class GeneratorClient : IDisposable
         long offeredAt, CancellationToken token)
     {
         using var active = _counters?.Enter();
+        using var telemetry=HttpTelemetryTrace.Bind(spec.Correlation,spec.Attempt);
         long began = Stopwatch.GetTimestamp();
         _counters?.Lag(began-offeredAt);
         _journal.Event("generator-offered", spec.Correlation, spec.Attempt, spec.Body.Length,

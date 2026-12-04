@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import selectors
 import signal
 import subprocess
 import tarfile
@@ -62,23 +63,37 @@ class PrepareBudget:
     def call(self, args, log, *, cwd=None, env=None):
         self.check()
         args = [str(x) for x in args]
-        with log.open("a", encoding="utf-8") as out:
-            out.write("\nCOMMAND " + json.dumps(args) + "\n")
-            out.flush()
-            proc = subprocess.Popen(args, cwd=cwd, env=env, stdout=out,
-                                    stderr=subprocess.STDOUT, start_new_session=True)
+        # Bound retained preparation logs, and check resource safety even while
+        # an external compiler/restore process is silent. No output buffering.
+        with log.open("ab") as out:
+            def emit(data):
+                require(out.tell()+len(data)<=16*MIB,"preparation per-log cap")
+                out.write(data);out.flush()
+            emit(("\nCOMMAND "+json.dumps(args)+"\n").encode())
+            proc=subprocess.Popen(args,cwd=cwd,env=env,stdout=subprocess.PIPE,
+                                  stderr=subprocess.STDOUT,start_new_session=True)
             try:
-                rc = proc.wait(timeout=self.remaining())
+                with selectors.DefaultSelector() as selector:
+                    selector.register(proc.stdout,selectors.EVENT_READ)
+                    while True:
+                        self.check()
+                        for key,_ in selector.select(timeout=min(.25,self.remaining())):
+                            block=os.read(key.fileobj.fileno(),65536)
+                            if not block:
+                                selector.unregister(key.fileobj)
+                                break
+                            emit(block)
+                        if not selector.get_map():break
+                    rc=proc.wait(timeout=self.remaining())
+                emit(("\nEXIT "+str(rc)+"\n").encode())
+                require(rc==0,"preparation command failed: "+log.name)
             except BaseException:
-                try:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
+                try:os.killpg(proc.pid,signal.SIGKILL)
+                except ProcessLookupError:pass
                 proc.wait()
-                out.write("\nINTERRUPTED\n")
                 raise
-            out.write("\nEXIT " + str(rc) + "\n")
-            require(rc == 0, "preparation command failed: " + log.name)
+            finally:
+                proc.stdout.close()
         self.check()
 
 def lock():
@@ -151,13 +166,14 @@ def install_lane(lane, spec, archives, dest, budget):
 def lane_env(sdk, work):
     packages = work / "packages"
     packages.mkdir(exist_ok=False)
+    temporary=work/"tmp";temporary.mkdir(exist_ok=False)
     # Do not inherit credential providers, arbitrary restore overrides or proxies.
     return {"PATH":str(sdk)+":/usr/bin:/bin", "HOME":str(work),
             "LANG":"C.UTF-8","LC_ALL":"C.UTF-8","TZ":"UTC",
             "DOTNET_ROOT":str(sdk),"DOTNET_ROLL_FORWARD":"Disable",
             "DOTNET_MULTILEVEL_LOOKUP":"0","DOTNET_CLI_HOME":str(work / "cli"),
             "NUGET_PACKAGES":str(packages),"NUGET_HTTP_CACHE_PATH":str(work / "http-cache"),
-            "NUGET_XMLDOC_MODE":"skip","DOTNET_CLI_TELEMETRY_OPTOUT":"1",
+            "TMPDIR":str(temporary),"NUGET_XMLDOC_MODE":"skip","DOTNET_CLI_TELEMETRY_OPTOUT":"1",
             "DOTNET_NOLOGO":"1","DOTNET_SKIP_FIRST_TIME_EXPERIENCE":"1",
             "DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE":"true","MSBUILDDISABLENODEREUSE":"1",
             "GIT_CONFIG_NOSYSTEM":"1","GIT_TERMINAL_PROMPT":"0","GIT_CONFIG_GLOBAL":"/dev/null"}

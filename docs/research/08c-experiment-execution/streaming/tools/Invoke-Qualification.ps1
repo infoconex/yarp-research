@@ -37,10 +37,10 @@ Need ($ReservationId -ne '8C1-QUAL-20261203-01' -and $ConfirmReviewedPreflight) 
 $head=(GitText @('rev-parse','HEAD')).Trim()
 $remote=(GitText @('ls-remote','--exit-code','origin','refs/heads/main')).Split([char]9)[0].Trim()
 Need ($head -eq $remote -and -not (GitText @('status','--porcelain')).Trim()) 'Current clean main required'
-foreach($pair in @(@($ImplementationRevision,$GrantRevision),@($GrantRevision,$head))){
- & git.exe -C $root merge-base --is-ancestor $pair[0] $pair[1]
- Need ($LASTEXITCODE -eq 0) 'Required revision ancestry absent'
-}
+& git.exe -C $root merge-base --is-ancestor $ImplementationRevision $GrantRevision
+Need ($LASTEXITCODE -eq 0) 'Implementation is not grant ancestor'
+& git.exe -C $root merge-base --is-ancestor $GrantRevision $head
+Need ($LASTEXITCODE -eq 0) 'Grant is not current main ancestor'
 & git.exe -C $root diff --quiet $ImplementationRevision $head -- "$owned/harness" "$owned/tools" "$owned/data" "$owned/.dockerignore"
 Need ($LASTEXITCODE -eq 0) 'Granted code or data changed'
 $record=GitText @('show',"HEAD:$recordPath")
@@ -204,6 +204,18 @@ function WaitRoles([string[]]$roles,[string]$stage){
 function Down([string]$stage){
  if(-not $script:ownedActive){return}
  $null=DockerCall ($compose+@('stop','-t','5')) 30 -NoWatch -AllowNonzero
+ # Preserve failure logs/state before removing owned containers.
+ if($stage -eq 'final'){
+  foreach($id in @(Lines (D @('ps','-aq','--filter',"label=com.docker.compose.project=$project")))){
+   $obj=(D @('inspect','--format','{{json .}}',$id))|ConvertFrom-Json
+   $role=$obj.Config.Labels.'com.docker.compose.service'
+   Need ($role -in @('prepare','admit','collector','proxy','sink-a','sink-b','generator','export')) 'Unexpected owned role'
+   $logs=DockerCall @('logs','--tail','2000',$id) 20 -NoWatch -AllowNonzero
+   WriteText (Join-Path $ev "failure-$role.log") ($logs.out+$logs.err)
+   WriteJson (Join-Path $ev "failure-$role.exit.json") @{running=$obj.State.Running;exitCode=$obj.State.ExitCode;oomKilled=$obj.State.OOMKilled;
+    started=$obj.State.StartedAt;finished=$obj.State.FinishedAt}
+  }
+ }
  $null=DockerCall ($compose+@('down','--timeout','5')) 60 -NoWatch
  Need (-not (D @('ps','-q','--filter',"label=com.docker.compose.project=$project"))) 'Owned containers remain running'
  $script:ownedActive=$false
@@ -234,6 +246,13 @@ try{
   $null=DockerCall @('cp',"$((Id 'prepare')):/evidence/prepared-report.json",$reportPath) 30
   $report=ReadJson $reportPath
   Need ($report.status -eq 'PREPARED_NOT_QUALIFIED' -and $report.run -eq $RunId) 'Invalid prepared report'
+  $reviewFolder=Join-Path $out 'prepared-review';$null=New-Item -ItemType Directory $reviewFolder
+  foreach($flavor in @($RunId,($RunId+'-cold'))){
+   foreach($lane in @('S','M')){
+    $dest=Join-Path $reviewFolder "$flavor-$lane.json"
+    $null=DockerCall @('cp',"$((Id 'prepare')):/state/runs/$flavor/$lane/build-identity.json",$dest) 30
+   }
+  }
   Down 'prepare';Write-Host "Prepared report SHA-256: $(Hash $reportPath). Review before qualification."
  }else{
   $auth=ReadJson (Join-Path $out 'authority.json')
@@ -283,5 +302,40 @@ finally{
   reserve_floor_bytes=$q.reserve_floor_bytes;consecutive_paging_limit=$q.consecutive_paging_limit;
   max_processor_queue=$q.max_processor_queue;consecutive_cpu_pressure_limit=$q.consecutive_cpu_pressure_limit}
 }
+# Export only after all traffic-producing roles have stopped. Separate
+# bounded cleanup/export reserve; preserve volumes if export cannot safely run.
+if($Phase -eq 'Qualify' -and -not $ownedActive -and $env:LAB_IMAGE_ID -match '^sha256:[0-9a-f]{64}
+){
+ $phaseEvidence=$ev
+ $exportFolder=Join-Path $out 'export';$null=New-Item -ItemType Directory $exportFolder
+ $ev=Join-Path $exportFolder 'host';$null=New-Item -ItemType Directory $ev
+ $clock=[Diagnostics.Stopwatch]::StartNew();$limit=1500;$last=-100.0;$paging=0;$cpuPressure=0;$monitor=$true
+ $env:LAB_TRIAL='none'
+ $exportProblem=$null
+ try{
+  Watch
+  CreateRoles @('export') 'export'
+  Stage 'export' (Join-Path $phaseEvidence '.') '/host'
+  Stage 'export' (Join-Path $out 'prepare/evidence') '/host/prepare'
+  StartRoles @('export') 'export';WaitRoles @('export') 'export'
+  $zip=Join-Path $exportFolder ($RunId+'.zip')
+  $archive=Join-Path $exportFolder 'archive.json'
+  $null=DockerCall @('cp',"$((Id 'export')):/evidence/export/$RunId.zip",$zip) 120
+  $null=DockerCall @('cp',"$((Id 'export')):/evidence/export/archive.json",$archive) 30
+  $meta=ReadJson $archive
+  Need ($meta.verified -eq $true -and (Get-Item $zip).Length -le 200MB -and
+   (Hash $zip) -eq $meta.zip_sha256 -and (Get-Item $zip).Length -eq $meta.zip_bytes) 'Copied ZIP integrity mismatch'
+  Write-Host "Evidence ZIP: $zip"
+  Write-Host "SHA-256: $(Hash $zip)"
+ }catch{$exportProblem=$_.Exception.Message;Write-Warning $exportProblem}
+ finally{
+  $monitor=$false
+  try{Down 'export'}catch{if(-not $exportProblem){$exportProblem=$_.Exception.Message}}
+  if($clock.Elapsed.TotalSeconds -gt $limit -and -not $exportProblem){$exportProblem='Export wall cap exceeded'}
+  WriteJson (Join-Path $ev 'export-final.json') @{status=if($exportProblem){'INCONCLUSIVE'}else{'VERIFIED'};
+   reason=$exportProblem;wall_seconds=$clock.Elapsed.TotalSeconds;volumes_removed=$false}
+ }
+ if($exportProblem -and -not $problem){$problem=$exportProblem}
+}
 if($problem){throw $problem}
-if($Phase -eq 'Qualify'){Write-Host 'Qualification ended; evidence export/review required. Science disabled.'}
+if($Phase -eq 'Qualify'){Write-Host 'Qualification evidence review required. Science disabled.'}

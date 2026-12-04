@@ -61,6 +61,7 @@ public static class RoleRuntime
         if(c.Role=="generator")throw new InvalidDataException("Server role expected");
         using var journal=new Journal(Path.Combine(c.EvidenceDirectory,"events.jsonl"),c.Role,c.JournalLimit);
         RuntimeIdentity.Verify(c.Identity,journal);
+        using var telemetry=new HttpTelemetryTrace(journal);
         var counters=new RoleCounters();
         var hooks=Hooks(c,journal);
         using var lifetime=CancellationTokenSource.CreateLinkedTokenSource(outer);
@@ -94,6 +95,7 @@ public static class RoleRuntime
             using var drain=new CancellationTokenSource(TimeSpan.FromSeconds(5));
             await app.StopAsync(drain.Token);
             if(counters.Active!=0)throw new InvalidOperationException("Active request leak");
+            telemetry.Verify();
             journal.Event("role-stopped",bytes:counters.Peak);
         }
         finally
@@ -112,6 +114,7 @@ public static class RoleRuntime
         if(c.Role!="generator")throw new InvalidDataException("Generator role expected");
         using var journal=new Journal(Path.Combine(c.EvidenceDirectory,"events.jsonl"),c.Role,c.JournalLimit);
         RuntimeIdentity.Verify(c.Identity,journal);
+        using var telemetry=new HttpTelemetryTrace(journal);
         var counters=new RoleCounters();
         var hooks=Hooks(c,journal);
         using var lifetime=CancellationTokenSource.CreateLinkedTokenSource(outer);
@@ -183,6 +186,7 @@ public static class RoleRuntime
                 // No next batch without a fresh boot-bound release signal.
             }
             if(counters.Active!=0)throw new InvalidOperationException("Generator active request leak");
+            telemetry.Verify();
             journal.Event("role-complete",bytes:counters.Peak);
         }
         finally

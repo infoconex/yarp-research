@@ -29,6 +29,7 @@ public sealed class OutboundEvidenceHandler(HttpMessageHandler inner, Journal jo
         CancellationToken token)
     {
         var (correlation,attempt)=ReadIdentity(request);
+        using var telemetry=HttpTelemetryTrace.Bind(correlation,attempt);
         journal.Event("outbound-handler-send",correlation,attempt,detail:request.Version.ToString());
         try
         {
@@ -65,6 +66,7 @@ public sealed class OutboundEvidenceHandler(HttpMessageHandler inner, Journal jo
             replay.Content.Headers.ContentType=System.Net.Http.Headers.MediaTypeHeaderValue.Parse("text/xml; charset=utf-8");
             journal.Event("negative-resend-start",correlation,negative.ReplayAttempt,negative.Bytes);
             // Deliberately separate synthetic send, never replay arbitrary captured user data.
+            using var replayTelemetry=HttpTelemetryTrace.Bind(correlation,negative.ReplayAttempt);
             var result=await base.SendAsync(replay,token);
             journal.Event("negative-resend-headers",correlation,negative.ReplayAttempt,
                 (int)result.StatusCode,result.Version.ToString());

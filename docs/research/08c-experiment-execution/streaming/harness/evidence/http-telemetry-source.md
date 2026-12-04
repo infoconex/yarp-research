@@ -1,0 +1,9 @@
+# HTTP transport attempt telemetry
+
+Pinned .NET runtime v10.0.15 source inspected (not executed):
+
+- [HttpTelemetry.cs](https://github.com/dotnet/runtime/blob/v10.0.15/src/libraries/System.Net.Http/src/System/Net/Http/HttpTelemetry.cs): informational events 7–14 record header/content send/receive phases and event 7 includes connection ID. Blob f06fb5c0314379a89ae2e0a1316df11449d3148a.
+- [HttpConnection.cs](https://github.com/dotnet/runtime/blob/v10.0.15/src/libraries/System.Net.Http/src/System/Net/Http/SocketsHttpHandler/HttpConnection.cs): RequestHeadersStart precedes H1 headers; RequestContentStop reports stream.BytesWritten. Blob 0bf9d07e9045270649e9737bebbf2cb9fd02a032.
+- [Http2Connection.cs](https://github.com/dotnet/runtime/blob/v10.0.15/src/libraries/System.Net.Http/src/System/Net/Http/SocketsHttpHandler/Http2Connection.cs) and [Http2Stream.cs](https://github.com/dotnet/runtime/blob/v10.0.15/src/libraries/System.Net.Http/src/System/Net/Http/SocketsHttpHandler/Http2Stream.cs): H2 header and content event calls. Connection blob 002524e7eb16c00f2620409a4c726c35a659935e.
+
+HttpTelemetryTrace records only phase, numeric connection/byte/status values and synthetic correlation via AsyncLocal scope. It neither records request paths nor exception payloads, nor alters HttpContent or forwarding. A RequestHeadersStart is a transport header-send attempt, not proof of delivery; sink attempts are independent corroboration. AsyncLocal flow and event completeness must be qualified; unbound events fail closed. A send attempt that fails before writing headers is not necessarily an ambiguous resend. RequestContentStart bounds start of body serialization, not actual on-wire byte. Calibrated sink reception before producer completion is a conservative witness of actual early forwarding. No packet-level timing claim or payload capture. No runtime verification.
