@@ -1,8 +1,8 @@
 # Activity 4A — GitHub Community Discussions Assessment
 
-**OPEN — partial research checkpoint; corpus access and coverage incomplete. Not ready for final assessment acceptance.** 2026-12-04 UTC. Owner approved bounded research at [2d995560](https://github.com/infoconex/yarp-research/commit/2d995560b0fd1ea23ee689c5d89b3ca584635e68). [Controlling prompt](../../coordination/prompts/4a.md). No experiments, implementation, upstream interaction, lab reservation or central changes.
+**OPEN — Stage 1 metadata enumeration verified; full thread collection pending. Not ready for final assessment acceptance.** 2026-12-04 UTC. Owner approved bounded research at [2d995560](https://github.com/infoconex/yarp-research/commit/2d995560b0fd1ea23ee689c5d89b3ca584635e68). [Controlling prompt](../../coordination/prompts/4a.md). No experiments, implementation, upstream interaction, lab reservation or central changes.
 
-## Executive assessment
+## Historical partial checkpoint assessment
 
 All five visible categories were reached; open listings in all five and closed listings in General/Q&A were retrieved. Fourteen canonical discussions (2020–2026) are recorded, including five closed; visible body/comment/reply counts reconcile for those fourteen, but this is not the total corpus and cached pages vary by date. No provider total, complete pagination, current-state guarantee or population response rate. Public listing probes are systematic but individual deep reviews purposively selected; more public pages remain available. Three closed-category filter requests and the global page-2/closed probes failed. Authenticated connector rejects Discussions endpoints; direct public network retrieval unavailable in this environment. Read [coverage](coverage.md).
 
@@ -26,4 +26,8 @@ Do not close from this checkpoint. Restore reliable read-only pagination or arra
 
 ## Approved continuation — 2026-12-04
 
-Owner approved retaining this activity open and pursuing the read-only GraphQL export. See [staged collection procedure](graphql-export.md). Stage 1 access/inventory export NOT RUN; no final acceptance or closure. Existing checkpoint unchanged.
+Owner approved retaining this activity open and pursuing the read-only GraphQL export. See [staged collection procedure](graphql-export.md). Stage 1 subsequently completed; see validation below. No final acceptance or closure. Existing checkpoint unchanged.
+
+## Stage 1 inventory verified — 2026-12-04
+
+[Inventory validation](stage1-inventory-validation.md): 352 unique discussions across five categories and eight terminally reconciled pages; 530 top-level comments, 17 closed, 337 marked answered. Provider metadata denominator established for this connection, not full-text review or atomic snapshot. Historical checkpoint limitations above describe the earlier retrieval phase. Stage 2 private collection pending; no shared records or accepted assessments changed.
