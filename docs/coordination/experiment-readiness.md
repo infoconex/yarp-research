@@ -29,25 +29,28 @@ Both functional lanes pinned: released Yarp.ReverseProxy 2.3.0 net8 asset (4154b
 
 ## Recorded resource release and observed environment
 
+**Current owner-approved amendment:** [Constrained-resource execution](8c-constrained-resource-amendment.md). Owner approved the constrained-resource direction: keep the current workstation and Docker configuration, 2 CPUs/4 GiB preparation unchanged, 4 CPUs/4 GiB aggregate scientific target, one package at a time, >=40 GiB physical free. This supersedes the original 8 GiB aggregate target for initial local qualification only. All 18 core groups, both pinned baselines, workloads, repetitions, scientific controls, thresholds and existing budgets retained. Actual feasibility NOT RUN; package-specific implementation/qualification authorization, live preflight and exclusive token, reviewed role allocation and resource evidence, separate scientific go/no-go, results acceptance still required. No hardware purchase, host/WSL configuration change, smaller scientific scope or extended/conditional execution approved.
+
 [8A.2 closure](../research/08a-upstream-validation/experiments/cluster-reassignment/closure.md) 78f2bd4c0b954234ead080c1e938f8935d337e91; accepted assessment 50a192796847bdec0e285cc2d1be0f74cebdd802. All 132 repetitions across 44 case/lane combinations completed (54 PASS, 78 FAIL, 0 INCONCLUSIVE/NOT RUN); 24,834 assertions (24,456 PASS, 378 FAIL); 44/44 scenario baseline controls passed in each of two scientific runs. #1750 accounting/telemetry reproduced on both pinned baselines; independent passive-health threshold/availability/period and coupled RoundRobin effects demonstrated. Affinity/authorization/lifecycle are bounded contract characterizations, not blanket defects or security vulnerabilities. See [review](../research/08a-upstream-validation/experiments/cluster-reassignment/execution/20261204T042136569Z-5dc92506/review.md) and [upstream integration](upstream-validation-reconciliation.md).
 
-8A.2 final scoped cleanup/resource release verified from closure (2026-12-04T04:29:30.8524355Z); historical ZIPs, volumes, caches, locks, consumed continuation marker and images retained. Shared engine scheduling reservation released; no fresh live engine inspection, no new reservation or execution authorization. Last observed 8 CPUs / 8168050688 bytes (~7.61 GiB), physical backing free 587690541056 bytes (~547.33 GiB). Full 8C aggregate profile 4 CPU/8 GiB and >=40 GiB physical free; recommended engine >=6 CPU/12 GiB plus host reserve. Last RAM allocation insufficient even before reserve. Recheck actual idle engine, storage and host reserve; owner-approved allocation/alternate host or separately approved bounded small correctness subset if insufficient. No competing experiments on one engine.
+8A.2 final scoped cleanup/resource release verified from closure (2026-12-04T04:29:30.8524355Z); prior evidence/cache preserved. Reservation released. Owner subsequently supplied an idle Docker check, 12 host logical CPUs, 15.70 GiB visible RAM, 4.85 GiB free, engine 8 CPUs/8168050688 bytes, 547.29 GiB backing-drive free; WSL processors=8 with no explicit memory override. No independent live inspection. Constrained profile approved for initial qualification, not proven viable. No new reservation or authorization.
 
-| Measure | Last recorded (8A.2 continuation) | 8C full requirement | Disposition |
+| Measure | Latest owner observation | 8C constrained requirement | Disposition |
 |---|---|---|---|
-| CPU | 8 engine CPUs | 4 aggregate; >=6 engine CPUs recommended | Nominally meets; live reserve unknown |
-| RAM | 8168050688 bytes (~7.61 GiB) | 8 GiB aggregate; >=12 GiB engine recommended plus host reserve | **Insufficient at last observed allocation** |
-| Physical backing storage | 587690541056 bytes (~547.33 GiB) | >=40 GiB | Last observation sufficient; recheck |
-| Prepare | 2 CPUs/4 GiB; 16787 memory.max events, no OOM/kill, 377 throttled periods | Same prepare cap; 40 min incl cold bootstrap | Substantial reclaim pressure; no automatic feasibility |
-| Full scientific profile | Not exercised | 4 CPUs/8 GiB, <=512 aggregate PIDs, no extra swap | Not qualified |
+| CPU | 8 engine CPUs / 12 host logical processors | 4 aggregate science | Nominally fits; recheck |
+| RAM | 7.61 GiB engine / 15.70 GiB host; 4.85 GiB free | 4 GiB aggregate science | Nominal engine fit; host reserve unqualified |
+| Backing storage | 547.29 GiB free | >=40 GiB | Last observation sufficient; recheck |
+| Preparation | 2 CPU/4 GiB prior reclaim pressure; no OOM | Same cap | Qualification required |
+| Scientific profile | Not exercised | 4 CPU/4 GiB, <=512 PIDs, zero extra swap | NOT RUN |
+| Running containers | None at owner check | Exclusive token and fresh check | Not reserved |
 
-Before authorized local work check Compose inventory and running containers, actual engine CPU/RAM/cgroup and host reserve, Docker disk-image location/free physical space, container free storage, retained verified archives, and coordination resource token. Upgrade/resize allocation or use a separately approved suitable engine only after owner confirms host reserve. If full profile insufficient, hold full science and request separate approval of bounded small-correctness subset (2 CPUs/4 GiB, 256 PIDs, >=40 GiB); never extrapolate to full performance or silently shrink core. No host modification performed or approved here.
+Before authorized local work follow the [amendment](8c-constrained-resource-amendment.md); verify actual live resources and host reserve, exclusive token, isolation, role allocations, evidence and exact schedule. If constrained profile cannot qualify, stop and obtain disposition; no silent scope/resource changes or host configuration change.
 
 ## Gate register
 
 | Gate | 8C.1 | 8C.2 | 8C.3 |
 |---|---|---|---|
-| Accepted 8B specification, thresholds, environment and resource profile | Met | Met | Met |
+| Accepted 8B specifications and constrained aggregate resource direction | Met; qualify amendment | Met; qualify amendment | Met; qualify amendment |
 | Explicit owner implementation/qualification authorization | Pending | Pending | Pending |
 | Live resource check and coordination token (before local operation) | Pending | Pending | Pending |
 | Exact harness/build/lock, controls, isolation and variant/budget qualification | Not run | Not run | Not run |
