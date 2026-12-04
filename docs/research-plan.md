@@ -18,16 +18,16 @@ This is a living research plan for an independent, vendor-neutral and industry-i
 | 2 | Source code architecture and extension points | Understand the request pipeline, configuration model, implementation, tests and supported customization mechanisms. | Complete — owner accepted 2026-12-03 |
 | 3 | Open issues, pull requests and contribution opportunities | Investigate unresolved defects, proposed features and practical upstream contributions in depth. | Complete — owner accepted 2026-12-03 |
 | 4 | Existing YARP ecosystem and extensions | Identify existing libraries, tools, integrations and management solutions; assess compatibility, maintenance and gaps. | Complete — owner accepted 2026-12-03 |
-| 5 | Management web interface opportunities | Assess whether a secure, extensible web interface would provide meaningful community value before committing to development. | Planned |
-| 6 | Native capabilities and engineering gaps | Determine what YARP supports natively, through configuration, through custom extensions or with external dependencies. | Planned |
-| 7 | Enterprise reliability and deployment architectures | Evaluate scalable, secure, resilient deployment designs, including resource isolation, overload protection and geographic redundancy. | Planned |
-| 8 | Prototypes, experiments and validation | Test critical assumptions with reproducible experiments, benchmarks, failure injection and measurable acceptance criteria. | Planned |
+| 5 | Management web interface opportunities | Assess whether a secure, extensible web interface would provide meaningful community value before committing to development. | Complete — owner accepted |
+| 6 | Native capabilities and engineering gaps | Determine what YARP supports natively, through configuration, through custom extensions or with external dependencies. | Complete — 6A–6C accepted and reconciled |
+| 7 | Enterprise reliability and deployment architectures | Evaluate scalable, secure, resilient deployment designs, including resource isolation, overload protection and geographic redundancy. | Complete — 7A–7B accepted and reconciled |
+| 8 | Prototypes, experiments and validation | Test critical assumptions with reproducible experiments, benchmarks, failure injection and measurable acceptance criteria. | Open — 8A planning, 8A.1 and 8B accepted; 8A.2 in qualification; 8C execution not authorized |
 
-Parent activities are retained. On 2026-12-03 the owner approved the refined workstreams, parallel execution strategy and autonomous bounded research authorization below. Launch first-wave prompts independently. Experimental execution, implementation, architectural commitments, upstream submissions and formal acceptance retain separate approval gates.
+Parent activities are retained. On 2026-12-03 the owner approved the refined workstreams, parallel execution strategy and autonomous bounded research authorization below. The first-wave research launches are historical; use the current workstream status and readiness gates below. Experimental execution, implementation, architectural commitments, upstream submissions and formal acceptance retain separate approval gates.
 
 ## Accepted activity baselines
 
-Reconciled against the individual owner acceptance records and closure commits on 2026-12-03. The status of Activities 1–4 is complete; limitations, unresolved risks and experiment proposals remain open as documented. Activities 5–8 retain their parent objectives; the approved refinement below governs workstream scope and gates.
+Reconciled against the individual owner acceptance records and closure commits on 2026-12-03. Activities 1–7 research assessments are complete and owner accepted (6 and 7 through accepted child workstreams); Activity 8 remains open. See [verified predecessor and experiment readiness records](coordination/experiment-readiness.md). Limitations, unresolved risks and validation requirements remain open as documented. Activities 5–8 retain their parent objectives; the approved refinement below governs workstream scope and gates.
 
 | Activity | Closure record | Closure commit |
 | --- | --- | --- |
