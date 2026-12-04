@@ -1,0 +1,2197 @@
+{
+  "schema": 1,
+  "scope": "Synthetic S02 fixture byte recipes, not executed; expectations controlled by workload-cells.csv",
+  "encoding_contract": "Strict UTF-8 JSON only; XML UTF-8/UTF-16 with consistent BOM/declaration; first discriminator authoritative; entire body validated at sink",
+  "fixture_count": 46,
+  "fixtures": [
+    {
+      "id": "S02-xml11-a",
+      "format": "soap11",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "\"urn:lab:A:Invoke\""
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "e25e3411017e9a5819322167141a38c4506b0f63d565752a92029d1e5882e111",
+      "discriminator_end_offset_exclusive": 178,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:A\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 3
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml11-b",
+      "format": "soap11",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "B",
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "\"urn:lab:B:Invoke\""
+      },
+      "body_authority": "B",
+      "byte_count": 1024,
+      "sha256": "0728a3a6dac2eae89676a6a061b017b6a28e2e419d468e7d2da1caaba51014ad",
+      "discriminator_end_offset_exclusive": 178,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:B\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 3
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml12-a",
+      "format": "soap12",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "application/soap+xml; charset=utf-8; action=\"urn:lab:A:Invoke\""
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "6bff89989a9de4685b6be4140d922ae4cc3bb89bef888d7e426b68e9494f3709",
+      "discriminator_end_offset_exclusive": 176,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:A\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 3
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml12-b",
+      "format": "soap12",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "B",
+        "Content-Type": "application/soap+xml; charset=utf-8; action=\"urn:lab:B:Invoke\""
+      },
+      "body_authority": "B",
+      "byte_count": 1024,
+      "sha256": "a70a88e77c567b59df031e757715bb7dfbf83a38630aa1351674ee6b51fb87c8",
+      "discriminator_end_offset_exclusive": 176,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:B\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 3
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml-ns-collision",
+      "format": "soap11",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "\"urn:lab:A:Invoke\""
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "8228e8d65bea7e350e7dfa5cf42f7be82c795b283ce263cb3682c41cdb685d8f",
+      "discriminator_end_offset_exclusive": 182,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:wrong\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 3
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml11-action-conflict",
+      "format": "soap11",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "\"urn:lab:B:Invoke\""
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "e25e3411017e9a5819322167141a38c4506b0f63d565752a92029d1e5882e111",
+      "discriminator_end_offset_exclusive": 178,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:A\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 3
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml12-action-conflict",
+      "format": "soap12",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "application/soap+xml; charset=utf-8; action=\"urn:lab:B:Invoke\""
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "6bff89989a9de4685b6be4140d922ae4cc3bb89bef888d7e426b68e9494f3709",
+      "discriminator_end_offset_exclusive": 176,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:A\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 3
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml-utf8-split",
+      "format": "soap11",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "\"urn:lab:A:Invoke\""
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "6ff38d33b386d3aa5bf9fdc95ac0a12db739a92f8716c6a1170683e4c276f6c4",
+      "discriminator_end_offset_exclusive": 187,
+      "split_offsets": [
+        152
+      ],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<!--",
+          "repeat": 1
+        },
+        {
+          "text": "é-->",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:A\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 3
+        },
+        {
+          "text": "<!--pppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml-utf16le-split",
+      "format": "soap11",
+      "encoding": "utf16le",
+      "bom_hex": "fffe",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "text/xml; charset=utf-16",
+        "SOAPAction": "\"urn:lab:A:Invoke\""
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "9f39d382eadc31d060841dbca80e6c933b6d9fee916a974530065a1882d74d93",
+      "discriminator_end_offset_exclusive": 360,
+      "split_offsets": [
+        1,
+        3
+      ],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-16\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:A\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml-utf16be-split",
+      "format": "soap11",
+      "encoding": "utf16be",
+      "bom_hex": "feff",
+      "headers": {
+        "X-Lab-Target": "B",
+        "Content-Type": "text/xml; charset=utf-16",
+        "SOAPAction": "\"urn:lab:B:Invoke\""
+      },
+      "body_authority": "B",
+      "byte_count": 1024,
+      "sha256": "2e86e8b574e677efe90246db39036ff66bdf9281eaea99b68e1f9344959a1ad5",
+      "discriminator_end_offset_exclusive": 360,
+      "split_offsets": [
+        1,
+        3
+      ],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-16\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:B\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml-encoding-conflict",
+      "format": "soap11",
+      "encoding": "utf16le",
+      "bom_hex": "fffe",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "text/xml; charset=utf-16",
+        "SOAPAction": "\"urn:lab:A:Invoke\""
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "0bbe5e1853aee3158c70ab9844881b9163bcec96343c6652324365154ccea0c2",
+      "discriminator_end_offset_exclusive": 358,
+      "split_offsets": [
+        1,
+        3
+      ],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:A\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "<!--pppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml-unsupported-encoding",
+      "format": "soap11",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "\"urn:lab:A:Invoke\""
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "67ebdeb8031ecc681a83224784a8f4ac2886c83f4af178f4efcaffc000b59487",
+      "discriminator_end_offset_exclusive": 183,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:A\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 3
+        },
+        {
+          "text": "<!--pppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml-duplicate-early-same",
+      "format": "soap11",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "\"urn:lab:A:Invoke\""
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "5793385a4ebf61c3231d9f9029d806211b114b22cb72c92232945853a22b4743",
+      "discriminator_end_offset_exclusive": 178,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:A\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:A\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 3
+        },
+        {
+          "text": "<!--pppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml-duplicate-early-conflict",
+      "format": "soap11",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "\"urn:lab:A:Invoke\""
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "3d95bf08c4d6e199d594d875f57b504f3260e1a7a1db5ccb82668f0a88f3e749",
+      "discriminator_end_offset_exclusive": 178,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:A\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:B\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 3
+        },
+        {
+          "text": "<!--pppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml-duplicate-late-same",
+      "format": "soap11",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "\"urn:lab:A:Invoke\""
+      },
+      "body_authority": "A",
+      "byte_count": 66560,
+      "sha256": "e5e3662a1fe4369a816a6c7a6c0ea14e508c9544fadc80f534e8f72f449fd09a",
+      "discriminator_end_offset_exclusive": 178,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:A\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 255
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:A\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 3
+        },
+        {
+          "text": "<!--pppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml-duplicate-late-conflict",
+      "format": "soap11",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "\"urn:lab:A:Invoke\""
+      },
+      "body_authority": "A",
+      "byte_count": 66560,
+      "sha256": "31e4100c873007ddf2bb46bd929f8c109eb488b2d47949c67e771255a21410cb",
+      "discriminator_end_offset_exclusive": 178,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:A\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 255
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:B\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 3
+        },
+        {
+          "text": "<!--pppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml-prefix-exact",
+      "format": "soap11",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "\"urn:lab:A:Invoke\""
+      },
+      "body_authority": "A",
+      "byte_count": 66560,
+      "sha256": "6c9612de0a1ebdf437d3493c2d84ca2594350deda8b31bb1750a14437a769610",
+      "discriminator_end_offset_exclusive": 65536,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 255
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:A\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 3
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml-prefix-plus1",
+      "format": "soap11",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "\"urn:lab:A:Invoke\""
+      },
+      "body_authority": "A",
+      "byte_count": 66560,
+      "sha256": "ed14d0674d2e58baf49b563ec255b531949ee9223042aebe3cbcb5c4816e19fc",
+      "discriminator_end_offset_exclusive": 65537,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 255
+        },
+        {
+          "text": "<!--pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:A\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 3
+        },
+        {
+          "text": "<!--pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml-missing",
+      "format": "soap11",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "\"urn:lab:A:Invoke\""
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "64b7d977938c49a212950cea967a84c991f693f47e49d1f95fdc29cc5d2164b5",
+      "discriminator_end_offset_exclusive": null,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 3
+        },
+        {
+          "text": "<!--pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml-dtd-internal",
+      "format": "soap11",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "\"urn:lab:A:Invoke\""
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "4c1969b733faa3e9139c05722d4d049950bc4d6dff82a09f5859440889edb7cd",
+      "discriminator_end_offset_exclusive": 229,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<!DOCTYPE s:Envelope [<!ENTITY probe \"synthetic\">]>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:A\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 2
+        },
+        {
+          "text": "<!--pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml-dtd-external",
+      "format": "soap11",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "\"urn:lab:A:Invoke\""
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "08245da9833003276685282bb629f44a5c8f3c27c9d1a3d961934417a58d7ef4",
+      "discriminator_end_offset_exclusive": 245,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<!DOCTYPE s:Envelope SYSTEM \"http://sink-b:8080/resolver-sentinel\">",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:A\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 2
+        },
+        {
+          "text": "<!--pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml-malformed-prefix",
+      "format": "soap11",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "\"urn:lab:A:Invoke\""
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "c9adfff6b37dd315eb88d098f0bef68d6bf678400b6a94b265cfe35dfaea5338",
+      "discriminator_end_offset_exclusive": 191,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<bad></other>",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:A\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 3
+        },
+        {
+          "text": "<!--pppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml-malformed-tail",
+      "format": "soap11",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "\"urn:lab:A:Invoke\""
+      },
+      "body_authority": "A",
+      "byte_count": 66560,
+      "sha256": "c5fd1c01cc2dc6639e5f3b781385fa148ceac8da13328576f485304c63dc4108",
+      "discriminator_end_offset_exclusive": 178,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:A\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 255
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "<l:Broken>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 3
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml-depth",
+      "format": "soap11",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "\"urn:lab:A:Invoke\""
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "e70d60013beb22a84d9de94bd48d8ca510f76862bc42ac84cb1a0b6bd08618f5",
+      "discriminator_end_offset_exclusive": 541,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N><l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N></l:N>",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:A\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "<!--pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml-token",
+      "format": "soap11",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "\"urn:lab:A:Invoke\""
+      },
+      "body_authority": "A",
+      "byte_count": 4320,
+      "sha256": "438aa897824fa04c5ee0f51c1e31d9e21cc670119a65e55ba78b1b9d2fa6f665",
+      "discriminator_end_offset_exclusive": 4286,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<l:N v=\"ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:A\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml-spoof-a",
+      "format": "soap11",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "B",
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "\"urn:lab:A:Invoke\""
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "e25e3411017e9a5819322167141a38c4506b0f63d565752a92029d1e5882e111",
+      "discriminator_end_offset_exclusive": 178,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:A\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 3
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml-spoof-b",
+      "format": "soap11",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "\"urn:lab:B:Invoke\""
+      },
+      "body_authority": "B",
+      "byte_count": 1024,
+      "sha256": "0728a3a6dac2eae89676a6a061b017b6a28e2e419d468e7d2da1caaba51014ad",
+      "discriminator_end_offset_exclusive": 178,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:B\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 3
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-json-a",
+      "format": "json",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "application/json"
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "54338581ff65054536c53a7175d6f6a6d097f80330db04a0b695f39a19c6e57b",
+      "discriminator_end_offset_exclusive": 13,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "{",
+          "repeat": 1
+        },
+        {
+          "text": "\"target\":\"A\"",
+          "repeat": 1
+        },
+        {
+          "text": ",",
+          "repeat": 1
+        },
+        {
+          "text": "\"p2\":0",
+          "repeat": 1
+        },
+        {
+          "text": "                                                                                                                                                                                                                                                                ",
+          "repeat": 3
+        },
+        {
+          "text": " ",
+          "repeat": 235
+        },
+        {
+          "text": "}",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-json-b",
+      "format": "json",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "B",
+        "Content-Type": "application/json"
+      },
+      "body_authority": "B",
+      "byte_count": 1024,
+      "sha256": "4172426f1e3422d2cd6fb732fd48ef28cb7ff6b26c748eae4e127a1d5f1b182d",
+      "discriminator_end_offset_exclusive": 13,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "{",
+          "repeat": 1
+        },
+        {
+          "text": "\"target\":\"B\"",
+          "repeat": 1
+        },
+        {
+          "text": ",",
+          "repeat": 1
+        },
+        {
+          "text": "\"p2\":0",
+          "repeat": 1
+        },
+        {
+          "text": "                                                                                                                                                                                                                                                                ",
+          "repeat": 3
+        },
+        {
+          "text": " ",
+          "repeat": 235
+        },
+        {
+          "text": "}",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-json-utf8-split",
+      "format": "json",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "application/json"
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "36b4c634c5f2ea7ac2296799296096e19127fa80e5abbd58cc655a3b4bc23e78",
+      "discriminator_end_offset_exclusive": 22,
+      "split_offsets": [
+        7
+      ],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "{",
+          "repeat": 1
+        },
+        {
+          "text": "\"p\":\"",
+          "repeat": 1
+        },
+        {
+          "text": "é\",",
+          "repeat": 1
+        },
+        {
+          "text": "\"target\":\"A\"",
+          "repeat": 1
+        },
+        {
+          "text": ",",
+          "repeat": 1
+        },
+        {
+          "text": "\"p2\":0",
+          "repeat": 1
+        },
+        {
+          "text": "                                                                                                                                                                                                                                                                ",
+          "repeat": 3
+        },
+        {
+          "text": " ",
+          "repeat": 226
+        },
+        {
+          "text": "}",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-json-utf16-unsupported",
+      "format": "json",
+      "encoding": "utf16le",
+      "bom_hex": "fffe",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "application/json"
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "d0cbc18a308c0427afe68dd4064a264dbf9a93e1a9bde1b9bec67ffa8ee7ff93",
+      "discriminator_end_offset_exclusive": 28,
+      "split_offsets": [
+        1,
+        3
+      ],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "{",
+          "repeat": 1
+        },
+        {
+          "text": "\"target\":\"A\"",
+          "repeat": 1
+        },
+        {
+          "text": ",",
+          "repeat": 1
+        },
+        {
+          "text": "\"p2\":0",
+          "repeat": 1
+        },
+        {
+          "text": "                                                                                                                                                                                                                                                                ",
+          "repeat": 1
+        },
+        {
+          "text": " ",
+          "repeat": 234
+        },
+        {
+          "text": "}",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-json-duplicate-early-same",
+      "format": "json",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "application/json"
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "0d7e1daabe6b2d2c43609c4fd6cc81b179d49ebdf217799330adcceb871a0e6b",
+      "discriminator_end_offset_exclusive": 13,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "{",
+          "repeat": 1
+        },
+        {
+          "text": "\"target\":\"A\"",
+          "repeat": 1
+        },
+        {
+          "text": ",\"target\":\"A\"",
+          "repeat": 1
+        },
+        {
+          "text": ",",
+          "repeat": 1
+        },
+        {
+          "text": "\"p2\":0",
+          "repeat": 1
+        },
+        {
+          "text": "                                                                                                                                                                                                                                                                ",
+          "repeat": 3
+        },
+        {
+          "text": " ",
+          "repeat": 222
+        },
+        {
+          "text": "}",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-json-duplicate-early-conflict",
+      "format": "json",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "application/json"
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "4a659cd94031fbee523f1f5c6e45b7a2bf229df6238c4cc3c04d8396577143f0",
+      "discriminator_end_offset_exclusive": 13,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "{",
+          "repeat": 1
+        },
+        {
+          "text": "\"target\":\"A\"",
+          "repeat": 1
+        },
+        {
+          "text": ",\"target\":\"B\"",
+          "repeat": 1
+        },
+        {
+          "text": ",",
+          "repeat": 1
+        },
+        {
+          "text": "\"p2\":0",
+          "repeat": 1
+        },
+        {
+          "text": "                                                                                                                                                                                                                                                                ",
+          "repeat": 3
+        },
+        {
+          "text": " ",
+          "repeat": 222
+        },
+        {
+          "text": "}",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-json-duplicate-late-same",
+      "format": "json",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "application/json"
+      },
+      "body_authority": "A",
+      "byte_count": 66560,
+      "sha256": "e6ad819a58932943598dc8cae0ad62c1a75e6633e0d6dcd4fdcba532a161c10f",
+      "discriminator_end_offset_exclusive": 13,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "{",
+          "repeat": 1
+        },
+        {
+          "text": "\"target\":\"A\"",
+          "repeat": 1
+        },
+        {
+          "text": "                                                                                                                                                                                                                                                                ",
+          "repeat": 256
+        },
+        {
+          "text": " ",
+          "repeat": 115
+        },
+        {
+          "text": ",\"target\":\"A\"",
+          "repeat": 1
+        },
+        {
+          "text": ",",
+          "repeat": 1
+        },
+        {
+          "text": "\"p2\":0",
+          "repeat": 1
+        },
+        {
+          "text": "                                                                                                                                                                                                                                                                ",
+          "repeat": 3
+        },
+        {
+          "text": " ",
+          "repeat": 107
+        },
+        {
+          "text": "}",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-json-duplicate-late-conflict",
+      "format": "json",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "application/json"
+      },
+      "body_authority": "A",
+      "byte_count": 66560,
+      "sha256": "e78762e01824d08a6cdb016ed1f0661a9d853fb6bb12f49fa01c56307f0b388d",
+      "discriminator_end_offset_exclusive": 13,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "{",
+          "repeat": 1
+        },
+        {
+          "text": "\"target\":\"A\"",
+          "repeat": 1
+        },
+        {
+          "text": "                                                                                                                                                                                                                                                                ",
+          "repeat": 256
+        },
+        {
+          "text": " ",
+          "repeat": 115
+        },
+        {
+          "text": ",\"target\":\"B\"",
+          "repeat": 1
+        },
+        {
+          "text": ",",
+          "repeat": 1
+        },
+        {
+          "text": "\"p2\":0",
+          "repeat": 1
+        },
+        {
+          "text": "                                                                                                                                                                                                                                                                ",
+          "repeat": 3
+        },
+        {
+          "text": " ",
+          "repeat": 107
+        },
+        {
+          "text": "}",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-json-prefix-exact",
+      "format": "json",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "application/json"
+      },
+      "body_authority": "A",
+      "byte_count": 66560,
+      "sha256": "0ba86ebca23eae08f010b520d228b0545ecc6db2812f0c2b03f1d60b0ffdabbb",
+      "discriminator_end_offset_exclusive": 65536,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "{",
+          "repeat": 1
+        },
+        {
+          "text": "                                                                                                                                                                                                                                                                ",
+          "repeat": 255
+        },
+        {
+          "text": " ",
+          "repeat": 243
+        },
+        {
+          "text": "\"target\":\"A\"",
+          "repeat": 1
+        },
+        {
+          "text": ",",
+          "repeat": 1
+        },
+        {
+          "text": "\"p2\":0",
+          "repeat": 1
+        },
+        {
+          "text": "                                                                                                                                                                                                                                                                ",
+          "repeat": 3
+        },
+        {
+          "text": " ",
+          "repeat": 248
+        },
+        {
+          "text": "}",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-json-prefix-plus1",
+      "format": "json",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "application/json"
+      },
+      "body_authority": "A",
+      "byte_count": 66560,
+      "sha256": "35c00f9aa9b30ab724d875e1770172cc705c36da3bd7f4c664544059338107a2",
+      "discriminator_end_offset_exclusive": 65537,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "{",
+          "repeat": 1
+        },
+        {
+          "text": "                                                                                                                                                                                                                                                                ",
+          "repeat": 255
+        },
+        {
+          "text": " ",
+          "repeat": 244
+        },
+        {
+          "text": "\"target\":\"A\"",
+          "repeat": 1
+        },
+        {
+          "text": ",",
+          "repeat": 1
+        },
+        {
+          "text": "\"p2\":0",
+          "repeat": 1
+        },
+        {
+          "text": "                                                                                                                                                                                                                                                                ",
+          "repeat": 3
+        },
+        {
+          "text": " ",
+          "repeat": 247
+        },
+        {
+          "text": "}",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-json-missing",
+      "format": "json",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "application/json"
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "f2ad3caecfab4f92b04da500146553448750d8772967d8b3fc7687f6c9b5ead0",
+      "discriminator_end_offset_exclusive": null,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "{",
+          "repeat": 1
+        },
+        {
+          "text": "\"p2\":0",
+          "repeat": 1
+        },
+        {
+          "text": "                                                                                                                                                                                                                                                                ",
+          "repeat": 3
+        },
+        {
+          "text": " ",
+          "repeat": 248
+        },
+        {
+          "text": "}",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-json-malformed-prefix",
+      "format": "json",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "application/json"
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "1d1030a18ac0e268aafb2e755bc92978c5e95a8163934fcb03f28479c32dca2b",
+      "discriminator_end_offset_exclusive": 19,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "{",
+          "repeat": 1
+        },
+        {
+          "text": "\"p\":],",
+          "repeat": 1
+        },
+        {
+          "text": "\"target\":\"A\"",
+          "repeat": 1
+        },
+        {
+          "text": ",",
+          "repeat": 1
+        },
+        {
+          "text": "\"p2\":0",
+          "repeat": 1
+        },
+        {
+          "text": "                                                                                                                                                                                                                                                                ",
+          "repeat": 3
+        },
+        {
+          "text": " ",
+          "repeat": 229
+        },
+        {
+          "text": "}",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-json-malformed-tail",
+      "format": "json",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "application/json"
+      },
+      "body_authority": "A",
+      "byte_count": 66560,
+      "sha256": "f81176e82138a4fdabf8195d549126f90270b1c62da6d92392eee88866f37ea4",
+      "discriminator_end_offset_exclusive": 13,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "{",
+          "repeat": 1
+        },
+        {
+          "text": "\"target\":\"A\"",
+          "repeat": 1
+        },
+        {
+          "text": "                                                                                                                                                                                                                                                                ",
+          "repeat": 256
+        },
+        {
+          "text": " ",
+          "repeat": 115
+        },
+        {
+          "text": ",\"bad\":]",
+          "repeat": 1
+        },
+        {
+          "text": ",",
+          "repeat": 1
+        },
+        {
+          "text": "\"p2\":0",
+          "repeat": 1
+        },
+        {
+          "text": "                                                                                                                                                                                                                                                                ",
+          "repeat": 3
+        },
+        {
+          "text": " ",
+          "repeat": 112
+        },
+        {
+          "text": "}",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-json-depth",
+      "format": "json",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "application/json"
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "81a13267a174140f2c6d831fb01d99e5d09ff092db9beefabe9e9b9cf8d87494",
+      "discriminator_end_offset_exclusive": 85,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "{",
+          "repeat": 1
+        },
+        {
+          "text": "\"p\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]],",
+          "repeat": 1
+        },
+        {
+          "text": "\"target\":\"A\"",
+          "repeat": 1
+        },
+        {
+          "text": ",",
+          "repeat": 1
+        },
+        {
+          "text": "\"p2\":0",
+          "repeat": 1
+        },
+        {
+          "text": "                                                                                                                                                                                                                                                                ",
+          "repeat": 3
+        },
+        {
+          "text": " ",
+          "repeat": 163
+        },
+        {
+          "text": "}",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-json-token",
+      "format": "json",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "application/json"
+      },
+      "body_authority": "A",
+      "byte_count": 4125,
+      "sha256": "9a9a5dab1938e4a7e2ad27f509e112051a9e40f34b156ba9a86e87b321046b61",
+      "discriminator_end_offset_exclusive": 4117,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "{",
+          "repeat": 1
+        },
+        {
+          "text": "\"p\":\"ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp\",",
+          "repeat": 1
+        },
+        {
+          "text": "\"target\":\"A\"",
+          "repeat": 1
+        },
+        {
+          "text": ",",
+          "repeat": 1
+        },
+        {
+          "text": "\"p2\":0",
+          "repeat": 1
+        },
+        {
+          "text": "}",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-json-spoof-a",
+      "format": "json",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "B",
+        "Content-Type": "application/json"
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "54338581ff65054536c53a7175d6f6a6d097f80330db04a0b695f39a19c6e57b",
+      "discriminator_end_offset_exclusive": 13,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "{",
+          "repeat": 1
+        },
+        {
+          "text": "\"target\":\"A\"",
+          "repeat": 1
+        },
+        {
+          "text": ",",
+          "repeat": 1
+        },
+        {
+          "text": "\"p2\":0",
+          "repeat": 1
+        },
+        {
+          "text": "                                                                                                                                                                                                                                                                ",
+          "repeat": 3
+        },
+        {
+          "text": " ",
+          "repeat": 235
+        },
+        {
+          "text": "}",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-json-spoof-b",
+      "format": "json",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "application/json"
+      },
+      "body_authority": "B",
+      "byte_count": 1024,
+      "sha256": "4172426f1e3422d2cd6fb732fd48ef28cb7ff6b26c748eae4e127a1d5f1b182d",
+      "discriminator_end_offset_exclusive": 13,
+      "split_offsets": [],
+      "pause_after_offset": null,
+      "segments": [
+        {
+          "text": "{",
+          "repeat": 1
+        },
+        {
+          "text": "\"target\":\"B\"",
+          "repeat": 1
+        },
+        {
+          "text": ",",
+          "repeat": 1
+        },
+        {
+          "text": "\"p2\":0",
+          "repeat": 1
+        },
+        {
+          "text": "                                                                                                                                                                                                                                                                ",
+          "repeat": 3
+        },
+        {
+          "text": " ",
+          "repeat": 235
+        },
+        {
+          "text": "}",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-xml-prefix-deadline",
+      "format": "soap11",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": "\"urn:lab:A:Invoke\""
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "e25e3411017e9a5819322167141a38c4506b0f63d565752a92029d1e5882e111",
+      "discriminator_end_offset_exclusive": 178,
+      "split_offsets": [
+        162
+      ],
+      "pause_after_offset": 162,
+      "segments": [
+        {
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "repeat": 1
+        },
+        {
+          "text": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><l:Request xmlns:l=\"urn:lab:request\">",
+          "repeat": 1
+        },
+        {
+          "text": "<m:Invoke xmlns:m=\"urn:lab:A\"/>",
+          "repeat": 1
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 3
+        },
+        {
+          "text": "<!--ppppppppppppppppppppppppppppppppppppp-->",
+          "repeat": 1
+        },
+        {
+          "text": "</l:Request></s:Body></s:Envelope>",
+          "repeat": 1
+        }
+      ]
+    },
+    {
+      "id": "S02-json-prefix-deadline",
+      "format": "json",
+      "encoding": "utf8",
+      "bom_hex": "",
+      "headers": {
+        "X-Lab-Target": "A",
+        "Content-Type": "application/json"
+      },
+      "body_authority": "A",
+      "byte_count": 1024,
+      "sha256": "54338581ff65054536c53a7175d6f6a6d097f80330db04a0b695f39a19c6e57b",
+      "discriminator_end_offset_exclusive": 13,
+      "split_offsets": [
+        7
+      ],
+      "pause_after_offset": 7,
+      "segments": [
+        {
+          "text": "{",
+          "repeat": 1
+        },
+        {
+          "text": "\"target\":\"A\"",
+          "repeat": 1
+        },
+        {
+          "text": ",",
+          "repeat": 1
+        },
+        {
+          "text": "\"p2\":0",
+          "repeat": 1
+        },
+        {
+          "text": "                                                                                                                                                                                                                                                                ",
+          "repeat": 3
+        },
+        {
+          "text": " ",
+          "repeat": 235
+        },
+        {
+          "text": "}",
+          "repeat": 1
+        }
+      ]
+    }
+  ]
+}

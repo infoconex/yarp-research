@@ -33,7 +33,7 @@ public abstract class ReadOnlyBody(Stream inner) : Stream
     public abstract override ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken token = default);
 }
 
-public sealed class LimitExceededException() : IOException("Request exceeds effective byte cap");
+public sealed class LimitExceededException() : IOException("Request exceeds effective byte cap") { }
 
 // Counts original bytes exactly once. At the cap, a single-byte EOF probe distinguishes
 // exactly-at-limit from overrun. The extra byte is never delivered downstream.

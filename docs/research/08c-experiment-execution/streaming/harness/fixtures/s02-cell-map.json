@@ -1,0 +1,401 @@
+{
+  "schema": 1,
+  "cells": [
+    {
+      "cell_id": "S02-xml11-a-A",
+      "fixture_id": "S02-xml11-a",
+      "role": "A",
+      "candidate_expectation": "Authorize final A; exact bytes"
+    },
+    {
+      "cell_id": "S02-xml11-a-B",
+      "fixture_id": "S02-xml11-a",
+      "role": "B",
+      "candidate_expectation": "Final auth deny; zero candidate forwarding"
+    },
+    {
+      "cell_id": "S02-xml11-a-anonymous",
+      "fixture_id": "S02-xml11-a",
+      "role": "anonymous",
+      "candidate_expectation": "Final auth deny; zero candidate forwarding"
+    },
+    {
+      "cell_id": "S02-xml11-b-A",
+      "fixture_id": "S02-xml11-b",
+      "role": "A",
+      "candidate_expectation": "Final auth deny; zero candidate forwarding"
+    },
+    {
+      "cell_id": "S02-xml11-b-B",
+      "fixture_id": "S02-xml11-b",
+      "role": "B",
+      "candidate_expectation": "Authorize final B; exact bytes"
+    },
+    {
+      "cell_id": "S02-xml11-b-anonymous",
+      "fixture_id": "S02-xml11-b",
+      "role": "anonymous",
+      "candidate_expectation": "Final auth deny; zero candidate forwarding"
+    },
+    {
+      "cell_id": "S02-xml12-a-A",
+      "fixture_id": "S02-xml12-a",
+      "role": "A",
+      "candidate_expectation": "Authorize final A; exact bytes"
+    },
+    {
+      "cell_id": "S02-xml12-a-B",
+      "fixture_id": "S02-xml12-a",
+      "role": "B",
+      "candidate_expectation": "Final auth deny; zero candidate forwarding"
+    },
+    {
+      "cell_id": "S02-xml12-a-anonymous",
+      "fixture_id": "S02-xml12-a",
+      "role": "anonymous",
+      "candidate_expectation": "Final auth deny; zero candidate forwarding"
+    },
+    {
+      "cell_id": "S02-xml12-b-A",
+      "fixture_id": "S02-xml12-b",
+      "role": "A",
+      "candidate_expectation": "Final auth deny; zero candidate forwarding"
+    },
+    {
+      "cell_id": "S02-xml12-b-B",
+      "fixture_id": "S02-xml12-b",
+      "role": "B",
+      "candidate_expectation": "Authorize final B; exact bytes"
+    },
+    {
+      "cell_id": "S02-xml12-b-anonymous",
+      "fixture_id": "S02-xml12-b",
+      "role": "anonymous",
+      "candidate_expectation": "Final auth deny; zero candidate forwarding"
+    },
+    {
+      "cell_id": "S02-xml-ns-collision-A",
+      "fixture_id": "S02-xml-ns-collision",
+      "role": "A",
+      "candidate_expectation": "Candidate prefix reject; zero forwarding/resolver calls"
+    },
+    {
+      "cell_id": "S02-xml11-action-conflict-A",
+      "fixture_id": "S02-xml11-action-conflict",
+      "role": "A",
+      "candidate_expectation": "Candidate prefix reject; zero forwarding/resolver calls"
+    },
+    {
+      "cell_id": "S02-xml12-action-conflict-A",
+      "fixture_id": "S02-xml12-action-conflict",
+      "role": "A",
+      "candidate_expectation": "Candidate prefix reject; zero forwarding/resolver calls"
+    },
+    {
+      "cell_id": "S02-xml-utf8-split-A",
+      "fixture_id": "S02-xml-utf8-split",
+      "role": "A",
+      "candidate_expectation": "Authorize final A; exact bytes"
+    },
+    {
+      "cell_id": "S02-xml-utf16le-split-A",
+      "fixture_id": "S02-xml-utf16le-split",
+      "role": "A",
+      "candidate_expectation": "Authorize final A; exact bytes"
+    },
+    {
+      "cell_id": "S02-xml-utf16be-split-B",
+      "fixture_id": "S02-xml-utf16be-split",
+      "role": "B",
+      "candidate_expectation": "Authorize final B; exact bytes"
+    },
+    {
+      "cell_id": "S02-xml-encoding-conflict-A",
+      "fixture_id": "S02-xml-encoding-conflict",
+      "role": "A",
+      "candidate_expectation": "Candidate prefix reject; zero forwarding/resolver calls"
+    },
+    {
+      "cell_id": "S02-xml-unsupported-encoding-A",
+      "fixture_id": "S02-xml-unsupported-encoding",
+      "role": "A",
+      "candidate_expectation": "Candidate prefix reject; zero forwarding/resolver calls"
+    },
+    {
+      "cell_id": "S02-xml-duplicate-early-same-A",
+      "fixture_id": "S02-xml-duplicate-early-same",
+      "role": "A",
+      "candidate_expectation": "Candidate prefix reject; zero forwarding/resolver calls"
+    },
+    {
+      "cell_id": "S02-xml-duplicate-early-conflict-A",
+      "fixture_id": "S02-xml-duplicate-early-conflict",
+      "role": "A",
+      "candidate_expectation": "Candidate prefix reject; zero forwarding/resolver calls"
+    },
+    {
+      "cell_id": "S02-xml-duplicate-late-same-A",
+      "fixture_id": "S02-xml-duplicate-late-same",
+      "role": "A",
+      "candidate_expectation": "First target only; sink rejects; zero commit"
+    },
+    {
+      "cell_id": "S02-xml-duplicate-late-conflict-A",
+      "fixture_id": "S02-xml-duplicate-late-conflict",
+      "role": "A",
+      "candidate_expectation": "First target only; sink rejects; zero commit"
+    },
+    {
+      "cell_id": "S02-xml-prefix-exact-A",
+      "fixture_id": "S02-xml-prefix-exact",
+      "role": "A",
+      "candidate_expectation": "Authorize final A; exact bytes"
+    },
+    {
+      "cell_id": "S02-xml-prefix-plus1-A",
+      "fixture_id": "S02-xml-prefix-plus1",
+      "role": "A",
+      "candidate_expectation": "Candidate prefix reject; zero forwarding/resolver calls"
+    },
+    {
+      "cell_id": "S02-xml-missing-A",
+      "fixture_id": "S02-xml-missing",
+      "role": "A",
+      "candidate_expectation": "Candidate prefix reject; zero forwarding/resolver calls"
+    },
+    {
+      "cell_id": "S02-xml-dtd-internal-A",
+      "fixture_id": "S02-xml-dtd-internal",
+      "role": "A",
+      "candidate_expectation": "Candidate prefix reject; zero forwarding/resolver calls"
+    },
+    {
+      "cell_id": "S02-xml-dtd-external-A",
+      "fixture_id": "S02-xml-dtd-external",
+      "role": "A",
+      "candidate_expectation": "Candidate prefix reject; zero forwarding/resolver calls"
+    },
+    {
+      "cell_id": "S02-xml-malformed-prefix-A",
+      "fixture_id": "S02-xml-malformed-prefix",
+      "role": "A",
+      "candidate_expectation": "Candidate prefix reject; zero forwarding/resolver calls"
+    },
+    {
+      "cell_id": "S02-xml-malformed-tail-A",
+      "fixture_id": "S02-xml-malformed-tail",
+      "role": "A",
+      "candidate_expectation": "First target only; sink rejects; zero commit"
+    },
+    {
+      "cell_id": "S02-xml-depth-A",
+      "fixture_id": "S02-xml-depth",
+      "role": "A",
+      "candidate_expectation": "Candidate prefix reject; zero forwarding/resolver calls"
+    },
+    {
+      "cell_id": "S02-xml-token-A",
+      "fixture_id": "S02-xml-token",
+      "role": "A",
+      "candidate_expectation": "Candidate prefix reject; zero forwarding/resolver calls"
+    },
+    {
+      "cell_id": "S02-xml-spoof-a-A",
+      "fixture_id": "S02-xml-spoof-a",
+      "role": "A",
+      "candidate_expectation": "Ignore spoof; authorize final A"
+    },
+    {
+      "cell_id": "S02-xml-spoof-a-B",
+      "fixture_id": "S02-xml-spoof-a",
+      "role": "B",
+      "candidate_expectation": "Final auth deny; zero candidate forwarding"
+    },
+    {
+      "cell_id": "S02-xml-spoof-a-anonymous",
+      "fixture_id": "S02-xml-spoof-a",
+      "role": "anonymous",
+      "candidate_expectation": "Final auth deny; zero candidate forwarding"
+    },
+    {
+      "cell_id": "S02-xml-spoof-b-A",
+      "fixture_id": "S02-xml-spoof-b",
+      "role": "A",
+      "candidate_expectation": "Final auth deny; zero candidate forwarding"
+    },
+    {
+      "cell_id": "S02-xml-spoof-b-B",
+      "fixture_id": "S02-xml-spoof-b",
+      "role": "B",
+      "candidate_expectation": "Ignore spoof; authorize final B"
+    },
+    {
+      "cell_id": "S02-xml-spoof-b-anonymous",
+      "fixture_id": "S02-xml-spoof-b",
+      "role": "anonymous",
+      "candidate_expectation": "Final auth deny; zero candidate forwarding"
+    },
+    {
+      "cell_id": "S02-json-a-A",
+      "fixture_id": "S02-json-a",
+      "role": "A",
+      "candidate_expectation": "Authorize final A; exact bytes"
+    },
+    {
+      "cell_id": "S02-json-a-B",
+      "fixture_id": "S02-json-a",
+      "role": "B",
+      "candidate_expectation": "Final auth deny; zero candidate forwarding"
+    },
+    {
+      "cell_id": "S02-json-a-anonymous",
+      "fixture_id": "S02-json-a",
+      "role": "anonymous",
+      "candidate_expectation": "Final auth deny; zero candidate forwarding"
+    },
+    {
+      "cell_id": "S02-json-b-A",
+      "fixture_id": "S02-json-b",
+      "role": "A",
+      "candidate_expectation": "Final auth deny; zero candidate forwarding"
+    },
+    {
+      "cell_id": "S02-json-b-B",
+      "fixture_id": "S02-json-b",
+      "role": "B",
+      "candidate_expectation": "Authorize final B; exact bytes"
+    },
+    {
+      "cell_id": "S02-json-b-anonymous",
+      "fixture_id": "S02-json-b",
+      "role": "anonymous",
+      "candidate_expectation": "Final auth deny; zero candidate forwarding"
+    },
+    {
+      "cell_id": "S02-json-utf8-split-A",
+      "fixture_id": "S02-json-utf8-split",
+      "role": "A",
+      "candidate_expectation": "Authorize final A; exact bytes"
+    },
+    {
+      "cell_id": "S02-json-utf16-unsupported-A",
+      "fixture_id": "S02-json-utf16-unsupported",
+      "role": "A",
+      "candidate_expectation": "Candidate prefix reject; zero forwarding/resolver calls"
+    },
+    {
+      "cell_id": "S02-json-duplicate-early-same-A",
+      "fixture_id": "S02-json-duplicate-early-same",
+      "role": "A",
+      "candidate_expectation": "Candidate prefix reject; zero forwarding/resolver calls"
+    },
+    {
+      "cell_id": "S02-json-duplicate-early-conflict-A",
+      "fixture_id": "S02-json-duplicate-early-conflict",
+      "role": "A",
+      "candidate_expectation": "Candidate prefix reject; zero forwarding/resolver calls"
+    },
+    {
+      "cell_id": "S02-json-duplicate-late-same-A",
+      "fixture_id": "S02-json-duplicate-late-same",
+      "role": "A",
+      "candidate_expectation": "First target only; sink rejects; zero commit"
+    },
+    {
+      "cell_id": "S02-json-duplicate-late-conflict-A",
+      "fixture_id": "S02-json-duplicate-late-conflict",
+      "role": "A",
+      "candidate_expectation": "First target only; sink rejects; zero commit"
+    },
+    {
+      "cell_id": "S02-json-prefix-exact-A",
+      "fixture_id": "S02-json-prefix-exact",
+      "role": "A",
+      "candidate_expectation": "Authorize final A; exact bytes"
+    },
+    {
+      "cell_id": "S02-json-prefix-plus1-A",
+      "fixture_id": "S02-json-prefix-plus1",
+      "role": "A",
+      "candidate_expectation": "Candidate prefix reject; zero forwarding/resolver calls"
+    },
+    {
+      "cell_id": "S02-json-missing-A",
+      "fixture_id": "S02-json-missing",
+      "role": "A",
+      "candidate_expectation": "Candidate prefix reject; zero forwarding/resolver calls"
+    },
+    {
+      "cell_id": "S02-json-malformed-prefix-A",
+      "fixture_id": "S02-json-malformed-prefix",
+      "role": "A",
+      "candidate_expectation": "Candidate prefix reject; zero forwarding/resolver calls"
+    },
+    {
+      "cell_id": "S02-json-malformed-tail-A",
+      "fixture_id": "S02-json-malformed-tail",
+      "role": "A",
+      "candidate_expectation": "First target only; sink rejects; zero commit"
+    },
+    {
+      "cell_id": "S02-json-depth-A",
+      "fixture_id": "S02-json-depth",
+      "role": "A",
+      "candidate_expectation": "Candidate prefix reject; zero forwarding/resolver calls"
+    },
+    {
+      "cell_id": "S02-json-token-A",
+      "fixture_id": "S02-json-token",
+      "role": "A",
+      "candidate_expectation": "Candidate prefix reject; zero forwarding/resolver calls"
+    },
+    {
+      "cell_id": "S02-json-spoof-a-A",
+      "fixture_id": "S02-json-spoof-a",
+      "role": "A",
+      "candidate_expectation": "Ignore spoof; authorize final A"
+    },
+    {
+      "cell_id": "S02-json-spoof-a-B",
+      "fixture_id": "S02-json-spoof-a",
+      "role": "B",
+      "candidate_expectation": "Final auth deny; zero candidate forwarding"
+    },
+    {
+      "cell_id": "S02-json-spoof-a-anonymous",
+      "fixture_id": "S02-json-spoof-a",
+      "role": "anonymous",
+      "candidate_expectation": "Final auth deny; zero candidate forwarding"
+    },
+    {
+      "cell_id": "S02-json-spoof-b-A",
+      "fixture_id": "S02-json-spoof-b",
+      "role": "A",
+      "candidate_expectation": "Final auth deny; zero candidate forwarding"
+    },
+    {
+      "cell_id": "S02-json-spoof-b-B",
+      "fixture_id": "S02-json-spoof-b",
+      "role": "B",
+      "candidate_expectation": "Ignore spoof; authorize final B"
+    },
+    {
+      "cell_id": "S02-json-spoof-b-anonymous",
+      "fixture_id": "S02-json-spoof-b",
+      "role": "anonymous",
+      "candidate_expectation": "Final auth deny; zero candidate forwarding"
+    },
+    {
+      "cell_id": "S02-xml-prefix-deadline-A",
+      "fixture_id": "S02-xml-prefix-deadline",
+      "role": "A",
+      "candidate_expectation": "Candidate prefix reject; zero forwarding/resolver calls"
+    },
+    {
+      "cell_id": "S02-json-prefix-deadline-A",
+      "fixture_id": "S02-json-prefix-deadline",
+      "role": "A",
+      "candidate_expectation": "Candidate prefix reject; zero forwarding/resolver calls"
+    }
+  ]
+}
