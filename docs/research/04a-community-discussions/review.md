@@ -1,24 +1,20 @@
 # Multidisciplinary review and acceptance checklist
 
-- Architecture/.NET: extension-first remains justified; do not collapse transform applicability, validation and plugin activation into one contract. Source-level corroboration narrow.
-- Community/governance: explicit historical demand and responses but no population inference; identify actual historical roles if possible; preserve closed unanswered records and distinguish decisions from advice.
-- Security: in-process third-party modules carry host trust; validate UI access, secrets, package integrity and configuration safety before reuse. No security audit performed.
-- Operations/reliability: treat route removal and drain evidence separately; avoid assuming counter absence or GC determines completion. Source and accepted experiment reconciliation still needed.
-- Performance/networking: early response and partial body errors deserve protocol/intermediary-specific evidence; user reports are not causal benchmarks. Avoid buffering whole requests to hide failure.
-- Evidence quality: analytical review by assistant, not independent human reviewers; no executable code, experiments or deployment. Data/table counts reconciled programmatically during artifact creation; SVG source authored with explicit canvas; not independently browser-rendered. Exact UTC timestamps, comment permalinks, full source tests and current release crosschecks missing. Public cache retrieval can return different vintages; no terminal or provider denominator. Further public retrieval possible, not all accessible records reviewed.
+- Architecture/.NET: extension-first and configured/direct forwarding boundary; source/test assertions corroborate panic default and named limiter policy. Do not assume safe reassignment or arbitrary plugin runtime.
+- Community/governance: complete returned population metadata, not every answer substantive; distinguish role, advice, proposal, implementation and release.
+- Security: trusted host modules, claims-based routing allowlist/authorization, authenticated cache isolation, safe management access. No security audit.
+- Operations/reliability: health versus admission, unknown startup state, applied config versus draining; existing accepted defects remain controlling.
+- Performance/networking: protocol queues and reported slow uploads are scenario evidence, not verified measurements; no new experiments.
+- Evidence quality: analytic assistant review, not independent human peer review. Corpus structurally complete, corrected text independently retrieved. Title screening is heuristic and selected bodies/answers were examined; full semantic review and broader source/release/issue verification remain pending.
 
-## Checklist
+- [x] Authorization and scoped repo ownership verified.
+- [x] All 352 returned discussions, five categories, state/answer totals independently reconciled.
+- [x] Full API thread, comment, reply and answer retrieval verified; encoding corrected in place.
+- [x] Population metrics and title screening.
+- [x] Previously accepted 13 closure records and exact revisions recorded.
+- [x] Significant additional findings and selected stable source/tests verified.
+- [ ] All-thread semantic review including remaining reply chains; maintainer decision and claim disposition completeness.
+- [ ] Broader source/release/linked issue verification, contribution ranking and final reconciliation.
+- [ ] Final owner acceptance.
 
-- [x] Authorization, scope, permissions, initial owned state verified.
-- [x] All five visible category names identified and listing access probed.
-- [x] 14 canonical unique records and visible thread counts recorded; open and closed represented.
-- [x] Significant preliminary leads and narrow technical verification documented.
-- [x] 13 predecessor closure records read and exact accepted revisions recorded.
-- [x] Independent proposed deltas preserved; no shared records changed.
-- [ ] Stable complete category/state enumeration and provider reconciliation.
-- [ ] Full corpus thread/comment/reply/answer coverage and exact permalinks.
-- [ ] Complete engineering verification and demand/responsiveness analysis.
-- [ ] Full predecessor reconciliation and final quality review.
-- [ ] Formal owner acceptance of exact final assessment or explicit bounded scope disposition.
-
-**Recommendation: retain OPEN, do not accept as final.** A separate read-only GraphQL export with actual pagination would address the principal access/coverage blocker; it must not use the reserved experimental workstation. If owner explicitly elects to accept only this limited checkpoint, document that separately, not as full-corpus assessment. No new authorization implied.
+Keep OPEN — no additional owner collection required. Routine work-in-progress corrections made directly; Git history records prior versions. No changes to accepted assessments, experimental reservations or upstream.

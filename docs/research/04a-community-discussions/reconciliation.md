@@ -17,3 +17,15 @@ Read all 13 formal closure records at the exact closure revisions in [register](
 - **8B:** [Closure](https://github.com/infoconex/yarp-research/blob/4ee268fae42f3c2a08feafe8d9a926e879ae98f1/docs/research/08b-experiment-design/README.md); [accepted assessment](https://github.com/infoconex/yarp-research/commit/1174e56b42f1e487ad3bb3c01d0e6b00d182fc5a). Propose later overlap review for early upstream rejection and drain observation; no change to approved matrix.
 
 No validated contradiction or supersession. Accepted 8A.1 and 8A.2 results not derived from discussions and remain bounded to pinned baselines. 8C science not authorized at registration; no reliance on its results. Proposed changes only; central integration requires owner acceptance. No shared writes or new validation IDs assigned.
+
+## Additional proposed deltas from corrected corpus
+
+- 2/6C: #2182/#2566 and source-verified InMemoryConfigProvider.Update reinforce immutable snapshots and explicit activation visibility; #1846 historical atomic wording does not establish transactional apply or rollback. #2709/#1144 distinguish panic fallback from strict readiness.
+- 5: #880 route emulator and #1124/#1870 dashboard demand complement existing candidate feasibility; no new UI selected.
+- 6A: #2216 SOAP HTTP guidance corroborates prior source assessment; #2232 self-reported upload/flow-control question does not replace approved workload validation.
+- 6B: #2684 confirms demand for declarative limiter creation; source-verified route string is only policy reference; no shared global counter established.
+- 7A/7B: #1942 and #1872 add user scenarios around layered redundancy and self-registration. #2709/#1144 source-verified behavior reinforces local readiness/admission distinction.
+- 8A.2: #2767 recommends reassignment as one manual option historically; accepted counter/availability/affinity findings still control. No endorsement of unrestricted reassignment.
+- 8B: early rejection, drain, queueing, startup readiness and declarative admission are overlap-review candidates only; no changes to accepted matrix.
+
+No accepted record changed. Full thematic/technical reconciliation remains pending.

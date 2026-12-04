@@ -35,3 +35,5 @@ The Stage 2 script is not yet qualified against live GraphQL or executed in Powe
 ```
 
 This uses stage2-unicode-verification and writes Downloads\yarp-4a-unicode-verification.zip. Only 54 affected threads, final metadata, schema and filtered count queries are retrieved. Do not rerun original collection. Upload the new ZIP privately. The corrected mode has not been executed yet; any errors should be reported. Earlier unqualified wording above is historical; original collection and resume have passed, corrected encoding mode pending.
+
+**Current status:** Unicode verification completed successfully. All 54 corrected records replaced the affected records in the working corpus; all independent counts match. No further collection requested. Earlier execution instructions describe reproducibility, not a pending owner action. See [collection validation](../stage2-collection-validation.md).

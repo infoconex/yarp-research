@@ -1,41 +1,22 @@
 # Activity 4A — GitHub Community Discussions Assessment
 
-**OPEN — Stage 1 metadata enumeration verified; full thread collection pending. Not ready for final assessment acceptance.** 2026-12-04 UTC. Owner approved bounded research at [2d995560](https://github.com/infoconex/yarp-research/commit/2d995560b0fd1ea23ee689c5d89b3ca584635e68). [Controlling prompt](../../coordination/prompts/4a.md). No experiments, implementation, upstream interaction, lab reservation or central changes.
+**OPEN — corpus collection complete; substantive engineering assessment in progress.** 2026-12-04 UTC. Authorized [2d995560](https://github.com/infoconex/yarp-research/commit/2d995560b0fd1ea23ee689c5d89b3ca584635e68); [controlling prompt](../../coordination/prompts/4a.md).
 
-## Historical partial checkpoint assessment
+All 352 API-visible discussions, five categories, 530 comments, 780 replies and 337 marked answers retrieved and reconciled; independent category/state/answer filters match, no inventory drift observed. Replaced all 54 misdecoded records using corrected API collection. No additional owner collection needed. Not an atomic snapshot or claim about invisible/deleted content. No full-corpus substantive review claim yet.
 
-All five visible categories were reached; open listings in all five and closed listings in General/Q&A were retrieved. Fourteen canonical discussions (2020–2026) are recorded, including five closed; visible body/comment/reply counts reconcile for those fourteen, but this is not the total corpus and cached pages vary by date. No provider total, complete pagination, current-state guarantee or population response rate. Public listing probes are systematic but individual deep reviews purposively selected; more public pages remain available. Three closed-category filter requests and the global page-2/closed probes failed. Authenticated connector rejects Discussions endpoints; direct public network retrieval unavailable in this environment. Read [coverage](coverage.md).
+![Coverage summary](assets/coverage.svg)
 
-Material leads: #1935 historical route/global plugin demand and supported handler hook; #2968/#1501 early backend rejection and 502; #3034 YARPad additional UI candidate; #2869/#2942 drain observability; #2947 transform applicability semantics; #3082 package/container release distinction. Extension-first and reuse-first remain appropriate; no marketplace/product selection, new defect reproduction or change to accepted specifications.
+## Emerging findings
 
-![Coverage boundary](assets/coverage.svg)
+- Health selection defaults to panic fallback when all unhealthy; HealthyAndUnknown filters unhealthy, but still allows unknown startup state (#2709/#1144); pinned source and tests inspected.
+- Declarative rate-limiter creation requested; native route references named policy (#2684); source verified.
+- Explicit plugin/handler, route-specific module and aggregation demand (#1935/#2633), not evidence of marketplace demand.
+- Configuration composition and incremental updates need a host/provider contract (#2182/#2566/#1572); route preview idea (#880), health reporting (#1124/#1870), YARPad candidate (#3034), and drain completion (#2869/#2942) complement management feasibility.
+- Early backend rejection/502 (#2968/#1501) and workload reports remain leads, not new reproductions.
+- Historical response rates are strong but creation volume has declined; 2026 has just three discussions. No adoption or SLA inference.
 
-## Checkpoint artifacts
+## Research files
 
-- [Methodology and inventory field dictionary](methodology.md)
-- [Coverage and retrieval log](coverage.md)
-- [Canonical thread inventory](data/discussions.csv)
-- [Claim/evidence and maintainer decision register](claims.md)
-- [Community engagement](engagement.md)
-- [Thematic, plugin, management and production assessment](themes.md)
-- [Contribution opportunities](opportunities.md)
-- [Accepted research reconciliation](reconciliation.md) and [revision register](data/reconciliation.csv)
-- [Multidisciplinary review, limitations and acceptance checklist](review.md)
+[Coverage](coverage.md) · [Collection validation](stage2-collection-validation.md) · [Inventory](data/discussions.csv) · [Methodology](methodology.md) · [Engagement](engagement.md) · [Claims and decisions](claims.md) · [Themes](themes.md) · [Opportunities](opportunities.md) · [Reconciliation](reconciliation.md) · [Review](review.md) · [Collection scripts](scripts/README.md).
 
-Do not close from this checkpoint. Restore reliable read-only pagination or arrange a separate authorized export without using the reserved workstation. Resume with actual category/state totals, per-thread and per-reply cursors, stable boundaries and deduplicated IDs. Preserve current findings as dated observations. Formal acceptance of a complete or explicitly owner-bounded assessment is separate.
-
-## Approved continuation — 2026-12-04
-
-Owner approved retaining this activity open and pursuing the read-only GraphQL export. See [staged collection procedure](graphql-export.md). Stage 1 subsequently completed; see validation below. No final acceptance or closure. Existing checkpoint unchanged.
-
-## Stage 1 inventory verified — 2026-12-04
-
-[Inventory validation](stage1-inventory-validation.md): 352 unique discussions across five categories and eight terminally reconciled pages; 530 top-level comments, 17 closed, 337 marked answered. Provider metadata denominator established for this connection, not full-text review or atomic snapshot. Historical checkpoint limitations above describe the earlier retrieval phase. Stage 2 private collection pending; no shared records or accepted assessments changed.
-
-## Versioned collection tools
-
-[PowerShell scripts and run instructions](scripts/README.md). Stage 1 metadata already validated; do not repeat it. Stage 2 [five-thread qualification](stage2-qualification.md) passed; full collection subsequently passed structural reconciliation (see below). Raw collection data stays outside the repository. No change to experiment reservations or acceptance status.
-
-## Stage 2 full collection — 2026-12-04
-
-[Collection validation and encoding correction](stage2-collection-validation.md): 352/352 threads, 530 comments, 780 replies, 337 answers resolved; original and final metadata ID sets match. Correctable encoding error affects 54 threads; targeted verification and independent counts pending. Full content review and acceptance remain open. Original evidence preserved. No other activity changed.
+[Stage 1 validation](stage1-inventory-validation.md) and [five-thread qualification](stage2-qualification.md) record the completed initial checks. Existing accepted research and Activity 8C unchanged. No software implementation, experiments, upstream communication or formal closure. All routine corrections apply in place; only material accepted-result changes require separate disposition. Raw corpus private.
