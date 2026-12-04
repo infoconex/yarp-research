@@ -9,6 +9,10 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
+    <Compile Include="LoopbackHost.cs" />
+    <Compile Include="FunctionalCases.cs" />
+    <Compile Include="CrTrace.cs" />
+    <Compile Include="RecordedClock.cs" />
     <PackageReference Include="Yarp.ReverseProxy" Version="[2.3.0]" Condition="'$(ProductPath)' == ''" />
     <Reference Include="Yarp.ReverseProxy" Condition="'$(ProductPath)' != ''">
       <HintPath>$(ProductPath)</HintPath>

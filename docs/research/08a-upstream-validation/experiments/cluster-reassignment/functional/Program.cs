@@ -1,22 +1,25 @@
-// Qualification-only public API host; no experimental case dispatcher.
+// Candidate functional dispatcher; package.py currently permits qualification only.
 using System.Reflection;
-using System.Text.Json;
 using Yarp.ReverseProxy.Forwarder;
+using Yarp.Research.ClusterReassignment;
 
-if (args.Length != 1 || args[0] != "identity")
-    throw new InvalidOperationException("Only identity qualification is implemented.");
-var product = typeof(IHttpForwarder).Assembly;
-var trace = Environment.GetEnvironmentVariable("CR_TRACE") ?? throw new InvalidOperationException("CR_TRACE required");
-File.AppendAllText(trace, JsonSerializer.Serialize(new
+internal static class Program
 {
-    kind = "identity",
-    detail = new
+    public static async Task<int> Main(string[] args)
     {
-        runtime = Environment.Version.ToString(),
-        core = typeof(object).Assembly.Location,
-        aspnet = typeof(WebApplication).Assembly.Location,
-        product = product.Location,
-        informational = product.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
+        var t=new CrTrace();
+        try
+        {
+            if(args.Length!=1)throw new InvalidOperationException("One case required");
+            var product=typeof(IHttpForwarder).Assembly;
+            t.Event("identity",new {runtime=Environment.Version.ToString(),core=typeof(object).Assembly.Location,
+                aspnet=typeof(WebApplication).Assembly.Location,product=product.Location,
+                informational=product.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion});
+            if(args[0]=="identity")return 0;
+            if(args[0]=="control")await FunctionalCases.Control(t);
+            else throw new InvalidOperationException("Scientific execution disabled during candidate qualification");
+            t.Complete();return t.Failures.Count==0?0:1;
+        }
+        catch(Exception ex){t.Event("infrastructure-or-control-failure",new {exceptionType=ex.GetType().FullName});Console.Error.WriteLine(ex.GetType().FullName);return 2;}
     }
-}) + "\n");
-return 0;
+}

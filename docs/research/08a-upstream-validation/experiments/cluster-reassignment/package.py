@@ -204,8 +204,10 @@ def prepare_lane(lane, run, prior):
         output_name="Yarp.ReverseProxy.Tests"
     else:
         source=work/"host"; source.mkdir(); cwd=source
-        for name in ("Program.cs","ClusterReassignment.Functional.csproj"):
+        for name in ("Program.cs","LoopbackHost.cs","FunctionalCases.cs","ClusterReassignment.Functional.csproj"):
             shutil.copyfile(P/"functional"/name,source/name)
+        for name in ("CrTrace.cs","RecordedClock.cs"):
+            shutil.copyfile(P/"harness"/name,source/name)
         write(source/"global.json",{"sdk":{"version":spec["sdk"],"rollForward":"disable","allowPrerelease":True}})
         config=source/"NuGet.config"
         config.write_text('<?xml version="1.0"?><configuration><packageSources><clear/><add key="nuget.org" value="https://api.nuget.org/v3/index.json"/></packageSources></configuration>\n')
@@ -306,7 +308,8 @@ def invoke_unit(lane, info, method, folder, expected=1, trace=False, limit=30):
 def invoke_functional(lane,info,case,folder):
     folder.mkdir(parents=True,exist_ok=False)
     env=env_for(lane,PRODUCT/lane); env["CR_TRACE"]=str(folder/"trace.jsonl")
-    require(case=="identity","qualification-only functional host")
+    require(case in ("identity","control"),"qualification-only functional host")
+    env["CR_REQUEST_LIMIT"]="2000"
     dll=pathlib.Path(info["dll"])
     rc=call([dotnet(lane),dll,case],folder/"stdout-stderr.log",env,dll.parent,30,True)
     return rc,rc==0
@@ -433,11 +436,14 @@ def main():
                     for index,(method,count) in enumerate(CONTROLS,1):
                         rc0,passed=invoke_unit(lane,prior["lanes"][lane],method,run/"controls"/lane/str(index),count)
                         require(rc0==0 and passed,"upstream named baseline control failed")
-                manifest["qualification"]="EXACT_BINDINGS_AND_NAMED_CONTROLS_PASS; scientific harness and its controls still pending"
+                for lane in ("S-functional","M-functional"):
+                    rc0,passed=invoke_functional(lane,prior["lanes"][lane],"control",run/"controls"/lane/"loopback")
+                    require(rc0==0 and passed,"loopback baseline control failed")
+                manifest["qualification"]="EXACT_BINDINGS_AND_NAMED_CONTROLS_AND_LOOPBACK_BASELINE_PASS; scientific execution pending"
                 write(QUALIFIED,normalized)
                 write(run/"requests.json",requests)
                 manifest["status"]="QUALIFIED_FOUNDATION_FOR_PACKAGE_REVIEW_REQUIRED"; rc=0
-                manifest["scientific_status"]="NOT RUN; no CR case harness in this revision"
+                manifest["scientific_status"]="NOT RUN; scientific dispatcher disabled"
                 save_rows(run,rows,assertions)
             check_resources(phase=="runner")
         except Exception:
