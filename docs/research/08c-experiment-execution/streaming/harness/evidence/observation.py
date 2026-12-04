@@ -75,7 +75,7 @@ def observed_request(rows,correlation,client,expected,calibration,complete):
         "client_response_bytes":response.get("Bytes"),"client_response_sha256":response.get("Sha256"),
         "client_protocol":(client or {}).get("Protocol"),
         "sink_protocol":{"HTTP/1.1":"1.1","HTTP/2":"2.0"}.get(protocol["detail"]) if protocol else None,
-        "trailer_disposition":(client or {}).get("Trailer") if client else None,
+        "trailer_disposition":((client or {}).get("Trailer") or "absent") if client and client.get("Error") is None else None,
         "forwarded_attempts":len(send),"logical_forwarded_attempts":len(events(x,"outbound-handler-send","proxy")),
         "commits":len(commit),"sink_target":target,"unauthorized_forwards":unauthorized,
         "wrong_target_count":wrong,"resolver_access_count":len(events(rows,"resolver-sentinel-hit")),
@@ -91,16 +91,13 @@ def observed_request(rows,correlation,client,expected,calibration,complete):
         outcome["early_outbound_proven"]=before(single(events(x,"generator-first-response","generator")),
                                                   single(events(x,"sink-last-response")),calibration)
     else:
-        outcome["early_outbound_proven"]=before(single(events(x,"sink-first-read")),
-                                                  single(events(x,"inbound-eof","proxy")),calibration)
+        final=single(events(x,"inbound-eof","proxy")) or single(events(x,"inbound-last-declared-byte","proxy"))
+        outcome["early_outbound_proven"]=before(single(events(x,"sink-first-read")),final,calibration)
     return outcome
 
 def classification_result(rows,correlation,client,expectation,calibration,*,complete,controls_valid):
     observed=observed_request(rows,correlation,client,expectation,calibration,complete)
     result=assess("S02",observed,expectation,controls_valid=controls_valid,evidence_complete=complete)
-    # The shared reducer does not yet enforce all terminal and attempt
-    # predicates. Preserve the observation but never upgrade it to PASS.
-    if result["status"]=="PASS":
-        result["status"]="INCONCLUSIVE"
-        result["reason"]="Terminal rejection/reset and transport correlation review not integrated"
-    return {"expected":expectation,"observed":observed,"verdict":result}
+    # Terminal and physical attempt predicates are applied by science_evidence.
+    # This lower-level helper alone is not a final scientific verdict.
+    return {"expected":expectation,"observed":observed,"verdict":result,"final_verdict":False}
