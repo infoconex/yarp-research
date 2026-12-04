@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "source_manifest": {
+    "revision": "93d06245b93ca56cc6db8d7001a519b7eb83c7db",
+    "path": "docs/research/08a-upstream-validation/experiments/labs/community/inputs.json",
+    "blob": "fadae5c47624791de0ea7e012f730e42e99f3671"
+  },
+  "base": "ubuntu@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+  "upstream": {
+    "stable": "4154b6d1eaa0712597e3482f817b400b55268cae",
+    "main": "6ec4b30efe64088fc6861da0f27e5e69addc8221"
+  },
+  "lanes": {
+    "S": {
+      "sdk": "10.0.100",
+      "tfm": "net10.0",
+      "runtime": "10.0.15",
+      "product": "Yarp.ReverseProxy 2.3.0 net8 assembly",
+      "yarp": "[2.3.0]",
+      "hashing": "[8.0.0]"
+    },
+    "M": {
+      "sdk": "12.0.100-alpha.1.26555.106",
+      "tfm": "net10.0",
+      "runtime": "10.0.15",
+      "product": "unchanged M source-built assembly",
+      "arcade": "12.0.0-beta.26569.6",
+      "hashing": "[8.0.0]"
+    }
+  },
+  "artifacts": [
+    {
+      "kind": "sdk",
+      "version": "12.0.100-alpha.1.26555.106",
+      "file": "dotnet-sdk-12.0.100-alpha.1.26555.106-linux-x64.tar.gz",
+      "url": "https://ci.dot.net/public/Sdk/12.0.100-alpha.1.26555.106/dotnet-sdk-12.0.100-alpha.1.26555.106-linux-x64.tar.gz",
+      "sha512": "c5696e102ffc6dbb73c3c926b5daf36fc6fac8fe781a880414d8a98651dd5fd34d7717697279f268fb91ff6e626274d1ff5bb3b243de3c9852518a1b102a3c99",
+      "checksum_source": "https://ci.dot.net/public-checksums/Sdk/12.0.100-alpha.1.26555.106/dotnet-sdk-12.0.100-alpha.1.26555.106-linux-x64.tar.gz.sha512"
+    },
+    {
+      "kind": "sdk",
+      "version": "10.0.100",
+      "file": "dotnet-sdk-10.0.100-linux-x64.tar.gz",
+      "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.100/dotnet-sdk-10.0.100-linux-x64.tar.gz",
+      "sha512": "f78dbac30c9af2230d67ff5c224de3a5dbf63f8a78d1c206594dedb80e6909d2cc8a9d865d5105c72c2fd2aa266fc0c6c77dedac60408cbccf272b116bd11b07",
+      "checksum_source": "https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/10.0/releases.json"
+    },
+    {
+      "kind": "aspnetcore-runtime",
+      "version": "10.0.15",
+      "file": "aspnetcore-runtime-10.0.15-linux-x64.tar.gz",
+      "url": "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.15/aspnetcore-runtime-10.0.15-linux-x64.tar.gz",
+      "sha512": "704751c6d671b720935a18849e8f10cdb6938549e9cf25493050ebc838a95eb5cb1caa9936d2edae3b85c5975778ed926e9b736e3a2582d861411babba3229c3",
+      "checksum_source": "https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/10.0/releases.json"
+    }
+  ],
+  "limits": {
+    "prepare": {
+      "cpu": 2,
+      "memory": 4294967296,
+      "pids": 256,
+      "wall_seconds": 2400
+    },
+    "qualification": {
+      "cpu": 4,
+      "memory": 4294967296,
+      "pids": 512,
+      "wall_seconds": 900,
+      "requests": 256,
+      "traffic_bytes": 17179869184
+    },
+    "science": {
+      "wall_seconds": 33000,
+      "group_minutes": {
+        "S01": 30,
+        "S02": 70,
+        "S03": 110,
+        "S04": 215,
+        "S05": 100,
+        "S06": 25
+      }
+    },
+    "overall": {
+      "wall_seconds": 37800,
+      "requests": 9000,
+      "traffic_bytes": 279172874240
+    },
+    "minimum_backing_bytes": 42949672960,
+    "raw_evidence_bytes": 2147483648,
+    "zip_bytes": 209715200,
+    "inflight": 4,
+    "extra_swap_bytes": 0
+  },
+  "roles": {
+    "generator": {
+      "cpu": 0.75,
+      "memory": 536870912,
+      "pids": 96
+    },
+    "proxy": {
+      "cpu": 2,
+      "memory": 2147483648,
+      "pids": 192
+    },
+    "sink_a": {
+      "cpu": 0.375,
+      "memory": 536870912,
+      "pids": 64
+    },
+    "sink_b": {
+      "cpu": 0.375,
+      "memory": 536870912,
+      "pids": 64
+    },
+    "collector": {
+      "cpu": 0.5,
+      "memory": 536870912,
+      "pids": 96
+    }
+  }
+}

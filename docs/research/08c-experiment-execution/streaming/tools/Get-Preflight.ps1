@@ -10,6 +10,8 @@ param(
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+if ($ReservationId -eq '8C1-QUAL-20261203-01') { throw 'Historical reservation suspended; new identifier required' }
+if ($GrantRecord -ne 'docs/coordination/resource-reservations.md') { throw 'Canonical reservation record required' }
 if (-not $ConfirmActiveCentralGrant) { throw 'Central grant must be independently confirmed active' }
 if ($GrantRecord.Contains('..')) { throw 'Invalid central record path' }
 $root = Split-Path -Parent $PSScriptRoot
@@ -30,6 +32,15 @@ $rev = (GitText @('rev-parse','HEAD')).Trim()
 if ($LASTEXITCODE -ne 0) { throw 'Checkout does not contain the supplied central grant' }
 $record = GitText @('show',"$($GrantRevision):$GrantRecord")
 if (-not $record.Contains($ReservationId) -or $record -notmatch '8C\.1') { throw 'Supplied grant record does not identify 8C.1 and token' }
+# Current checked-out record must also have exactly one active table entry.
+# This does not check live remote HEAD; separately confirm current main before any local session.
+$current = GitText @('show',"HEAD:$GrantRecord")
+$active = @($current -split '\r?\n' | Where-Object { $_ -match '^\|\s*[^|]+\|\s*[^|]+\|\s*[^|]+\|\s*ACTIVE\s*\|' })
+$tokenPattern = '^\|\s*' + [regex]::Escape($ReservationId) + '\s*\|\s*8C\.1\s*\|'
+if ($active.Count -ne 1 -or $active[0] -notmatch $tokenPattern -or
+    $active[0] -notmatch 'qualification' -or $active[0] -notmatch 'preflight') {
+    throw 'No matching exclusive active qualification grant in checkout'
+}
 if ((GitText @('status','--porcelain')).Trim()) { throw 'Clean checkout required; preserve existing files' }
 # The record check is not a distributed lock or current grant-status parser.
 # Coordinator/owner confirmation is required; never infer active grant from historical text.

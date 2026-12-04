@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeFrameworkVersion>10.0.15</RuntimeFrameworkVersion>
+    <RollForward>Disable</RollForward>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <OutputType>Library</OutputType>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <BuildInParallel>false</BuildInParallel>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.IO.Hashing" Version="[8.0.0]" />
+    <PackageReference Include="Yarp.ReverseProxy" Version="[2.3.0]" Condition="'$(ProductLane)' == 'S'" />
+    <Reference Include="Yarp.ReverseProxy" Condition="'$(ProductLane)' == 'M'">
+      <HintPath>$(ProductPath)</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="CheckLane" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(ProductLane)' != 'S' And '$(ProductLane)' != 'M'" Text="Explicit S or M lane required" />
+    <Error Condition="'$(ProductLane)' == 'M' And !Exists('$(ProductPath)')" Text="Pinned source-built product required" />
+  </Target>
+</Project>
