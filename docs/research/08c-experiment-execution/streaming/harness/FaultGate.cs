@@ -7,7 +7,7 @@ namespace StreamingLab;
 public enum GatePhase
 {
     Classifier, Connect, Headers, MidUpload, MidResponse, ClientRead,
-    BeforeBody, PostCommit
+    BeforeBody, PostCommit, FixtureSplit1, FixtureSplit2
 }
 public enum GateDecision { Release, Abort, Shutdown }
 

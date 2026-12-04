@@ -13,7 +13,8 @@ namespace StreamingLab;
 
 public sealed record ProxyOptions(string Mode, TransportProfile Transport,
     TimeSpan ActivityTimeout, TimeSpan? TotalTimeout, string? LockedFeature,
-    string? LockedCorrelation = null, FaultHooks? Hooks = null, NegativeReplayPlan? NegativeReplay = null);
+    string? LockedCorrelation = null, FaultHooks? Hooks = null, NegativeReplayPlan? NegativeReplay = null,
+    IReadOnlyDictionary<string,int[]>? SplitOffsets = null);
 
 public static class ProxyHost
 {
@@ -106,7 +107,8 @@ public static class ProxyHost
                 }
                 using var observedBody = new ObservedReadBody(original, journal, identity.Correlation,
                     identity.Attempt, opt.Mode is "prefix" or "pre-cap" ? opt.Hooks : null,
-                    GatePhase.Classifier, context.Abort);
+                    GatePhase.Classifier, context.Abort,
+                    opt.SplitOffsets?.GetValueOrDefault(identity.Correlation));
                 context.Request.Body = observedBody;
                 if (opt.Mode is "prefix" or "pre-cap" or "header")
                 {

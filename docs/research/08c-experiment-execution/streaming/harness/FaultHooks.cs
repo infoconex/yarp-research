@@ -35,7 +35,8 @@ public sealed class FaultHooks(FaultGate gate, IReadOnlyList<PlannedGate> planne
 }
 
 public sealed class ObservedReadBody(Stream inner, Journal journal, string correlation,
-    string attempt, FaultHooks? hooks, GatePhase phase, Action abort) : ReadOnlyBody(inner)
+    string attempt, FaultHooks? hooks, GatePhase phase, Action abort,
+    IReadOnlyList<int>? splitOffsets = null) : ReadOnlyBody(inner)
 {
     private bool _first = true, _eof;
     private long _count;
@@ -57,7 +58,13 @@ public sealed class ObservedReadBody(Stream inner, Journal journal, string corre
         else
         {
             if (_count == 0) journal.Event("first-inbound-read", correlation, attempt, n);
+            long before = _count;
             _count = checked(_count+n);
+            if (splitOffsets is not null)
+                foreach (int boundary in splitOffsets)
+                    if (before < boundary && _count >= boundary)
+                        journal.Event(_count == boundary ? "receiver-split-exact" : "receiver-split-crossed",
+                            correlation, attempt, _count, boundary.ToString());
         }
         return n;
     }

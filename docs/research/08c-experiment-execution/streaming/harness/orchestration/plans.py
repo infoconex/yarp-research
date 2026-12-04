@@ -127,6 +127,7 @@ def expand(root):
         totals[0]+=len(flat)+replay; totals[1]+=reserved
         yield {"trial":trial,"sequence":sequence,"lane":lane,"rep":rep,"seed":int(row["seed"]),
                "group":group,"cell_id":cell["cell_id"],"mode":mode,"transport":cell["transport"],
+               "direction":cell["direction"],
                "concurrency":c,"roles":["generator","sink-a","sink-b","collector"]+
                    ([] if mode=="direct" else ["proxy"]),
                "reserved_requests":len(flat)+replay,"reserved_traffic_bytes":reserved,
