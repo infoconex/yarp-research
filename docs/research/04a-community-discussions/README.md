@@ -34,4 +34,4 @@ Owner approved retaining this activity open and pursuing the read-only GraphQL e
 
 ## Versioned collection tools
 
-[PowerShell scripts and run instructions](scripts/README.md). Stage 1 metadata already validated; do not repeat it. Stage 2 five-thread qualification is pending. Raw collection data stays outside the repository. No change to experiment reservations or acceptance status.
+[PowerShell scripts and run instructions](scripts/README.md). Stage 1 metadata already validated; do not repeat it. Stage 2 [five-thread qualification](stage2-qualification.md) passed; remaining 347 records and final inventory reconciliation pending. Raw collection data stays outside the repository. No change to experiment reservations or acceptance status.
