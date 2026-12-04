@@ -1,4 +1,4 @@
-# Thematic assessment — bounded corpus-wide screening
+# Thematic assessment — complete returned-corpus narrative review
 
 ## Plugin architecture and extension design
 
@@ -16,7 +16,7 @@ YARPad #3034 is an additional comparator not found in accepted Activity 4 catalo
 
 ## Demand analysis boundary
 
-Threads substantiate specific requests, not market prevalence or ranking by vote. Open listing leads include service discovery, WAF, rate policies, claims routing, Redis output caching, Windows, Kubernetes health and schema; review complete threads before claims. Category and temporal frequencies verified for metadata; thematic screening counts are not prevalence of actual defects or market demand. No production adoption count, uptime, severity distribution or performance estimate. No contradiction with previously accepted assessments established.
+Threads substantiate specific requests, not market prevalence or ranking by vote. All returned threads now narrative-reviewed, including service discovery, WAF, rate policies, claims routing, Redis output caching, Windows, Kubernetes health and schema. Category and temporal frequencies verified for metadata; thematic screening counts are not prevalence of actual defects or market demand. No production adoption count, uptime, severity distribution or performance estimate. No contradiction with previously accepted assessments established.
 
 
 ## Population-wide title screening
@@ -27,7 +27,7 @@ New strongest management leads: route/config decision preview (#880), health/sta
 
 ## Detailed Ideas, ecosystem, unanswered and extension review
 
-[Per-thread semantic disposition](data/semantic-review.csv) records 42 unique threads, including every Ideas (17/17), Show and tell (4/4), and unmarked-answer thread (15/15; #3034 overlaps Show and tell), plus seven extension/routing questions. Narrative and relevant response-chain text inspected; embedded screenshots, every code snippet, external links and source versions not exhaustively verified. 51 top-level comments and 62 replies in this selected group. All 352 now have a content-based disposition; 98 narrative-level and 254 excerpt-screened. Do not use the group as a representative sample.
+[Per-thread semantic disposition](data/semantic-review.csv) records 42 unique threads, including every Ideas (17/17), Show and tell (4/4), and unmarked-answer thread (15/15; #3034 overlaps Show and tell), plus seven extension/routing questions. Narrative and relevant response-chain text inspected; embedded screenshots, every code snippet, external links and source versions not exhaustively verified. 51 top-level comments and 62 replies in this selected group. All 352 now have narrative-level dispositions. Do not use the group as a representative sample.
 
 ### Project direction and plugin design
 
@@ -54,7 +54,7 @@ New strongest management leads: route/config decision preview (#880), health/sta
 
 ## Corpus-wide synthesis
 
-Every returned discussion has a content-based disposition (352/352). Narrative depth is 98; remaining 254 are excerpt-screened. The 310 newly dispositioned rows initially used a single primary analytical label: 105 configuration/framework guidance, 39 report/troubleshooting unverified, 37 author-reported resolution, 30 custom extension/host integration, 22 historical version-specific, 21 design boundary/decision, 21 feature/docs demand, 15 framework/hosting/protocol boundary, 12 unresolved/insufficient, 8 administrative/historical release. This is a first-pass coding snapshot, not current defect counts; #681 subsequently corrected to author-reported resolution. Original 42 priority rows use finer labels and are excluded from this distribution. No representativeness claim for narrative subset.
+Every returned discussion has a content-based disposition (352/352). Narrative depth is 352; none remains excerpt-screened. The 310 newly dispositioned rows initially used a single primary analytical label: 105 configuration/framework guidance, 39 report/troubleshooting unverified, 37 author-reported resolution, 30 custom extension/host integration, 22 historical version-specific, 21 design boundary/decision, 21 feature/docs demand, 15 framework/hosting/protocol boundary, 12 unresolved/insufficient, 8 administrative/historical release. This is a historical first-pass coding snapshot, not current defect counts; use the corrected per-thread register for current dispositions. Original 42 priority rows use finer labels and are excluded from this distribution. No representativeness claim beyond the returned corpus.
 
 ### Reliability and isolation
 
@@ -71,4 +71,15 @@ Code-first extension catalog with explicit phase, lifetime, applicability, order
 
 #1178 reports SaaS use and latency improvement; #384 later reports no longer needing YARP after static-hosting change; #790 reports production backend failure rather than a confirmed YARP defect; #550 reports prototype and low measured overhead without independently reproducible workload; #2797 reports ingress use. These are examples of real demand and self-report, not verified production installation counts, comparative throughput, reliability or market share. #651 historically refers to early-adopter sign-off and preview timelines, not current support policy. Historical release discussions and 2026 low discussion volume cannot be extrapolated to abandonment; accepted Activity 1 remains controlling.
 
-All significant new source cross-checks and current issue statuses are in claims.md. Remaining 254 full chains and linked artifacts are a depth limitation, not a collection gap.
+All significant new source cross-checks and current issue statuses are in claims.md. Narrative review complete; independent verification of every embedded or external artifact is not claimed.
+
+
+## Completed full-chain synthesis
+
+- **Extension contract:** #907/#1724 historical short-circuit boundary superseded by 2.3.0; source/tests confirm pre-send response detection. Explicit phase/lifetime/ordering and terminal outcome matter; policy/transform extension author examples should distinguish generated responses from forwarding errors (#1198), configured routing from direct forwarding (#2632/#2767), and request transforms from per-connection customization (#1788/#2936).
+- **Control plane:** #2334/#2566 confirm correct old-token notification and immutable snapshot replacement, not successful runtime activation; #1846 reported startup/reload distinction, no proven transactional apply. #2869 reiterates existing forwards continue after removal, not a positive drain receipt. #1144 initial-probe completion remains true regardless of outcome and later changes: never substitute for readiness or resource admission.
+- **Performance:** #2282 custom-client defaults and HTTP/2 peer stream budget offer concrete diagnostic example; 1024 cached cancellation sources not a request queue. #2232 650 MB upload report, #1757 slow transfer bypass, #2423 heavy IIS service load, #2937 header timeout and #2977 cancellations require separate causal analysis. #1827/#895 HTTP/1.1 workarounds, #1627 hybrid tunnel and #2368 CDN correction are not validated proxy defects. Preserve protocol, topology, runtime, version, timing phase and evidence quality; no measured throughput claimed.
+- **Security:** #2359 private key cannot be relayed through TLS termination; #2767 tenant-specific outbound credentials require connection-scoped isolation; #2965 claims local to process, not HTTP headers; #2966 default authenticated cache exclusion. #717/#1591/#1844/#2604 path-prefix hosting requires backend cooperation or explicit response transformation. Do not treat naive header or path matching as authorization.
+- **Deployment/discovery:** #2343 Consul integration suggestion explicitly untested; #2760 external Microsoft.Extensions.ServiceDiscovery.Yarp plug-in, not core discovery; #2797 configured destinations determine affinity, not opaque Kubernetes Service backends; #2826 ArgoCD ingress status report unresolved. #1472 IIS queue ownership differs from HTTP.sys alone; no restart or failover guarantee.
+- **Protocol/application boundary:** #1677 explicit decision against generic content-specific aggregation; #2398 stream message fan-out requires message framing and concurrency protections; #2697 WebSocket raw bytes not framed messages; #2363 tunnel need and #2846 gRPC-Web adapter separate concerns. SOAP remains ordinary HTTP envelope (#2216); no SOAP XML classification or 100 MB behavior established by discussions alone.
+- **Engagement:** distinguish historical contributor statements, author follow-ups, current repository associations, marked answer and single-analyst substantive-response coding. #1907 2023 request for new question after prior marked answer is a historical support practice, not current SLA. No adoption or abandonment inference.

@@ -1,20 +1,22 @@
 # Multidisciplinary review and acceptance checklist
 
-- Architecture/.NET: extension-first; distinguish configured pipeline/direct forwarding, final destination fallback, transform ordering and host policy registration. No assumed safe reassignment or arbitrary runtime module loading.
-- Community/governance: complete returned population metadata and individual dispositions, historical role/decision authority not established for all. Marked answers and replies are distinct from solutions.
-- Security: host-registered trusted packages, validated destination identity, authenticated cache isolation, safe preview and explicit control-plane auth. No security audit; dependency warning suppression is a diligence lead.
-- Operations/reliability: separate health/readiness/admission, applied/drained configuration, client cancellation/downstream work completion, protocol queues. Existing accepted defects and specifications remain controlling.
-- Performance/networking: self-reported latency, memory, streaming and timeout cases are not verified performance measurements. No experiments.
-- Evidence quality: assistant analytic review, not independent human review. Collection complete relative to returned snapshot. 352 unique dispositions; 98 narrative-level and 254 excerpt-level. Automated all-message correction scan does not close narrative gap. Source/issue/test verification bounded to claims specified; no test execution. Embedded code, screenshots and linked-resource audit not exhaustive.
+- Architecture/.NET: extension-first; configured/direct forwarding, separate fallback policies, old-token publication, transform ordering/short circuit and handler lifecycle verified at material pinned boundaries. No unrestricted reassignment or arbitrary DLL loading.
+- Community/governance: all returned narrative chains reviewed; 352 individual dispositions. Distinguish marked answer, author-reported resolution, response, and substantive-response coding; historical role authority not established for all.
+- Security: validated target/identity and outbound credential scope, trusted headers and packages, authenticated cache isolation, safe preview and management-plane separation. No comprehensive security audit, no endorsement of unsafe protocol workarounds.
+- Operations/reliability: health/readiness/admission, apply/drain, cancellation/downstream completion, pod identity and connection/stream queues separated; accepted defects and criteria remain controlling.
+- Performance/networking: reported latency, memory, throughput, protocol fixes and hosting issues not independently reproduced. No experiment executed or capacity claim.
+- Evidence quality: single-assistant multidisciplinary analysis, not independent human peer review. Complete API-visible narrative corpus; selected material source/test/docs and issue metadata inspected, not exhaustive validation of every embedded code/log/image/external linked artifact. Private raw corpus retained, public register paraphrased. No evidence of validated contradiction of accepted findings.
+- Decisions: in-scope narrative corrections applied directly, review status normalized to narrative_reviewed, single-analyst substantive-response coding with explicit exceptions, qualitative contribution ranking. These are assessment choices, not production or experiment authorization.
 
-- [x] Authorization and scoped repository ownership verified.
-- [x] 352 returned discussions, five categories, state/answer totals independently reconciled.
-- [x] Full API thread, comment, reply and answer retrieval verified; encoding corrected.
-- [x] Population metrics; all 352 content-level dispositions and exact inventory join.
-- [x] All Ideas, Show and tell and unmarked-answer records narrative-reviewed; 56 additional focused narrative dispositions (98 total).
-- [x] 13 accepted closure records and exact revisions recorded.
-- [x] Selected material source/tests/official documentation and issue/PR status verified; ranked opportunities and proposed reconciliation documented.
-- [ ] Exhaustive narrative-level review of 254 remaining excerpt-screened threads; complete historical authority/substantive-response coding and every material linked artifact not established.
-- [ ] Owner disposition and formal acceptance.
+- [x] Authorization and directory ownership verified.
+- [x] 352 discussions, five categories, state/answer totals independently reconciled.
+- [x] Full API-visible thread, comment, reply and marked-answer retrieval reconciled; encoding corrected.
+- [x] All 352 narrative-level per-thread assessments, including remaining 254 (948 response messages); exact inventory set matched, zero excerpt-only records.
+- [x] Community volume, response/answer distributions and substantive-response coding documented with denominators and limitations.
+- [x] Material technical findings and version-specific corrections verified against pinned source, selected test assertions, official docs and related issue state.
+- [x] Ranked opportunities consolidated with existing upstream work; 13 accepted predecessor pins and proposed deltas reconciled; current coordination state checked.
+- [x] Coverage figure and dependent report consistency corrected.
+- [ ] Formal owner acceptance of exact final assessment revision.
+- [ ] Post-acceptance closure and central integration by owning coordination.
 
-**OPEN.** The assessment supports a bounded owner review; an exhaustive full-chain claim is not supported. The owner need not run additional collection or experiments. If the owner requires exhaustive narrative depth rather than accepting the bounded assessment, remaining 254 IDs are explicitly identifiable in the register, with corrected private source corpus and paraphrased initial dispositions retained. No accepted assessment, experiment specification, reservation or upstream record changed.
+**RESEARCH COMPLETE — awaiting formal owner acceptance.** No further collection, narrative-review task, user action or experiment required to complete the registered documentary research. Limitations above are inherent evidence boundaries, not an outstanding 254-thread review. No claim about deleted/private content, atomic snapshot, representative market demand, exhaustive dependency/security audit, historical maintainer authority, or verified production behavior. No upstream communication, implementation, experiment, reservation, shared coordination record or accepted predecessor modified.
