@@ -83,7 +83,7 @@ public sealed class CommunityPassiveHealthCases
         public void Armed(string label, double deadline, bool control = false)
             => Trace.Check(label, Clock.ArmedAt(deadline).Length == 1, new { deadline, timers = Clock.ArmedAt(deadline) }, control);
         public void Count(string label, int count) => Trace.Check(label, Resets == count, new { expected = count, observed = Resets });
-        public void Finish() => Assert.True(Trace.Failures.Count == 0, string.Join("; ", Trace.Failures));
+        public void Finish() { Trace.Event("scenario-completed", new { failures = Trace.Failures.ToArray() }); Assert.True(Trace.Failures.Count == 0, string.Join("; ", Trace.Failures)); }
         public void Dispose() { Updater.Dispose(); _invoker.Dispose(); }
     }
     private sealed class Recorder : IClusterDestinationsUpdater
@@ -205,6 +205,7 @@ public sealed class CommunityPassiveHealthCases
         int prior = actions.Count;
         clock.Advance(20); clock.FireDue();
         trace.Check("new action exactly once", actions.Count == prior + 1 && !scheduler.IsScheduled("K"));
+        trace.Event("scenario-completed", new { failures = trace.Failures.ToArray() });
         Assert.True(trace.Failures.Count == 0, string.Join("; ", trace.Failures));
     }
 
@@ -271,6 +272,7 @@ public sealed class CommunityPassiveHealthCases
         catch (Exception ex) { t.Event("schedule-after-dispose", new { exception = ex.GetType().FullName }); }
         t.Check("schedule after dispose has no live due timer", c.DueAt(100).Length == 0);
         s.Dispose(); s.Dispose(); f.Finish();
+        t.Event("scenario-completed", new { failures = t.Failures.ToArray() });
         Assert.True(t.Failures.Count == 0, string.Join("; ", t.Failures));
     }
 
@@ -299,6 +301,7 @@ public sealed class CommunityPassiveHealthCases
         c.Advance(17); c.FireDue(); t.Check("only K acted", calls.SequenceEqual(new[] {"K","L","K"}));
         c.Advance(18); s.UnscheduleEntity("K"); t.Check("K unscheduled, L still armed", !s.IsScheduled("K") && c.ArmedAt(20).SequenceEqual(new[] {1}));
         s.Dispose(); c.Advance(22); c.FireDue(); t.Check("no ordinary actions after disposal", calls.Count == 3);
+        t.Event("scenario-completed", new { failures = t.Failures.ToArray() });
         Assert.True(t.Failures.Count == 0, string.Join("; ", t.Failures));
     }
 

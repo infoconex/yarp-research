@@ -1,0 +1,9 @@
+# Optional import of previously verified archive bytes; no historical workspace reuse.
+services:
+  prepare:
+    volumes:
+      - archive_seed:/seed:ro
+volumes:
+  archive_seed:
+    external: true
+    name: ${PH_CACHE_VOLUME:-yarp-community-cold_state}

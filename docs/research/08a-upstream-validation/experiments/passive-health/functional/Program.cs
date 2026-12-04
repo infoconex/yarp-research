@@ -127,13 +127,13 @@ internal static class Program
         private readonly Trace _trace;
         public readonly ConcurrentQueue<string> Resets = new();
         public ProductLogger(Trace trace) => _trace=trace;
-        public ILogger CreateLogger(string category) => new Log(this, category);
+        public ILogger CreateLogger(string category) => new EntryLogger(this, category);
         public void Dispose() { }
-        private sealed class Log : ILogger
+        private sealed class EntryLogger : ILogger
         {
             private readonly ProductLogger _owner;
             private readonly string _category;
-            public Log(ProductLogger owner,string category) { _owner=owner; _category=category; }
+            public EntryLogger(ProductLogger owner,string category) { _owner=owner; _category=category; }
             public IDisposable? BeginScope<TState>(TState state) where TState:notnull => null;
             public bool IsEnabled(LogLevel level) => _category.StartsWith("Yarp.ReverseProxy.Health", StringComparison.Ordinal);
             public void Log<TState>(LogLevel level,EventId id,TState state,Exception? exception,Func<TState,Exception?,string> formatter)
@@ -179,6 +179,7 @@ internal static class Program
         public Func<string,bool> Fail = _ => false;
         private readonly AppliedListener _applied = new();
         private readonly ConcurrentDictionary<string,TaskCompletionSource<bool>> _requests = new();
+        private readonly ConcurrentDictionary<string,ForwarderError> _errors = new();
         private readonly bool _panic, _actual, _active;
         private readonly int _period;
         private readonly InMemoryConfigProvider _provider;
@@ -203,13 +204,13 @@ internal static class Program
             builder.WebHost.ConfigureKestrel(k => k.Listen(IPAddress.Loopback,0,l => l.Protocols=HttpProtocols.Http1));
             builder.Logging.ClearProviders(); builder.Logging.SetMinimumLevel(LogLevel.Trace); builder.Logging.AddProvider(Logger);
             // Register before AddReverseProxy: prevent autonomous active probe registration.
-            builder.Services.AddSingleton<IActiveHealthCheckMonitor,ManualActiveMonitor>();
+            builder.Services.AddSingleton<IActiveHealthCheckMonitor>(new ManualActiveMonitor());
             builder.Services.AddSingleton<TimeProvider>(Clock);
             builder.Services.AddSingleton<IProxyConfigProvider>(_provider);
             builder.Services.AddSingleton<IConfigChangeListener>(_applied);
             builder.Services.AddSingleton<IForwarderHttpClientFactory>(new FakeFactory(this));
             builder.Services.AddReverseProxy();
-            builder.Services.AddSingleton<IPassiveHealthCheckPolicy,NeutralPolicy>();
+            builder.Services.AddSingleton<IPassiveHealthCheckPolicy>(new NeutralPolicy());
             builder.Services.Configure<TransportFailureRateHealthPolicyOptions>(o =>
             { o.DetectionWindowSize=TimeSpan.FromSeconds(3); o.MinimalTotalCountThreshold=5; o.DefaultFailureRateLimit=.3; });
             builder.Services.AddDataProtection().PersistKeysToFileSystem(new DirectoryInfo(_keyDirectory));
@@ -230,6 +231,7 @@ internal static class Program
                 {
                     var feature=context.Features.Get<IReverseProxyFeature>();
                     var error=context.Features.Get<IForwarderErrorFeature>();
+                    if (error!=null) _errors[id]=error.Error;
                     Trace.Event("http-completed",new { id,status=context.Response.StatusCode,
                         selected=feature?.ProxiedDestination?.DestinationId,error=error?.Error.ToString(),time=Clock.Now });
                     if (_requests.TryGetValue(id,out var signal)) signal.TrySetResult(true);
@@ -323,7 +325,7 @@ internal static class Program
         }
         public bool Eligible(DestinationState d) => C.DestinationsState.AvailableDestinations.Contains(d);
         public int BResets => Logger.Resets.Count(m=>m.Contains("destination "+(char)96+"b"+(char)96,StringComparison.Ordinal));
-        public async Task<(int Status,string Body,Hit? Hit)> Send()
+        public async Task<(int Status,string Body,Hit? Hit,ForwarderError? Error)> Send()
         {
             if (Interlocked.Increment(ref _inflight)!=1) throw new InvalidOperationException("Serial request contract broken");
             string id=(++_requestId).ToString(System.Globalization.CultureInfo.InvariantCulture);
@@ -344,17 +346,17 @@ internal static class Program
                 var hit=newHits.SingleOrDefault();
                 Trace.Event("request",new {id,time=Clock.Now,status=(int)response.StatusCode,body,selected=hit?.Destination,failed=hit?.Failed});
                 Observe("post-request");
-                return ((int)response.StatusCode,body,hit);
+                return ((int)response.StatusCode,body,hit,_errors.TryRemove(id,out var error)?error:null);
             }
             finally { _requests.TryRemove(id,out _); Interlocked.Decrement(ref _inflight); }
         }
-        public async Task Traffic(string label,int a,int b)
+        public async Task Traffic(string label,int a,int b,bool control=false)
         {
             int start=Hits.Count; bool ok=true;
             for(int i=0;i<a+b;i++) {var result=await Send();ok &= result.Status==200;}
             var batch=Hits.Skip(start).ToArray();
             Trace.Check(label,ok&&batch.Count(x=>x.Destination=="a")==a&&batch.Count(x=>x.Destination=="b")==b,
-                new {expectedA=a,expectedB=b,actualA=batch.Count(x=>x.Destination=="a"),actualB=batch.Count(x=>x.Destination=="b")});
+                new {expectedA=a,expectedB=b,actualA=batch.Count(x=>x.Destination=="a"),actualB=batch.Count(x=>x.Destination=="b")},control);
         }
         public async ValueTask DisposeAsync()
         {
@@ -433,7 +435,7 @@ internal static class Program
     private static async Task ActualPolicy(Trace t)
     {
         await using var h=await Host.Start(t,panic:true,actual:true,period:3);
-        await h.Traffic("five successful outcomes per destination",5,5);
+        await h.Traffic("five successful outcomes per destination",5,5,true);
         t.Check("history initialized healthy",h.A.Health.Passive==H&&h.B.Health.Passive==H,control:true);
         double? firstB=null, latestB=null; int a=0,b=0;
         h.Fail=_=>true;
@@ -441,7 +443,7 @@ internal static class Program
         {
             if(i%5==0) h.At(h.Clock.Now+.1);
             var result=await h.Send();
-            t.Check("scripted transport failure mapped",result.Status==502&&result.Hit?.Failed==true,control:true);
+            t.Check("scripted transport failure mapped",result.Status==502&&result.Hit?.Failed==true&&result.Error==ForwarderError.Request,control:true);
             if(result.Hit!.Destination=="a") a++; else b++;
             if(firstB==null&&h.B.Health.Passive==U) {firstB=h.Clock.Now;t.Event("first-b-unhealthy",new {time=firstB});}
             if(a>20||b>20) break;
@@ -464,7 +466,7 @@ internal static class Program
             if(i%5==0) h.At(h.Clock.Now+.1);
             if(h.Clock.Now>=oldDue) break;
             var result=await h.Send();
-            if(result.Hit?.Destination=="b") {refail++;t.Check("b second failure outcome",result.Status==502&&result.Hit.Failed,control:true);}
+            if(result.Hit?.Destination=="b") {refail++;t.Check("b second failure outcome",result.Status==502&&result.Hit.Failed&&result.Error==ForwarderError.Request,control:true);}
         }
         if(h.B.Health.Passive==U) latestB=h.Clock.Now;
         t.Check("b latest U before old due",latestB.HasValue&&latestB.Value<oldDue&&refail<=20,new {latestB,oldDue,refail},true);

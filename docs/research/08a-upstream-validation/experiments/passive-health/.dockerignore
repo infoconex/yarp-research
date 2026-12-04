@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!package.py
+!harness/
+!harness/**
+!functional/
+!functional/**

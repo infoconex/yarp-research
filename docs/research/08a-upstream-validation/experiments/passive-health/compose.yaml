@@ -1,4 +1,47 @@
-# Infrastructure qualification ONLY until the package's approved harness is implemented.
 name: yarp-8a-1
-include:
-  - ../labs/community/compose.yaml
+x-lab: &lab
+  image: yarp-8a-1-package:local
+  platform: linux/amd64
+  user: "10001:10001"
+  cpus: 2.0
+  mem_limit: 4g
+  memswap_limit: 4g
+  pids_limit: 256
+  init: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: "no"
+  volumes:
+    - state:/state
+    - evidence:/evidence
+  environment:
+    PH_RUN_ID: ${PH_RUN_ID:-}
+    PH_START_EPOCH: ${PH_START_EPOCH:-}
+    PH_SOURCE_REVISION: ${PH_SOURCE_REVISION:-}
+    PH_HOST_FREE_BYTES: ${PH_HOST_FREE_BYTES:-}
+    PH_MODE: ${PH_MODE:-qualify}
+services:
+  foundation:
+    profiles: ["bootstrap"]
+    image: yarp-8a-1-foundation:local
+    platform: linux/amd64
+    build:
+      context: ../labs/community
+    # Build dependency only; never start this service.
+    entrypoint: ["/bin/false"]
+  prepare:
+    <<: *lab
+    build:
+      context: .
+      additional_contexts:
+        shared_foundation: "service:foundation"
+    command: ["prepare"]
+  runner:
+    <<: *lab
+    pull_policy: never
+    network_mode: none
+    command: ["runner"]
+    profiles: ["offline"]
+volumes:
+  state:
+  evidence:

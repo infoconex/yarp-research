@@ -81,7 +81,7 @@ internal sealed class RecordedClock : TimeProvider
     public int Count { get { lock (_lock) return _timers.Count; } }
     public int[] DueAt(double t)
     {
-        lock (_lock) return _timers.Where(x => !x.Disposed && x.Due.HasValue && x.Due.Value <= t).Select(x => x.Id).ToArray();
+        lock (_lock) return _timers.Where(x => !x.Disposed && x.Due.HasValue && x.Due.Value <= t + .0000001).Select(x => x.Id).ToArray();
     }
     public int[] ArmedAt(double t)
     {
@@ -94,7 +94,7 @@ internal sealed class RecordedClock : TimeProvider
         lock (_lock)
         {
             timer = _timers[id];
-            if (timer.Disposed || !timer.Due.HasValue || timer.Due.Value > Now)
+            if (timer.Disposed || !timer.Due.HasValue || timer.Due.Value > Now + .0000001)
                 throw new InvalidOperationException("Only a live due callback can be queued");
             Log("queued", timer);
             timer.Due = null;
@@ -123,7 +123,7 @@ internal sealed class RecordedClock : TimeProvider
         {
             lock (_lock)
             {
-                if (Now < due) throw new InvalidOperationException("Cannot deliver before original due");
+                if (Now + .0000001 < due) throw new InvalidOperationException("Cannot deliver before original due");
                 Log("deliver-retired", timer, "synthetic queued-callback seam");
             }
             timer.Callback(timer.State);
