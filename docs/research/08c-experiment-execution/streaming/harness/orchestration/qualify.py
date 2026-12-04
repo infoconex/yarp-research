@@ -132,6 +132,7 @@ class QualificationCollector(Collector):
             if role!="generator":self.role_signal(role,"stop")
         for role in self.readers:
             if role!="generator":self.wait(lambda:len(self.matching("role-stopped",role=role))==1,10)
+        self.wait(lambda:all(r.complete() for r in self.readers.values()),5)
         require(not self.matching("http-unbound-event"),"unbound transport telemetry")
         durations=[]
         for a in self.attempts.values():

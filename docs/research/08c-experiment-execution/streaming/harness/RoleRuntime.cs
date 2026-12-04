@@ -76,8 +76,8 @@ public static class RoleRuntime
             app=SinkHost.Create(c.Role=="sink-a"?"A":"B",TransportProfile.Parse(c.Trial.Transport),
                 c.Leaf,oracles,journal,hooks,counters);
         }
-        await using var host=app;
         var metrics=Metrics(c,counters,token);
+        bool completed=false;
         try
         {
             await app.StartAsync(token);
@@ -95,16 +95,21 @@ public static class RoleRuntime
             using var drain=new CancellationTokenSource(TimeSpan.FromSeconds(5));
             await app.StopAsync(drain.Token);
             if(counters.Active!=0)throw new InvalidOperationException("Active request leak");
-            telemetry.Verify();
-            journal.Event("role-stopped",bytes:counters.Peak);
+            completed=true;
         }
         finally
         {
             lifetime.Cancel();
             try{await metrics;}
             catch(OperationCanceledException) when(lifetime.IsCancellationRequested){}
-            // Disposal of a host is not proof of process retirement. Controller
-            // must inspect actual container exit and absence of old boot.
+            finally{await app.DisposeAsync();}
+        }
+        if(completed)
+        {
+            telemetry.Dispose();
+            telemetry.Verify();
+            journal.Event("role-stopped",bytes:counters.Peak);
+            journal.Event("journal-sealed");
         }
     }
 
@@ -186,14 +191,17 @@ public static class RoleRuntime
                 // No next batch without a fresh boot-bound release signal.
             }
             if(counters.Active!=0)throw new InvalidOperationException("Generator active request leak");
-            telemetry.Verify();
-            journal.Event("role-complete",bytes:counters.Peak);
         }
         finally
         {
             lifetime.Cancel();
             try{await metrics;}catch(OperationCanceledException) when(lifetime.IsCancellationRequested){}
+            finally{client.Dispose();}
         }
+        telemetry.Dispose();
+        telemetry.Verify();
+        journal.Event("role-complete",bytes:counters.Peak);
+        journal.Event("journal-sealed");
     }
 
     private static async Task<object> RunBatch(PreparedRequest[] batch,RoleContext c,

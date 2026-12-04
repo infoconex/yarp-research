@@ -87,7 +87,9 @@ public static class ProxyHost
             if (identity.Role == "anonymous")
             {
                 journal.Event("coarse-deny", identity.Correlation, identity.Attempt);
-                context.Response.StatusCode = 403; return;
+                context.Response.StatusCode = 403;
+                journal.Event("proxy-terminal",identity.Correlation,identity.Attempt,detail:"403");
+                return;
             }
 
             using var deadline = CancellationTokenSource.CreateLinkedTokenSource(context.RequestAborted);
@@ -114,7 +116,7 @@ public static class ProxyHost
                 using var observedBody = new ObservedReadBody(original, journal, identity.Correlation,
                     identity.Attempt, opt.Mode is "prefix" or "pre-cap" ? opt.Hooks : null,
                     GatePhase.Classifier, context.Abort,
-                    opt.SplitOffsets?.GetValueOrDefault(identity.Correlation));
+                    opt.SplitOffsets?.GetValueOrDefault(identity.Correlation), context.Request.ContentLength);
                 context.Request.Body = observedBody;
                 if (opt.Mode is "prefix" or "pre-cap" or "header")
                 {

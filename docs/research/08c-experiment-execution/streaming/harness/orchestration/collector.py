@@ -39,7 +39,7 @@ class JournalReader:
     def __init__(self,role,path):
         require(role in ROLES,"unknown journal role")
         self.role=role;self.path=path;self.offset=0;self.boot=None
-        self.seq=0;self.ticks=-1;self.frequency=None
+        self.seq=0;self.ticks=-1;self.frequency=None;self.sealed=False
     def poll(self):
         if not self.path.exists():return []
         require(self.path.is_file() and not self.path.is_symlink(),"invalid journal file")
@@ -54,6 +54,7 @@ class JournalReader:
                 require(len(line)<=MAX_LINE,"journal line exceeds bound")
                 if not line.endswith(b"\n"):break
                 e=json.loads(line)
+                require(not self.sealed,"event after journal seal")
                 require(e["role"]==self.role and e["seq"]==self.seq+1 and
                         isinstance(e["ticks"],int) and e["ticks"]>=self.ticks and
                         isinstance(e["frequency"],int) and e["frequency"]>0,
@@ -64,7 +65,11 @@ class JournalReader:
                         "unexpected boot or frequency change")
                 self.seq=e["seq"];self.ticks=e["ticks"];self.offset=f.tell()
                 out.append(e)
+                if e["phase"]=="journal-sealed":self.sealed=True
         return out
+
+    def complete(self):
+        return self.sealed and self.path.is_file() and self.offset==self.path.stat().st_size
 
 class Collector:
     def __init__(self,run,trial,control,role_dirs,deadline):

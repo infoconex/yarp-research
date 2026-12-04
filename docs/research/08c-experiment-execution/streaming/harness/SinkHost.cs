@@ -80,10 +80,17 @@ public static class SinkHost
                 oracle.Role != id.Role || !Admission.Authorized(id.Role, target))
             {
                 journal.Event("sink-deny", id.Correlation, observed, detail: target);
-                context.Response.StatusCode = 403; return;
+                context.Response.StatusCode = 403;
+                journal.Event("sink-terminal", id.Correlation, observed, detail:"403");
+                return;
             }
             if (context.Request.Headers.ContainsKey("Content-Encoding"))
-            { context.Response.StatusCode = 415; return; }
+            {
+                context.Response.StatusCode = 415;
+                journal.Event("sink-compression-deny",id.Correlation,observed);
+                journal.Event("sink-terminal",id.Correlation,observed,detail:"415");
+                return;
+            }
             bool firstRead = true, firstWrite = true;
             try
             {
@@ -157,7 +164,8 @@ public static class SinkHost
                     _ => 400
                 };
             }
-            finally { journal.Event("sink-terminal", id.Correlation, observed); }
+            finally { journal.Event("sink-terminal", id.Correlation, observed,
+                detail:context.Response.StatusCode.ToString()); }
         });
         return app;
     }

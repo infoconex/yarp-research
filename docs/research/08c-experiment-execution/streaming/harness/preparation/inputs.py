@@ -55,6 +55,7 @@ class PrepareBudget:
         require((cg / "memory.max").read_text().strip() == str(4*GIB), "memory cap mismatch")
         require((cg / "memory.swap.max").read_text().strip() == "0", "swap cap mismatch")
         require((cg / "pids.max").read_text().strip() == "256", "PID cap mismatch")
+        require((cg / "memory.swap.current").read_text().strip() == "0", "preparation swap observed")
         events = dict(line.split() for line in (cg / "memory.events").read_text().splitlines())
         require(all(int(events.get(x, "0")) == 0 for x in ("oom", "oom_kill", "oom_group_kill")),
                 "preparation OOM observed")

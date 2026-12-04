@@ -161,10 +161,16 @@ function InspectRole([string]$role,[string]$stage,[bool]$running=$false){
   $hc.PidsLimit -eq $cfg.pids_limit -and $hc.CapDrop -contains 'ALL' -and $hc.SecurityOpt -match '^no-new-privileges(:true)?$' -and
   $hc.ReadonlyRootfs -eq $cfg.read_only) 'Actual role profile mismatch'
  Need (-not $hc.Devices -and ($null -eq $hc.PortBindings -or @($hc.PortBindings.PSObject.Properties).Count -eq 0)) 'Public ports or devices'
- Need (@($obj.Mounts).Count -eq @($cfg.volumes).Count) 'Mount count mismatch'
+ $volumeMounts=@($obj.Mounts|Where-Object{$_.Type -eq 'volume'})
+ $otherMounts=@($obj.Mounts|Where-Object{$_.Type -ne 'volume'})
+ Need ($volumeMounts.Count -eq @($cfg.volumes).Count -and
+  @($otherMounts|Where-Object{$_.Type -ne 'tmpfs' -or $_.Destination -ne '/tmp'}).Count -eq 0) 'Mount count/type mismatch'
+ Need ($null -ne $hc.Tmpfs -and @($hc.Tmpfs.PSObject.Properties).Count -eq 1 -and
+  $hc.Tmpfs.PSObject.Properties['/tmp'].Value -match 'size=16m' -and
+  $hc.Tmpfs.PSObject.Properties['/tmp'].Value -match 'mode=1777') 'Unexpected tmpfs profile'
  foreach($v in $cfg.volumes){
   $parts=$v.Split(':');$name=if($parts[0] -eq 'seed'){'yarp-8a-2_state'}else{$project+'_'+$parts[0]}
-  $found=@($obj.Mounts|Where-Object{$_.Destination -eq $parts[1]})
+  $found=@($volumeMounts|Where-Object{$_.Destination -eq $parts[1]})
   Need ($found.Count -eq 1 -and $found[0].Type -eq 'volume' -and $found[0].Name -eq $name -and
    $found[0].RW -eq ($parts.Count -eq 2)) 'Mount or permission mismatch'
  }
@@ -181,6 +187,7 @@ function InspectRole([string]$role,[string]$stage,[bool]$running=$false){
   mounts=@($obj.Mounts|ForEach-Object{@{destination=$_.Destination;name=$_.Name;rw=$_.RW;type=$_.Type}})}
 }
 function CreateRoles([string[]]$roles,[string]$stage){
+ Need ((Remaining) -gt 0) 'No remaining lifecycle budget'
  $env:LAB_SECONDS=[string](Remaining);$script:ownedActive=$true
  $null=DockerCall ($compose+@('create','--no-build','--no-recreate')+$roles) 60
  foreach($role in $roles){InspectRole $role "$stage-created"}
@@ -306,8 +313,7 @@ finally{
 }
 # Export only after all traffic-producing roles have stopped. Separate
 # bounded cleanup/export reserve; preserve volumes if export cannot safely run.
-if($Phase -eq 'Qualify' -and -not $ownedActive -and $env:LAB_IMAGE_ID -match '^sha256:[0-9a-f]{64}
-){
+if($Phase -eq 'Qualify' -and -not $ownedActive -and $env:LAB_IMAGE_ID -match '^sha256:[0-9a-f]{64}$'){
  $phaseEvidence=$ev
  $exportFolder=Join-Path $out 'export';$null=New-Item -ItemType Directory $exportFolder
  $ev=Join-Path $exportFolder 'host';$null=New-Item -ItemType Directory $ev
