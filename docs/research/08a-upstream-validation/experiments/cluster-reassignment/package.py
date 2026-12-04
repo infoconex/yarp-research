@@ -194,7 +194,7 @@ def prepare_lane(lane, run, prior):
         require((globalj.get("test",{}).get("runner")=="Microsoft.Testing.Platform")==lane.startswith("M"),"upstream runner mismatch")
         config=source/"NuGet.config"; cwd=source
         paths=[]
-        for name in ("ClusterReassignmentQualification.cs",):
+        for name in ("ClusterReassignmentQualification.cs","CrTrace.cs","ClusterReassignmentCases.cs"):
             rel="test/ReverseProxy.Tests/Forwarder/Community"+name
             shutil.copyfile(P/"harness"/name,source/rel); paths.append(rel)
         verify_git(source,ref,paths,log)

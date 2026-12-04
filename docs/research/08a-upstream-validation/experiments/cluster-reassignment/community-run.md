@@ -1,6 +1,6 @@
 # Activity 8A.2 — qualification-only community package
 
-**Candidate, not executed.** Scientific harness CR01–CR17 is not yet implemented in this revision. No execute mode; attempting it is rejected. This stage establishes exact product builds, framework binding, package graph and named native controls only. It does not validate a reassignment hypothesis. Authority: [accepted community contract and sequential resumption](../labs/community/acceptance.md); [8A.1 closure](../passive-health/closure.md). See [resumption review](resumption-qualification.md).
+**Candidate, not executed.** Scientific harness is under implementation; candidate friend-assembly cases CR01–04, CR07–09 and CR15 are present but not dispatched. No execute mode; attempting it is rejected. This stage establishes exact product builds, framework binding, package graph and named native controls only. It does not validate a reassignment hypothesis. Authority: [accepted community contract and sequential resumption](../labs/community/acceptance.md); [8A.1 closure](../passive-health/closure.md). See [resumption review](resumption-qualification.md).
 
 ## Local Windows Docker Desktop
 

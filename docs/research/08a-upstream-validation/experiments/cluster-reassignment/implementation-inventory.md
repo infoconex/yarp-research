@@ -1,0 +1,24 @@
+# 8A.2 — scientific implementation inventory
+
+**Intermediate candidate; no scientific execution enabled.** Initial qualification at c7147e06830daec3da9ad6902eca0cc94a2466b7 remains an observed result for the earlier identity/control-only build. All 132 planned repetitions remain NOT RUN. Original spec and amendment unchanged.
+
+| Case | Unit lane candidate | Functional lane candidate |
+|---|---|---|
+| CR01 | Gated native forwarder N A/N B/R/C, distinct invoker/options/transformer and endpoint, counters, event and activity | Not applicable |
+| CR02 | Paired gates, direct B control, C perturbation, exact cleanup | Not applicable |
+| CR03 | Empty B N/R/C, status/error, no send, counter/event/structured warning and activity | Pending default/custom real HTTP |
+| CR04 | Real passive middleware, distinct spies, all three specified enable combinations; default host comparison pending | Not applicable |
+| CR05 | Pending native real policy and controlled updater drain | Pending |
+| CR06 | Pending native outcome classification | Pending |
+| CR07 | Real RoundRobin and load balancing middleware, direct rotations, interleaved N A/R and N A/C, N B/C | Pending real HTTP |
+| CR08 | Distinct policy spies and exact candidate/state identity, single candidate bypass | Not applicable |
+| CR09 | Native LeastRequests and P2C with real held b1, two candidates | Not applicable |
+| CR10–11 | Not applicable | Pending |
+| CR12 | Pending | Not applicable |
+| CR13–14 | Not applicable | Pending |
+| CR15 | Gated normal/returned/thrown/canceled/timeout paths and passive post-await spy; additional state/error observations pending | Pending |
+| CR16–17 | Not applicable | Pending |
+
+Source checked on both pinned baselines for ForwarderMiddleware, ProxyPipelineInitializerMiddleware, LoadBalancingMiddleware, PowerOfTwoChoicesLoadBalancingPolicy, and upstream existing ForwarderMiddleware and passive controls. Stable P2C explicitly redraws until the second index differs, as does main, so two candidates guarantee comparison of both. The source-derived C accounting/log mismatch and RR identity hypotheses remain untested. Unit fixture uses real initializer and terminal middleware, synthetic endpoint metadata and custom marker transformer, native balancing and passive middleware, deterministic signal gates and no-network invokers. Synthetic transform marker is actually invoked by the fake forwarder; real HTTP transform validation is separate. Reference tokens are lab-assigned, not object hash codes. Event/activity listeners are registered before fixture pipeline execution. Fresh provider per fixture; all direct controls first. Baseline control failure throws and must invalidate dependent rows. No attempt to infer authorization from synthetic endpoint metadata.
+
+Known limitations and review work: candidate C# not compiled; inspect analyzers, actual event payloads/activity correlation, error feature type and logger field names on next local qualification. CR04 default pipeline and CR03 functional equivalence outstanding. CR15 real policy destination-fault classification belongs to CR06, not spy results. Fixture cleanup on exceptional gates, request cap accounting, telemetry coverage, full runner and stage-specific controls require further implementation/review. Do not run candidate cases with a custom filter outside approved package runner. No changes to scientific scope, thresholds, timing, toolchain or resource limits; no fixes or upstream action. Only test harness additions in owned directory. Package preparation will compile the candidate sources but scientific mode stays rejected; actual new build and controls need qualification before any scientific assertion.
