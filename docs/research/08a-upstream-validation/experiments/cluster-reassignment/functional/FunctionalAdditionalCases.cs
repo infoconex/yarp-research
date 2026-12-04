@@ -27,7 +27,7 @@ internal static partial class FunctionalCases
     internal static async Task CR05(CrTrace t)
     {
         foreach(string rate in new[]{".8",".2"})
-        foreach(string mode in new[]{"NB","R","C"})
+        foreach(string mode in CrTrace.Modes("NB","R","C"))
         {
             await using var host=await LoopbackHost.Start(t,new(PassiveA:true,PassiveB:true,ActualHealth:true,RateA:rate));
             var b1=host.B.Destinations["b1"];var b2=host.B.Destinations["b2"];
@@ -51,7 +51,7 @@ internal static partial class FunctionalCases
     internal static async Task CR06(CrTrace t)
     {
         foreach(string outcome in new[]{"http500","client-cancel","success","timeout"})
-        foreach(string mode in new[]{"NB","R","C"})
+        foreach(string mode in CrTrace.Modes("NB","R","C"))
         {
             await using var host=await LoopbackHost.Start(t,new(PassiveB:true,ActualHealth:true,RateA:".2"));
             for(int i=0;i<3;i++)await HealthSend(host,t,mode,"success");
@@ -61,7 +61,7 @@ internal static partial class FunctionalCases
             t.Check(mode+" "+outcome+" native destination-fault classification",outputs.Last().Health==expected&&host.B.Destinations["b1"].Health.Passive==expected,
                 outputs.Last().Health.ToString(),ControlMode(mode));
         }
-        foreach(string mode in new[]{"NB","R","C"})
+        foreach(string mode in CrTrace.Modes("NB","R","C"))
         {
             await using var host=await LoopbackHost.Start(t,new(PassiveA:true,ActualHealth:true,RateA:".2"));
             await HealthSend(host,t,mode,"timeout");
@@ -95,7 +95,7 @@ internal static partial class FunctionalCases
     {
         foreach(var policies in new[]{(A:"HashCookie",B:"Cookie"),(A:"Cookie",B:"Cookie"),(A:"HashCookie",B:"HashCookie")})
         foreach(var enabled in new[]{(A:false,B:true),(A:true,B:false),(A:true,B:true),(A:false,B:false)})
-        foreach(string mode in new[]{"NB","R","C"})
+        foreach(string mode in CrTrace.Modes("NB","R","C"))
         {
             await using var host=await LoopbackHost.Start(t,new(AffA:enabled.A,AffB:enabled.B,PolicyA:policies.A,PolicyB:policies.B));
             bool control=ControlMode(mode);string label=mode+" "+policies.A+"/"+policies.B+" "+enabled.A+"/"+enabled.B;
@@ -123,7 +123,7 @@ internal static partial class FunctionalCases
     {
         foreach(string policy in new[]{"Cookie","HashCookie"})
         foreach(string failure in new[]{"Redistribute","Return503Error"})
-        foreach(string mode in new[]{"NB","R","C"})
+        foreach(string mode in CrTrace.Modes("NB","R","C"))
         {
             await using var host=await LoopbackHost.Start(t,new(AffA:true,AffB:true,PolicyA:policy,PolicyB:policy,Failure:failure));
             bool control=ControlMode(mode);string label=mode+" "+policy+" "+failure;
@@ -154,7 +154,7 @@ internal static partial class FunctionalCases
     private static async Task AuthMatrix(CrTrace t,bool guard)
     {
         await using var host=await LoopbackHost.Start(t,new(Auth:true,Guard:guard));
-        foreach(string mode in new[]{"NA","NB","R","C"})
+        foreach(string mode in CrTrace.Modes("NA","NB","R","C"))
         foreach(string identity in new[]{"anonymous","A","B","both"})
         {
             string matched=mode=="NB"?"B":"A";
@@ -178,7 +178,7 @@ internal static partial class FunctionalCases
     internal static async Task CR15(CrTrace t)
     {
         foreach(string outcome in new[]{"success","transport","throw","cancel-throw","timeout","client-cancel"})
-        foreach(string mode in new[]{"NB","R","C"})
+        foreach(string mode in CrTrace.Modes("NB","R","C"))
         {
             await using var host=await LoopbackHost.Start(t,new(PassiveA:true,PassiveB:true));
             bool control=ControlMode(mode),thrown=outcome is "throw" or "cancel-throw",canceled=outcome is "cancel-throw" or "client-cancel";
@@ -203,7 +203,7 @@ internal static partial class FunctionalCases
     internal static async Task CR16(CrTrace t)
     {
         foreach(bool recreate in new[]{false,true})
-        foreach(string mode in new[]{"R","C"})
+        foreach(string mode in CrTrace.Modes("R","C"))
         {
             await using var host=await LoopbackHost.Start(t,new(PassiveA:true,PassiveB:true));
             var oldB=host.B;var oldA=host.A;var oldModel=oldB.Model;var oldDest=oldB.Destinations["b1"];

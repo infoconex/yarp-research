@@ -87,7 +87,7 @@ public sealed partial class CommunityClusterReassignmentCases
     {
         var t=new CrTrace();
         foreach(string rateA in new[]{".8",".2"})
-        foreach(string mode in new[]{"NB","R","C"})
+        foreach(string mode in CrTrace.Modes("NB","R","C"))
         {
             using var probe=new HealthProbe(t);
             using var f=new Fixture(t,passiveA:true,passiveB:true,realPolicies:new[]{probe},rateA:rateA);
@@ -120,7 +120,7 @@ public sealed partial class CommunityClusterReassignmentCases
     {
         var t=new CrTrace();
         foreach(string outcome in new[]{"http500","client-cancel","success","timeout"})
-        foreach(string mode in new[]{"NB","R","C"})
+        foreach(string mode in CrTrace.Modes("NB","R","C"))
         {
             using var probe=new HealthProbe(t);
             using var f=new Fixture(t,passiveA:false,passiveB:true,realPolicies:new[]{probe},rateA:".2");
@@ -131,7 +131,7 @@ public sealed partial class CommunityClusterReassignmentCases
             t.Check(mode+" "+outcome+" destination-fault classification",probe.Calls.Last().Health==expected&&f.B1.Health.Passive==expected,
                 new { policy=probe.Calls.Last().Health.ToString(),state=f.B1.Health.Passive.ToString() },mode!="C");
         }
-        foreach(string mode in new[]{"NB","R","C"})
+        foreach(string mode in CrTrace.Modes("NB","R","C"))
         {
             using var probe=new HealthProbe(t);
             using var f=new Fixture(t,passiveA:true,passiveB:false,realPolicies:new[]{probe},rateA:".2");

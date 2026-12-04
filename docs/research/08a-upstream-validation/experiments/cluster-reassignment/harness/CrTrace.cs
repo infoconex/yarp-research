@@ -20,6 +20,18 @@ internal sealed class CrTrace
     private readonly string _path = Environment.GetEnvironmentVariable("CR_TRACE")
         ?? throw new InvalidOperationException("CR_TRACE required");
     public readonly List<string> Failures = new();
+    // This revision permits controls only. Scientific dispatch requires a later reviewed revision.
+    internal static bool ControlOnly => true;
+    internal static IEnumerable<string> Modes(params string[] modes) => modes.Where(m => !ControlOnly || m != "C");
+    private static int _requests;
+    internal static int ReserveRequest(string mode)
+    {
+        if (ControlOnly && mode == "C") throw new InvalidOperationException("Cluster-only perturbation disabled");
+        int cap = int.Parse(Environment.GetEnvironmentVariable("CR_REQUEST_LIMIT") ?? "0", System.Globalization.CultureInfo.InvariantCulture);
+        int n = System.Threading.Interlocked.Increment(ref _requests);
+        if (n > cap) throw new InvalidOperationException("Remaining request limit exceeded");
+        return n;
+    }
     public int Id(object? value)
     {
         if (value is null) return 0;

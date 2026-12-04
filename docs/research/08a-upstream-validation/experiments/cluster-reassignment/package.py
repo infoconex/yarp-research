@@ -14,6 +14,9 @@ LOCK = lab.LOCK
 UNIT = ["CR01","CR02","CR03","CR04","CR05","CR06","CR07","CR08","CR09","CR12","CR15"]
 FUNCTIONAL = ["CR03","CR05","CR06","CR07","CR10","CR11","CR13","CR14","CR15","CR16","CR17"]
 CLASS = "Yarp.ReverseProxy.Forwarder.Tests.CommunityClusterReassignmentQualification."
+CASE_CLASS = "Yarp.ReverseProxy.Forwarder.Tests.CommunityClusterReassignmentCases."
+CONTROL_REQUESTS = {"unit": {"CR01":3,"CR02":2,"CR03":2,"CR04":6,"CR05":16,"CR06":34,"CR07":80,"CR08":4,"CR09":8,"CR12":8,"CR15":12},
+    "functional":{"CR03":3,"CR05":16,"CR06":34,"CR07":80,"CR10":48,"CR11":56,"CR13":12,"CR14":12,"CR15":12,"CR16":4,"CR17":8}}
 CONTROLS = [
     ("Yarp.ReverseProxy.Forwarder.Tests.ForwarderMiddlewareTests.Invoke_Works",1),
     ("Yarp.ReverseProxy.Forwarder.Tests.ForwarderMiddlewareTests.NoDestinations_503",1),
@@ -309,10 +312,11 @@ def report_count(path, name, expected):
     require(all(e.attrib.get("result") in ("Pass","Fail") for e in rows),"MTP skipped or invalid result")
     return all(e.attrib.get("result")=="Pass" for e in rows)
 
-def invoke_unit(lane, info, method, folder, expected=1, trace=False, limit=30):
+def invoke_unit(lane, info, method, folder, expected=1, trace=False, limit=30, request_limit=2000):
     folder.mkdir(parents=True,exist_ok=False)
     work=PRODUCT/lane; env=env_for(lane,work)
     if trace: env["CR_TRACE"]=str(folder/"trace.jsonl")
+    env["CR_REQUEST_LIMIT"]=str(request_limit)
     dll=pathlib.Path(info["dll"]); short=method.rsplit(".",1)[-1]
     if lane.startswith("S"):
         args=[dotnet(lane),"vstest",dll,"/TestCaseFilter:FullyQualifiedName="+method,
@@ -328,11 +332,11 @@ def invoke_unit(lane, info, method, folder, expected=1, trace=False, limit=30):
     require((rc==0)==passed,"native runner exit/report mismatch")
     return rc,passed
 
-def invoke_functional(lane,info,case,folder):
+def invoke_functional(lane,info,case,folder,request_limit=2000):
     folder.mkdir(parents=True,exist_ok=False)
     env=env_for(lane,PRODUCT/lane); env["CR_TRACE"]=str(folder/"trace.jsonl")
-    require(case in ("identity","control"),"qualification-only functional host")
-    env["CR_REQUEST_LIMIT"]="2000"
+    require(case in ("identity","control") or case in ["control-"+c for c in FUNCTIONAL],"qualification-only functional host")
+    env["CR_REQUEST_LIMIT"]=str(request_limit)
     dll=pathlib.Path(info["dll"])
     rc=call([dotnet(lane),dll,case],folder/"stdout-stderr.log",env,dll.parent,30,True)
     return rc,rc==0
@@ -365,6 +369,65 @@ def qualify_identity(lane,info,run):
     require(digest(pathlib.Path(data["product"]))==info["product_sha256"],"loaded product identity differs")
     write(q/"actual-identity.json",data)
     print("QUALIFIED IDENTITY",lane,flush=True)
+
+def qualify_case_controls(run, prior):
+    # One isolated baseline-only execution per applicable case/lane; no C perturbation.
+    # Count control traffic separately, including the four previously run loopback requests.
+    totals={lane:(4 if lane.endswith("-functional") else 0) for lane in LOCK["lanes"]}
+    outcomes=[]
+    def preserve():
+        write(run/"qualification-requests.json",totals)
+        write(run/"scenario-controls.json",outcomes)
+    for kind, cases in (("unit",UNIT),("functional",FUNCTIONAL)):
+        for case in cases:
+            for lane in ("S-"+kind,"M-"+kind):
+                check_resources(True)
+                folder=run/"scenario-controls"/lane/case
+                entry={"lane":lane,"case":case,"expected_requests":CONTROL_REQUESTS[kind][case],
+                    "status":"INCONCLUSIVE","trace":(folder/"trace.jsonl").relative_to(run).as_posix()}
+                outcomes.append(entry)
+                try:
+                    budget=2000-totals[lane]
+                    require(budget>=entry["expected_requests"],"qualification request cap")
+                    if kind=="unit":
+                        rc,passed=invoke_unit(lane,prior["lanes"][lane],CASE_CLASS+case,folder,trace=True,request_limit=budget)
+                    else:
+                        rc,passed=invoke_functional(lane,prior["lanes"][lane],"control-"+case,folder,request_limit=budget)
+                    entry["exit"]=rc
+                    es=events(folder/"trace.jsonl")
+                    starts=[e["detail"] for e in es if e["kind"]=="request-start"]
+                    totals[lane]+=len(starts);entry["observed_requests"]=len(starts)
+                    entry["perturbations"]=sum(s.get("mode")=="C" for s in starts)
+                    require(entry["perturbations"]==0,"unexpected cluster-only perturbation")
+                    require(totals[lane]<=2000,"qualification request cap exceeded")
+                    asserts=[e["detail"] for e in es if e["kind"]=="assertion"]
+                    complete=[e["detail"] for e in es if e["kind"]=="scenario-completed"]
+                    entry["assertions"]=len(asserts)
+                    entry["nonpassing"]=[x for x in asserts if x.get("status")!="PASS"]
+                    require(passed and rc==0,"native control execution did not pass")
+                    require(len(starts)==entry["expected_requests"],"baseline schedule incomplete")
+                    require(asserts and not entry["nonpassing"],"baseline assertion failed")
+                    require(len(complete)==1 and complete[0].get("failures")==[],"completion evidence absent")
+                    require([e.get("seq") for e in es]==list(range(1,len(es)+1)),"trace sequence incomplete")
+                    entry["status"]="PASS"
+                except Exception as exc:
+                    entry["error"]=str(exc)
+                    # Even on runner/report failure account all visible starts. No guessed completion.
+                    if "observed_requests" not in entry:
+                        try:
+                            starts=[e["detail"] for e in events(folder/"trace.jsonl") if e["kind"]=="request-start"]
+                            totals[lane]+=len(starts);entry["observed_requests"]=len(starts)
+                            entry["perturbations"]=sum(s.get("mode")=="C" for s in starts)
+                        except Exception:
+                            entry["request_accounting"]="incomplete"
+                    if entry.get("perturbations",0) or entry.get("request_accounting")=="incomplete" or totals[lane]>2000:
+                        preserve();raise
+                preserve()
+                print("SCENARIO CONTROL",lane,case,entry["status"],flush=True)
+                check_resources(True)
+    require(len(outcomes)==44 and all(e["status"]=="PASS" for e in outcomes),
+        "one or more scenario baseline controls failed; review evidence, scientific execution disabled")
+    return outcomes,totals
 
 def create_rows():
     return {(lane,case,n):"NOT RUN" for lane in LOCK["lanes"] for case in
@@ -462,7 +525,10 @@ def main():
                 for lane in ("S-functional","M-functional"):
                     rc0,passed=invoke_functional(lane,prior["lanes"][lane],"control",run/"controls"/lane/"loopback")
                     require(rc0==0 and passed,"loopback baseline control failed")
-                manifest["qualification"]="EXACT_BINDINGS_AND_NAMED_CONTROLS_AND_LOOPBACK_BASELINE_PASS; scientific execution pending"
+                manifest["qualification"]="EXACT_BINDINGS_AND_NAMED_CONTROLS_AND_LOOPBACK_BASELINE_PASS; scenario-specific qualification pending"
+                scenario_results, control_requests=qualify_case_controls(run,prior)
+                manifest["scenario_controls"]={"count":len(scenario_results),"requests":control_requests}
+                manifest["qualification"]="EXACT_BINDINGS_NAMED_LOOPBACK_AND_SCENARIO_CONTROLS_PASS; scientific execution disabled"
                 write(QUALIFIED,normalized)
                 write(run/"requests.json",requests)
                 manifest["status"]="QUALIFIED_FOUNDATION_FOR_PACKAGE_REVIEW_REQUIRED"; rc=0

@@ -143,7 +143,6 @@ public sealed partial class CommunityClusterReassignmentCases
         internal readonly SpyBalance BalanceA=new("ResearchA"),BalanceB=new("ResearchB");
         private readonly ServiceProvider _services;
         private readonly ProxyPipelineInitializerMiddleware _initialize;
-        private int _serial;
         private readonly List<Request> _owned=new();
         internal Fixture(CrTrace trace,bool emptyB=false,bool passiveA=false,bool passiveB=false,string policyA="RoundRobin",string policyB="RoundRobin",
             IEnumerable<IPassiveHealthCheckPolicy>? realPolicies=null,string rateA=".8",string rateB=".2")
@@ -202,7 +201,8 @@ public sealed partial class CommunityClusterReassignmentCases
         { var c=Counts();Trace.Event("counters",new { point,counts=c });return c; }
         internal Request Start(string mode,bool single=true,string outcome="success",bool autoRelease=false)
         {
-            var context=new DefaultHttpContext { RequestServices=_services,TraceIdentifier="req-"+(++_serial) };
+            int number=CrTrace.ReserveRequest(mode);
+            var context=new DefaultHttpContext { RequestServices=_services,TraceIdentifier="req-"+number };
             context.Request.Method="GET"; context.Request.Scheme="http";context.Request.Protocol="HTTP/1.1";
             context.Request.Host=new HostString("localhost");context.Request.Path=mode=="NB"?"/b/x":"/a/x";
             context.SetEndpoint(mode=="NB"?EB:EA);
@@ -267,7 +267,7 @@ public sealed partial class CommunityClusterReassignmentCases
     [Fact] public async Task CR01()
     {
         var t=new CrTrace();
-        foreach(string mode in new[]{"NA","NB","R","C"})await Accounting(t,mode);
+        foreach(string mode in CrTrace.Modes("NA","NB","R","C"))await Accounting(t,mode);
         Finish(t);
     }
     private static async Task Pair(CrTrace t,string second)
@@ -288,11 +288,11 @@ public sealed partial class CommunityClusterReassignmentCases
         t.Check(second+" after both zero",f.Snapshot("all released").Zero,control:control);
         t.Check(second+" no negative snapshots",both.Nonnegative&&f.Counts().Nonnegative,control:control);
     }
-    [Fact] public async Task CR02(){var t=new CrTrace();await Pair(t,"NB");await Pair(t,"C");Finish(t);}
+    [Fact] public async Task CR02(){var t=new CrTrace();await Pair(t,"NB");if(!CrTrace.ControlOnly)await Pair(t,"C");Finish(t);}
     [Fact] public async Task CR03()
     {
         var t=new CrTrace();
-        foreach(string mode in new[]{"NB","R","C"})
+        foreach(string mode in CrTrace.Modes("NB","R","C"))
         {
             using var f=new Fixture(t,emptyB:true);
             t.Check(mode+" empty baseline",f.Snapshot("before").Zero,control:true);
@@ -314,7 +314,7 @@ public sealed partial class CommunityClusterReassignmentCases
     {
         var t=new CrTrace();
         foreach(var enabled in new[]{(A:true,B:true),(A:true,B:false),(A:false,B:true)})
-        foreach(string mode in new[]{"NB","R","C"})
+        foreach(string mode in CrTrace.Modes("NB","R","C"))
         {
             using var f=new Fixture(t,passiveA:enabled.A,passiveB:enabled.B);
             var req=f.Start(mode);await f.Enter(req);await f.End(req);
@@ -349,19 +349,19 @@ public sealed partial class CommunityClusterReassignmentCases
     [Fact] public async Task CR07()
     {
         var t=new CrTrace();
-        foreach(string mode in new[]{"NA","NB"})
+        foreach(string mode in CrTrace.Modes("NA","NB"))
         {
             using var f=new Fixture(t);var list=new List<string>();
             for(int i=0;i<20;i++)list.Add(await Select(f,mode));
             Alternation(t,mode,list,true);
         }
-        foreach(string second in new[]{"R","C"})
+        foreach(string second in CrTrace.Modes("R","C"))
         {
             using var f=new Fixture(t);var a=new List<string>();var b=new List<string>();
             for(int i=0;i<20;i++){a.Add(await Select(f,"NA"));b.Add(await Select(f,second));}
             Alternation(t,"NA paired "+second,a,second=="R");Alternation(t,second+" paired NA",b,second=="R");
         }
-        using(var f=new Fixture(t))
+        if(!CrTrace.ControlOnly)using(var f=new Fixture(t))
         {
             var b=new List<string>();
             for(int i=0;i<10;i++){b.Add(await Select(f,"NB"));b.Add(await Select(f,"C"));}
@@ -372,7 +372,7 @@ public sealed partial class CommunityClusterReassignmentCases
     [Fact] public async Task CR08()
     {
         var t=new CrTrace();
-        foreach(string mode in new[]{"NB","R","C"})
+        foreach(string mode in CrTrace.Modes("NB","R","C"))
         {
             using var f=new Fixture(t,policyA:"ResearchA",policyB:"ResearchB");
             await Select(f,mode);bool control=mode!="C";
@@ -392,7 +392,7 @@ public sealed partial class CommunityClusterReassignmentCases
     {
         var t=new CrTrace();
         foreach(string policy in new[]{"LeastRequests","PowerOfTwoChoices"})
-        foreach(string mode in new[]{"NB","R","C"})
+        foreach(string mode in CrTrace.Modes("NB","R","C"))
         {
             using var f=new Fixture(t,policyA:policy,policyB:policy);
             var held=f.Start("NB");await f.Enter(held);
@@ -408,7 +408,7 @@ public sealed partial class CommunityClusterReassignmentCases
     {
         var t=new CrTrace();
         foreach(string outcome in new[]{"success","request-error","throw","cancel-throw","timeout","client-cancel"})
-        foreach(string mode in new[]{"NB","R","C"})
+        foreach(string mode in CrTrace.Modes("NB","R","C"))
         {
             using var f=new Fixture(t,passiveA:true,passiveB:true);
             var req=f.Start(mode,outcome:outcome);await f.Enter(req);

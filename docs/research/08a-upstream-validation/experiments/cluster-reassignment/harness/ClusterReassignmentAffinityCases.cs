@@ -66,7 +66,7 @@ public sealed partial class CommunityClusterReassignmentCases
     {
         var t=new CrTrace();
         foreach(string variant in new[]{"missing","invalid","disabled","canceled"})
-        foreach(string mode in new[]{"NB","R","C"})
+        foreach(string mode in CrTrace.Modes("NB","R","C"))
         {
             using var f=new Fixture(t);
             bool enabled=variant!="disabled",control=mode!="C",canceled=variant=="canceled";
@@ -79,7 +79,9 @@ public sealed partial class CommunityClusterReassignmentCases
             var tb=new TransformBuilderContext{Cluster=f.B.Model.Config,Route=f.RB.Config};
             provider.Apply(ta);provider.Apply(tb);
             t.Check("native provider response transform count",ta.ResponseTransforms.Count==1&&tb.ResponseTransforms.Count==(enabled?1:0),control:true);
-            var context=new DefaultHttpContext();
+            int number=CrTrace.ReserveRequest(mode);
+            var context=new DefaultHttpContext { TraceIdentifier="req-"+number };
+            t.Event("request-start",new {id=context.TraceIdentifier,mode,variant,kind="synthetic-affinity-context"});
             context.SetEndpoint(mode=="NB"?f.EB:f.EA);
             var original=mode=="NB"?f.B:f.A;var route=mode=="NB"?f.RB:f.RA;
             context.Features.Set<IReverseProxyFeature>(new ReverseProxyFeature{Route=route,Cluster=original.Model,
@@ -99,6 +101,7 @@ public sealed partial class CommunityClusterReassignmentCases
                     await transform.ApplyAsync(new ResponseTransformContext{HttpContext=ctx,CancellationToken=ctx.RequestAborted});
             },new ISessionAffinityPolicy[]{a,b},new IAffinityFailurePolicy[]{fa,fb},NullLogger<SessionAffinityMiddleware>.Instance);
             try{await middleware.Invoke(context).WaitAsync(Gate);}catch(Exception ex){thrown=ex;}
+            t.Event("request-end",new {id=context.TraceIdentifier,exception=thrown?.GetType().Name,continuations});
             string label=mode+" "+variant;
             if(canceled)
             {

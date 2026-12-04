@@ -17,7 +17,7 @@ internal static partial class FunctionalCases
     {
         await using(var host=await LoopbackHost.Start(t,new()))
         {
-            foreach(string mode in new[]{"NA","NB","R"})
+            foreach(string mode in CrTrace.Modes("NA","NB","R"))
             {
                 var response=await host.Send(mode,fixedCandidate:true);
                 Forwarded(t,response,mode);
@@ -36,7 +36,7 @@ internal static partial class FunctionalCases
     }
     internal static async Task CR03(CrTrace t)
     {
-        foreach(var row in new[]{(Mode:"NB",Default:true),(Mode:"NB",Default:false),(Mode:"R",Default:false),(Mode:"C",Default:false)})
+        foreach(var row in new[]{(Mode:"NB",Default:true),(Mode:"NB",Default:false),(Mode:"R",Default:false),(Mode:"C",Default:false)}.Where(row=>!CrTrace.ControlOnly||row.Mode!="C"))
         {
             await using var host=await LoopbackHost.Start(t,new(EmptyB:true,DefaultPipeline:row.Default));
             var result=await host.Send(row.Mode);var q=result.Request;bool control=ControlMode(row.Mode);
@@ -62,19 +62,19 @@ internal static partial class FunctionalCases
     }
     internal static async Task CR07(CrTrace t)
     {
-        foreach(string mode in new[]{"NA","NB"})
+        foreach(string mode in CrTrace.Modes("NA","NB"))
         {
             await using var host=await LoopbackHost.Start(t,new());var list=new List<string>();
             for(int i=0;i<20;i++)list.Add(await Pick(host,t,mode));
             Alternation(t,mode,list,true);
         }
-        foreach(string mode in new[]{"R","C"})
+        foreach(string mode in CrTrace.Modes("R","C"))
         {
             await using var host=await LoopbackHost.Start(t,new());var a=new List<string>();var b=new List<string>();
             for(int i=0;i<20;i++){a.Add(await Pick(host,t,"NA"));b.Add(await Pick(host,t,mode));}
             Alternation(t,"A paired "+mode,a,mode=="R");Alternation(t,mode+" paired A",b,mode=="R");
         }
-        await using(var host=await LoopbackHost.Start(t,new()))
+        if(!CrTrace.ControlOnly)await using(var host=await LoopbackHost.Start(t,new()))
         {
             var list=new List<string>();for(int i=0;i<10;i++){list.Add(await Pick(host,t,"NB"));list.Add(await Pick(host,t,"C"));}
             Alternation(t,"NB/C shared B",list,false);

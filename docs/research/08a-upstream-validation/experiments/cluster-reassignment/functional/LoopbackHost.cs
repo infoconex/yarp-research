@@ -433,6 +433,7 @@ internal sealed class LoopbackHost : IAsyncDisposable
     internal void At(double seconds){Clock.Advance(seconds);Clock.FireDue();Snapshot("virtual-time "+seconds,A,B);}
     internal LabRequest Begin(string mode,string outcome="success",string identity="both",bool fixedCandidate=false,bool hold=false,string? cookie=null)
     {
+        if(CrTrace.ControlOnly&&mode=="C")throw new InvalidOperationException("Cluster-only perturbation disabled");
         int count=Interlocked.Increment(ref _sequence);
         int cap=int.Parse(Environment.GetEnvironmentVariable("CR_REQUEST_LIMIT")??"0",System.Globalization.CultureInfo.InvariantCulture);
         if(count>cap)throw new InvalidOperationException("Remaining lane request cap reached");
