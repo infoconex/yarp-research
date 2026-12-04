@@ -1,44 +1,18 @@
-# Activity 8A.2 — qualification-only community package
+# Activity 8A.2 — Community execution package
 
-**Qualification-only candidate; exact provenance recovery and loopback baseline retry passed. Scenario-specific controls now included.** Scientific harness is under implementation; all eleven unit and eleven functional case method candidates are present but not dispatched. No execute mode; attempting it is rejected. This stage establishes exact product builds, framework binding, package graph and named native controls only. It does not validate a reassignment hypothesis. Authority: [accepted community contract and sequential resumption](../labs/community/acceptance.md); [8A.1 closure](../passive-health/closure.md). See [resumption review](resumption-qualification.md).
+The [scenario baseline qualification review](qualification/scenario-controls-20261204T035946802Z-611f8170.md) verifies 44/44 control runs and unchanged exact dependencies. Explicit scientific execution candidate, under original owner authorization; no new resumption approval required. Current revision must rerun exact identity, provenance, named controls, general loopback baselines (including default CR04 flag comparison) and 44 scenario-specific baseline-only cases before any scientific perturbation. Default invocation remains qualification only.
 
-## Local Windows Docker Desktop
+## Windows Docker Desktop
 
-From the research repo root, after reviewing current code and with a clean checkout:
+From the existing cluster-reassignment directory, with clean Git checkout, actual D: backing drive confirmed, no competing containers:
 
     git pull --ff-only
-    Set-Location docs/research/08a-upstream-validation/experiments/cluster-reassignment
-    docker ps
-    docker info --format '{{.OSType}} {{.Architecture}} {{.NCPU}} {{.MemTotal}}'
-    Get-PSDrive -PSProvider FileSystem
+    .\run.ps1 -BackingDrive D -ReuseFoundationCache -Execute
 
-Confirm no experiment is running (wrapper conservatively requires no running containers), native AMD64 Linux engine and at least 25 GiB free on actual Docker disk backing drive. The previous D: observation is not current evidence. Verify which drive backs Docker Desktop before setting BackingDrive. If D remains correct:
+Without -Execute, qualification only. The wrapper checks live native AMD64 engine, physical disk, actual resource/security/network envelope and no competing containers. It uses independent package state/evidence, optional read-only 8A.1 archive seed, exact original package provenance and unchanged graph guard. Keep both historical ZIPs and volumes. No global prune or down -v. If preparation or control gate fails, stop and return ZIP. No automatic retry. Never remove graph lock to get past a mismatch.
 
-    .\run.ps1 -BackingDrive D -ReuseFoundationCache
+## Scientific evidence
 
-This is a qualification-only invocation. The optional seed now defaults to retained yarp-8a-1_state and is read-only; only five archive files are copied and independently rehashed. If the seed is missing, stop the optional invocation and use the no-flag fresh acquisition path; no mutable workspace sharing. Other accepted seed volume may be selected using CR_CACHE_VOLUME. The reviewed dependency-provenance retry succeeded; the original lock remains immutable. This subsequent qualification checks newly implemented scenario control dispatch, not another retry of the provenance failure. Stop on prerequisite failure and preserve evidence.
+132 independent repetitions (three for each of 44 case/lane combinations), actual pinned VSTest/MTP and loopback host. Stage order within native then functional phase, no parallel cases. 30-second case limit, 5-second gate, original caps (40min prepare, 40min unit, 40min functional, 120min total; qualification wall time conservatively charged to both scientific phases). 2000 synthetic requests per lane including traced baseline traffic and 32 extra unit request-equivalent allowance for uninstrumented named controls. Expected 283 unit / 441 functional requests per repetition of full lane schedule. Explicitly track actual request starts, cap failures, partial results, stop affected stage when invalid controls or missing instrumentation; no interpretation of a timeout as a defect. Expected invariant FAIL is a valid counterexample if complete native result and trace agree. CR13/14 unexpected failure stops affected stage. Record all raw results, no post-hoc tuning. A completed runner is not owner acceptance. Upload ZIP after successful or blocked run. Do not publish raw evidence, cookies or paths.
 
-    .\run.ps1 -BackingDrive D
-
-The wrapper verifies host and live engine state, clean source revision, physical disk and container inspect configuration before starting connected capped preparation or network-none runner; captures and exports evidence, checksums and ZIP to Downloads, then scoped down without removing volumes. Return that ZIP. No `-Execute` switch or CR test dispatcher exists.
-
-## Portable standard Compose
-
-From this directory, on an accepted native AMD64 cgroup-v2 Docker host with verified free disk and no other containers, set CR_RUN_ID (unique token), CR_START_EPOCH (UTC seconds immediately before build), CR_SOURCE_REVISION (clean checkout HEAD), CR_HOST_FREE_BYTES (physical backing drive actual bytes), CR_MODE=qualify. Inspect actual host and each service as in Windows wrapper; use exact profile limits, enforce 40 min preparation and 40 min qualification, 120 min aggregate. On POSIX use an equivalent bounded timeout mechanism and capture all host exit codes and metadata; raw commands alone do not enforce host deadlines.
-
-    docker compose --profile bootstrap build prepare
-    docker compose create --no-build --force-recreate prepare
-    docker compose up --no-build --no-recreate --exit-code-from prepare prepare
-    docker compose --profile offline create --no-build --force-recreate runner
-    docker compose --profile offline up --no-build --no-recreate --exit-code-from runner runner
-
-Stop on any failed prerequisite or nonzero preparation exit. Inspect actual service resource/security envelope and OOM state; runner network none. Copy from last created service (replace RUN_ID) before scoped down; if prepare fails use prepare rather than runner:
-
-    docker compose --profile offline cp runner:/evidence/RUN_ID/. ./community-results/RUN_ID/
-    docker compose --profile offline down
-
-Retain named state/evidence volumes. No global prune, no down -v, no shared infrastructure changes. For official evidence, capture host metadata and physical disk evidence and enforce compressed 250 MiB cap. Do not publish raw paths or credentials.
-
-## Qualification boundary
-
-The package includes all eleven unit and eleven functional candidate case methods; the qualification path runs native identity and existing named controls plus real loopback baseline and 44 isolated scenario-specific baseline-only executions (N/R, no C). Actual pinned native runner controls are ForwarderMiddlewareTests.Invoke_Works, NoDestinations_503 and three PassiveHealthCheckMiddlewareTests enabled/disabled/no-selected-destination controls on both versions. Successful qualification still requires review of actual logs, exact identity, dependency graph and limits. Qualification uses all four lanes, writes 132 NOT RUN rows (44 combinations x 3 repetitions), zero scientific assertions. Review full-harness compilation and baseline evidence, then complete the scientific runner gates under existing authorization before assertions. No product fixes.
+Scientific mode requires CR_MODE=execute and explicitly selected child scenario; normal/default mode is qualify. Use the Windows wrapper for the qualified environment. Other accepted native AMD64 Compose environments require equivalent bounded host commands, actual inspect/security checks, evidence export and scoped cleanup; see earlier revisions of this guide. No change to shared foundation or product source.

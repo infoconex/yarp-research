@@ -20,8 +20,8 @@ internal sealed class CrTrace
     private readonly string _path = Environment.GetEnvironmentVariable("CR_TRACE")
         ?? throw new InvalidOperationException("CR_TRACE required");
     public readonly List<string> Failures = new();
-    // This revision permits controls only. Scientific dispatch requires a later reviewed revision.
-    internal static bool ControlOnly => true;
+    // Fail closed: only the explicit approved runner child environment enables perturbations.
+    internal static bool ControlOnly => Environment.GetEnvironmentVariable("CR_SCENARIO_MODE") != "scientific";
     internal static IEnumerable<string> Modes(params string[] modes) => modes.Where(m => !ControlOnly || m != "C");
     private static int _requests;
     internal static int ReserveRequest(string mode)

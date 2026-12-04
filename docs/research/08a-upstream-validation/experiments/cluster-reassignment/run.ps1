@@ -3,6 +3,7 @@
 param(
     [Parameter(Mandatory=$true)][string]$BackingDrive,
     [switch]$ReuseFoundationCache,
+    [switch]$Execute,
     [string]$ExportDirectory = (Join-Path $env:USERPROFILE 'Downloads')
 )
 $ErrorActionPreference = 'Stop'
@@ -41,7 +42,7 @@ $env:CR_RUN_ID = $run
 $env:CR_START_EPOCH = ($start.ToUnixTimeMilliseconds()/1000.0).ToString('F3',[Globalization.CultureInfo]::InvariantCulture)
 $env:CR_SOURCE_REVISION = $rev
 $env:CR_HOST_FREE_BYTES = ([long]$drive.Free).ToString([Globalization.CultureInfo]::InvariantCulture)
-$env:CR_MODE = 'qualify'
+$env:CR_MODE = if ($Execute) { 'execute' } else { 'qualify' }
 $out = Join-Path $PSScriptRoot "community-results\$run"
 $hostDir = Join-Path $out 'host'
 $null = New-Item -ItemType Directory -Force $hostDir

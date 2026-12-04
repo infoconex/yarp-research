@@ -1,4 +1,4 @@
-// Candidate functional dispatcher; package.py currently permits qualification only.
+// Explicit runner-selected baseline or scientific scenario.
 using System.Reflection;
 using Yarp.ReverseProxy.Forwarder;
 using Yarp.Research.ClusterReassignment;
@@ -19,21 +19,23 @@ internal static class Program
             if(args[0]=="control")await FunctionalCases.Control(t);
             else
             {
-                if(!CrTrace.ControlOnly)throw new InvalidOperationException("Only controls authorized in this revision");
-                switch(args[0])
+                bool baseline=args[0].StartsWith("control-",StringComparison.Ordinal);
+                if(baseline!=CrTrace.ControlOnly)throw new InvalidOperationException("Scenario mode mismatch");
+                string scenario=baseline?args[0][8..]:args[0];
+                switch(scenario)
                 {
-                    case "control-CR03": await FunctionalCases.CR03(t); break;
-                    case "control-CR05": await FunctionalCases.CR05(t); break;
-                    case "control-CR06": await FunctionalCases.CR06(t); break;
-                    case "control-CR07": await FunctionalCases.CR07(t); break;
-                    case "control-CR10": await FunctionalCases.CR10(t); break;
-                    case "control-CR11": await FunctionalCases.CR11(t); break;
-                    case "control-CR13": await FunctionalCases.CR13(t); break;
-                    case "control-CR14": await FunctionalCases.CR14(t); break;
-                    case "control-CR15": await FunctionalCases.CR15(t); break;
-                    case "control-CR16": await FunctionalCases.CR16(t); break;
-                    case "control-CR17": await FunctionalCases.CR17(t); break;
-                    default: throw new InvalidOperationException("Scientific execution disabled during candidate qualification");
+                    case "CR03": await FunctionalCases.CR03(t); break;
+                    case "CR05": await FunctionalCases.CR05(t); break;
+                    case "CR06": await FunctionalCases.CR06(t); break;
+                    case "CR07": await FunctionalCases.CR07(t); break;
+                    case "CR10": await FunctionalCases.CR10(t); break;
+                    case "CR11": await FunctionalCases.CR11(t); break;
+                    case "CR13": await FunctionalCases.CR13(t); break;
+                    case "CR14": await FunctionalCases.CR14(t); break;
+                    case "CR15": await FunctionalCases.CR15(t); break;
+                    case "CR16": await FunctionalCases.CR16(t); break;
+                    case "CR17": await FunctionalCases.CR17(t); break;
+                    default: throw new InvalidOperationException("Unknown or unauthorized scenario");
                 }
             }
             t.Complete();return t.Failures.Count==0?0:1;

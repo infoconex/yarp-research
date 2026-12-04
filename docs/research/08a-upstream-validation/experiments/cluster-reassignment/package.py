@@ -312,11 +312,12 @@ def report_count(path, name, expected):
     require(all(e.attrib.get("result") in ("Pass","Fail") for e in rows),"MTP skipped or invalid result")
     return all(e.attrib.get("result")=="Pass" for e in rows)
 
-def invoke_unit(lane, info, method, folder, expected=1, trace=False, limit=30, request_limit=2000):
+def invoke_unit(lane, info, method, folder, expected=1, trace=False, limit=30, request_limit=2000, scientific=False):
     folder.mkdir(parents=True,exist_ok=False)
     work=PRODUCT/lane; env=env_for(lane,work)
     if trace: env["CR_TRACE"]=str(folder/"trace.jsonl")
     env["CR_REQUEST_LIMIT"]=str(request_limit)
+    env["CR_SCENARIO_MODE"]="scientific" if scientific else "control"
     dll=pathlib.Path(info["dll"]); short=method.rsplit(".",1)[-1]
     if lane.startswith("S"):
         args=[dotnet(lane),"vstest",dll,"/TestCaseFilter:FullyQualifiedName="+method,
@@ -332,11 +333,12 @@ def invoke_unit(lane, info, method, folder, expected=1, trace=False, limit=30, r
     require((rc==0)==passed,"native runner exit/report mismatch")
     return rc,passed
 
-def invoke_functional(lane,info,case,folder,request_limit=2000):
+def invoke_functional(lane,info,case,folder,request_limit=2000,scientific=False):
     folder.mkdir(parents=True,exist_ok=False)
     env=env_for(lane,PRODUCT/lane); env["CR_TRACE"]=str(folder/"trace.jsonl")
-    require(case in ("identity","control") or case in ["control-"+c for c in FUNCTIONAL],"qualification-only functional host")
+    require((scientific and case in FUNCTIONAL) or (not scientific and (case in ("identity","control") or case in ["control-"+c for c in FUNCTIONAL])),"functional dispatcher mode mismatch")
     env["CR_REQUEST_LIMIT"]=str(request_limit)
+    env["CR_SCENARIO_MODE"]="scientific" if scientific else "control"
     dll=pathlib.Path(info["dll"])
     rc=call([dotnet(lane),dll,case],folder/"stdout-stderr.log",env,dll.parent,30,True)
     return rc,rc==0
@@ -373,7 +375,7 @@ def qualify_identity(lane,info,run):
 def qualify_case_controls(run, prior):
     # One isolated baseline-only execution per applicable case/lane; no C perturbation.
     # Count control traffic separately, including the four previously run loopback requests.
-    totals={lane:(4 if lane.endswith("-functional") else 0) for lane in LOCK["lanes"]}
+    totals={lane:(7 if lane.endswith("-functional") else 0) for lane in LOCK["lanes"]}
     outcomes=[]
     def preserve():
         write(run/"qualification-requests.json",totals)
@@ -429,6 +431,93 @@ def qualify_case_controls(run, prior):
         "one or more scenario baseline controls failed; review evidence, scientific execution disabled")
     return outcomes,totals
 
+SCIENCE_REQUESTS = {
+    "unit":{"CR01":4,"CR02":4,"CR03":3,"CR04":9,"CR05":24,"CR06":51,"CR07":140,"CR08":6,"CR09":12,"CR12":12,"CR15":18},
+    "functional":{"CR03":4,"CR05":24,"CR06":51,"CR07":140,"CR10":72,"CR11":84,"CR13":16,"CR14":16,"CR15":18,"CR16":8,"CR17":8}}
+STAGES = {f"CR{n:02d}":stage for stage,ns in enumerate(((1,2,3),(4,5,6),(7,8,9),(10,11,12),(13,14),(15,16,17)),1) for n in ns}
+
+def scientific_run(run,prior,rows,assertions,requests,control_requests,qualification_seconds):
+    # Conservative allowance: charge the full baseline qualification wall time to both scientific phases.
+    # Existing named native tests are not counted by the custom trace; reserve 32 request equivalents
+    # for them in each unit lane, conservatively above their five selected single-test methods.
+    budgets={lane:2000-control_requests[lane]-(32 if lane.endswith("-unit") else 0) for lane in requests}
+    for lane,budget in budgets.items():
+        kind=lane.split("-")[1]
+        require(sum(SCIENCE_REQUESTS[kind].values())*3<=budget,"scientific schedule exceeds lane cap")
+    invalid_stages=set()
+    summaries=[]
+    def preserve():
+        save_rows(run,rows,assertions)
+        write(run/"requests.json",requests)
+        write(run/"scientific-summary.json",summaries)
+        write(run/"stopped-stages.json",sorted(invalid_stages))
+    preserve()
+    for kind,cases in (("unit",UNIT),("functional",FUNCTIONAL)):
+        arm(min(2400-qualification_seconds,7200-elapsed()))
+        for case in cases:
+            for lane in ("S-"+kind,"M-"+kind):
+                for n in (1,2,3):
+                    if STAGES[case] in invalid_stages: continue
+                    check_resources(True)
+                    folder=run/"raw"/lane/case/str(n)
+                    expected=SCIENCE_REQUESTS[kind][case]
+                    key=(lane,case,n)
+                    entry={"lane":lane,"case":case,"repetition":n,"expected_requests":expected,"status":"INCONCLUSIVE"}
+                    summaries.append(entry)
+                    err=None
+                    checks=[]; es=[]; rc=None; passed=False
+                    try:
+                        budget=budgets[lane]-requests[lane]
+                        require(budget>=expected,"remaining lane request cap insufficient")
+                        if kind=="unit":
+                            rc,passed=invoke_unit(lane,prior["lanes"][lane],CASE_CLASS+case,folder,trace=True,request_limit=budget,scientific=True)
+                        else:
+                            rc,passed=invoke_functional(lane,prior["lanes"][lane],case,folder,request_limit=budget,scientific=True)
+                        entry["exit"]=rc
+                    except Exception as exc:
+                        err=str(exc)
+                    # Never turn an absent native report, a timeout, or an incomplete trace into a counterexample.
+                    try:
+                        es=events(folder/"trace.jsonl")
+                        starts=[e["detail"] for e in es if e["kind"]=="request-start"]
+                        requests[lane]+=len(starts)
+                        entry["observed_requests"]=len(starts)
+                        entry["cluster_only_requests"]=sum(x.get("mode")=="C" for x in starts)
+                        checks=[e for e in es if e["kind"]=="assertion"]
+                        done=[e["detail"] for e in es if e["kind"]=="scenario-completed"]
+                        bad=[e["detail"]["assertion"] for e in checks if e["detail"].get("status")=="FAIL"]
+                        entry["assertions"]=len(checks)
+                        entry["failed_assertions"]=len(bad)
+                        require(requests[lane]<=budgets[lane],"lane cap exceeded")
+                        require([e.get("seq") for e in es]==list(range(1,len(es)+1)),"trace sequence incomplete")
+                        require(len(starts)==expected,"scientific schedule incomplete")
+                        require(case=="CR17" or entry["cluster_only_requests"]>0,"missing cluster-only perturbation")
+                        require(checks and all(e["detail"].get("status") in ("PASS","FAIL","INCONCLUSIVE") for e in checks),"assertion evidence missing or invalid")
+                        require(not any(e["detail"].get("status")=="INCONCLUSIVE" for e in checks),"invalid control or observability")
+                        require(len(done)==1 and done[0].get("failures")==bad,"completion/assertion evidence mismatch")
+                        require(err is None and (rc==0)==(not bad) and passed==(not bad) and rc in (0,1),"native result/trace mismatch")
+                        entry["status"]="FAIL" if bad else "PASS"
+                    except Exception as exc:
+                        entry["error"]=(err+"; " if err else "")+str(exc)
+                        if "observed_requests" not in entry: entry["request_accounting"]="incomplete"
+                    rows[key]=entry["status"]
+                    # Raw assertion dispositions are retained; invalidate interpretation if the row did not complete.
+                    for e in checks:
+                        detail=e["detail"]
+                        status=detail["status"] if entry["status"]!="INCONCLUSIVE" else "INCONCLUSIVE"
+                        assertions.append([case,lane,n,detail["assertion"],json.dumps(detail["expected"]),
+                            json.dumps(detail.get("observed")),status,(folder/"trace.jsonl").relative_to(run).as_posix(),
+                            json.dumps({"seq":e["seq"],"raw_status":detail["status"],"control":detail.get("control"),"detail":detail.get("detail")},ensure_ascii=False)])
+                    if entry["status"]=="INCONCLUSIVE" or (case in ("CR13","CR14") and entry["status"]=="FAIL"):
+                        invalid_stages.add(STAGES[case])
+                    preserve()
+                    print("SCIENTIFIC",lane,case,n,entry["status"],flush=True)
+                    if entry.get("request_accounting")=="incomplete" or requests[lane]>budgets[lane]:
+                        raise RuntimeError("unsafe request accounting; stop all stages")
+                    check_resources(True)
+                    checks=[] # prevent reuse of evidence after any subsequent exception
+    return {"attempted":len(summaries),"status_counts":{status:list(rows.values()).count(status) for status in ("PASS","FAIL","INCONCLUSIVE","NOT RUN")},"stopped_stages":sorted(invalid_stages),"requests":requests}
+
 def create_rows():
     return {(lane,case,n):"NOT RUN" for lane in LOCK["lanes"] for case in
         (UNIT if lane.endswith("-unit") else FUNCTIONAL) for n in (1,2,3)}
@@ -457,7 +546,7 @@ def main():
     global START
     require(len(sys.argv)==2 and sys.argv[1] in ("prepare","runner"),"prepare or runner required")
     phase=sys.argv[1]; mode=os.environ.get("CR_MODE","qualify")
-    require(mode == "qualify","qualification only: scientific harness not implemented")
+    require(mode in ("qualify","execute"),"explicit qualify or execute mode required")
     token=os.environ.get("CR_RUN_ID","")
     require(re.fullmatch(r"[A-Za-z0-9_-]{8,80}",token),"valid host run ID required")
     START=float(os.environ["CR_START_EPOCH"])
@@ -483,6 +572,7 @@ def main():
         rows=create_rows(); assertions=[]; requests={lane:0 for lane in LOCK["lanes"]}
         try:
             arm((2400-elapsed()) if phase=="prepare" else min(2400,7200-elapsed()))
+            qualification_started=time.monotonic()
             manifest["environment"]=check_resources(phase=="runner")
             if phase=="prepare":
                 shutil.copyfile(lab.INPUT,run/"inputs.json")
@@ -528,11 +618,17 @@ def main():
                 manifest["qualification"]="EXACT_BINDINGS_AND_NAMED_CONTROLS_AND_LOOPBACK_BASELINE_PASS; scenario-specific qualification pending"
                 scenario_results, control_requests=qualify_case_controls(run,prior)
                 manifest["scenario_controls"]={"count":len(scenario_results),"requests":control_requests}
-                manifest["qualification"]="EXACT_BINDINGS_NAMED_LOOPBACK_AND_SCENARIO_CONTROLS_PASS; scientific execution disabled"
+                manifest["qualification"]="EXACT_BINDINGS_NAMED_LOOPBACK_AND_SCENARIO_CONTROLS_PASS"
                 write(QUALIFIED,normalized)
+                if mode=="execute":
+                    manifest["scientific"]=scientific_run(run,prior,rows,assertions,requests,control_requests,time.monotonic()-qualification_started)
+                    manifest["status"]="SCIENTIFIC_EVIDENCE_REVIEW_REQUIRED"
+                    manifest["scientific_status"]="REVIEW_REQUIRED; PASS/FAIL are prospective assertions, not acceptance"
+                else:
+                    manifest["status"]="QUALIFIED_FOUNDATION_FOR_PACKAGE_REVIEW_REQUIRED"
+                    manifest["scientific_status"]="NOT RUN; qualification only"
+                rc=0
                 write(run/"requests.json",requests)
-                manifest["status"]="QUALIFIED_FOUNDATION_FOR_PACKAGE_REVIEW_REQUIRED"; rc=0
-                manifest["scientific_status"]="NOT RUN; scientific dispatcher disabled"
                 save_rows(run,rows,assertions)
             check_resources(phase=="runner")
         except Exception:

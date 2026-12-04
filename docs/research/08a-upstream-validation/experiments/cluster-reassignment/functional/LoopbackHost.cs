@@ -249,6 +249,8 @@ internal sealed class LoopbackHost : IAsyncDisposable
         public async ValueTask<ForwarderError> SendAsync(HttpContext context,string prefix,HttpMessageInvoker invoker,ForwarderRequestConfig options,HttpTransformer transformer)
         {
             var req=Get(context);var feature=context.GetReverseProxyFeature();
+            var activity=System.Diagnostics.Activity.Current;
+            if(activity?.Source.Name=="Yarp.ReverseProxy")activity.SetTag("lab.request",req.Id);
             req.Destination=feature.ProxiedDestination;req.RouteState=feature.Route.Cluster;req.Model=feature.Cluster;
             req.EffectiveState=feature.Cluster.Config.ClusterId=="A"?_host.A:_host.B;
             if(Interlocked.Increment(ref req.ForwarderCalls)!=1)throw new InvalidOperationException("Unexpected forwarder retry");
@@ -359,6 +361,8 @@ internal sealed class LoopbackHost : IAsyncDisposable
             pipeline.Use(async(context,next)=>
             {
                 var req=Get(context);var f=context.GetReverseProxyFeature();
+                var activity=System.Diagnostics.Activity.Current;
+                if(activity?.Source.Name=="Yarp.ReverseProxy")activity.SetTag("lab.request",req.Id);
                 if(req.Mode is "C" or "R")
                 {
                     if(Settings.Guard)

@@ -33,6 +33,16 @@ internal static partial class FunctionalCases
             t.Check("default empty B baseline",result.Status==503&&result.Request.Error=="NoAvailableDestinations"&&result.Request.BackendCalls==0,control:true);
             t.Check("empty B zero counts",host.Zero(host.A,host.B),control:true);
         }
+        // CR04 supplemental parameterless-pipeline baseline, same approved flag combinations.
+        foreach(var flags in new[]{(A:true,B:true),(A:true,B:false),(A:false,B:true)})
+        {
+            await using var host=await LoopbackHost.Start(t,new(DefaultPipeline:true,PassiveA:flags.A,PassiveB:flags.B));
+            var response=await host.Send("NB");Forwarded(t,response,"NB");
+            var calls=host.PassiveCalls.ToArray();
+            t.Check("default CR04 effective B flag",calls.Length==(flags.B?1:0),control:true);
+            if(flags.B)t.Check("default CR04 actual B callback and cleanup",ReferenceEquals(calls[0].State,host.B)&&ReferenceEquals(calls[0].Destination,response.Request.Destination)&&calls[0].DestinationCount==0,control:true);
+            t.Check("default CR04 zero counters",host.Zero(host.A,host.B),control:true);
+        }
     }
     internal static async Task CR03(CrTrace t)
     {
