@@ -75,6 +75,21 @@ def verify_zip(path,entries,sums_sha256):
     return {"zip_bytes":path.stat().st_size,"zip_sha256":digest(path),"files":len(entries)+1,
             "raw_bytes_including_sums":total,"verified":True}
 
+class BoundedZipOutput:
+    """Enforce the hard physical ZIP byte ceiling before each write."""
+    def __init__(self, stream):
+        self.stream=stream
+    def write(self, data):
+        require(self.stream.tell()+len(data)<=ZIP_LIMIT,"ZIP hard cap")
+        return self.stream.write(data)
+    def tell(self): return self.stream.tell()
+    def seek(self, offset, whence=0):
+        result=self.stream.seek(offset,whence)
+        require(0<=result<=ZIP_LIMIT,"ZIP seek outside cap")
+        return result
+    def flush(self): return self.stream.flush()
+    def seekable(self): return self.stream.seekable()
+
 def seal(root, destination, expected):
     # Destination must not be within evidence tree. A failed .partial is retained.
     require(root.resolve() not in destination.resolve().parents and
@@ -84,10 +99,12 @@ def seal(root, destination, expected):
     sums=write_sums(root,entries)
     tmp=destination.with_suffix(".zip.partial")
     require(not tmp.exists() and not tmp.is_symlink(),"previous partial archive retained")
-    with zipfile.ZipFile(tmp,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=6,allowZip64=True) as z:
-        for name in sorted(set(entries)|{"SHA256SUMS"}):
-            z.write(root/name,arcname=name)
-            require(tmp.stat().st_size<=ZIP_LIMIT,"ZIP exceeded cap during creation")
+    with tmp.open("x+b") as raw:
+        with zipfile.ZipFile(BoundedZipOutput(raw),"w",compression=zipfile.ZIP_DEFLATED,
+                             compresslevel=6,allowZip64=True) as z:
+            for name in sorted(set(entries)|{"SHA256SUMS"}):
+                z.write(root/name,arcname=name)
+        raw.flush()
     result=verify_zip(tmp,entries,sums)
     # Checksum and CRC verification read the actual archived bytes; no pass inference.
     require(not destination.exists(),"destination appeared during seal")

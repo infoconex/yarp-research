@@ -1,15 +1,13 @@
-# Streaming lab implementation — incomplete, no execution entry point
+# Streaming lab — candidate implementation, disabled
 
-Repository-only candidate code while central reservation is suspended. No restore, build, container launch, preparation, qualification or science performed. No executable entrypoint, Compose service, or CI workflow supplied. Do not run any component on a workstation.
+Repository-only source during central reservation suspension. No restore, build, container launch, qualification or science performed. Project remains library-only; candidate Dockerfile and Compose entrypoints are deliberately /bin/false. Do not run or override them.
 
-- inputs.json: accepted archive hashes, lanes, limits, role allocations.
-- StreamingLab.csproj: exact stable package or development source DLL reference, net10, runtime configuration intent.
-- BoundedStreams.cs, Admission.cs: bounded prefix/replay and effective pre-read cap primitives.
-- fixtures/ and FixtureRecipes.cs: 46 S02 recipes mapped to 66 cells, static hashes and byte/split offsets.
-- JsonAuthority.cs, XmlAuthority.cs, Classification.cs, FullBodyValidation.cs: narrow synthetic parsers, deadline, full-body validation and streaming hashes.
-- PayloadPlan.cs: incremental synthetic body/response recipes and expected digest.
-- ProxyHost.cs, SinkHost.cs, SyntheticIdentity.cs, RoleTransport.cs: candidate configured routing, synthetic authorization, full validation before commit, transport profile and trust policy.
-- GeneratorClient.cs, BudgetLedger.cs, Journal.cs, RoleMetrics.cs: generator and evidence/resource primitives.
-- workload-plan.json, WorkloadPlan.cs: static descriptors for all accepted cells, NOT execution authority.
+- [Accepted input pins](inputs.json), [static workload plan](workload-plan.json), [qualification batches](qualification-batches.json), [fixture catalog](fixtures/README.md).
+- Bounded SOAP/JSON parsing, incremental body generation, configured YARP proxy, full-document sink validation, exact transport and synthetic TLS, generator, raw framing and gzip candidate drivers.
+- Boot-bound role runtime, role counters/metrics, phase gates, specific explicit negative replay, request/oracle materializer, loaded assembly identity checks.
+- [Preparation](preparation/README.md): exact archive import, independent cold/warm candidate build, graph/archive binding.
+- [Orchestration](orchestration/README.md) and [collector notes](orchestration/collector-notes.md): accepted trial expansion, fresh authority/one-use marker, read-only journal and control barriers.
+- [Evidence](evidence/README.md): candidate prospective assertions and bounded ZIP seal.
+- [Second static review](static-review-02.md), [static audit](static-audit-02.json), [prior interim review](static-review.md), [topology](assets/topology.svg).
 
-See [interim static review](static-review.md) for missing runtime integration, raw transport, fault gates, preparation and qualification, control assertions and evidence orchestration. No readiness claim; no reservation requested. Preserve accepted input CSVs and historical evidence.
+The complete host lifecycle, qualification-only executable, exact control/observation integration and evidence orchestration remain blocking. Source authored and read back only, no runtime result. Preserve all accepted CSVs, historical evidence and caches. No new reservation requested.

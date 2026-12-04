@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" role="img" aria-labelledby="title desc">
+  <title id="title">Activity 8C.1 candidate topology and resource boundaries</title>
+  <desc id="desc">Separate capped connected preparation and isolated runtime. Generator, configured proxy, split sinks and collector total four CPUs and four GiB. All entrypoints disabled pending review and fresh grant. Direct control skips proxy.</desc>
+  <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#334155"/></marker><marker id="blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#2563eb"/></marker></defs>
+  <rect width="920" height="560" rx="12" fill="#f8fafc"/>
+  <g font-family="Arial,sans-serif" fill="#0f172a">
+    <text x="26" y="33" font-size="21" font-weight="700">8C.1 — candidate, not authorized to run</text>
+    <rect x="24" y="48" width="872" height="123" rx="9" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+    <text x="40" y="70" font-size="15" font-weight="700">Preparation only · connected · 2 CPU / 4 GiB / 256 PIDs · 40 min</text>
+    <g font-size="13"><rect x="42" y="85" width="212" height="62" rx="7" fill="#fff" stroke="#94a3b8"/><text x="56" y="108">Pinned read-only seed</text><text x="56" y="128">Archive SHA-512</text>
+      <rect x="354" y="85" width="212" height="62" rx="7" fill="#fff" stroke="#94a3b8"/><text x="368" y="108">Fresh S / M builds</text><text x="368" y="128">Exact graph + loaded identity</text>
+      <rect x="666" y="85" width="212" height="62" rx="7" fill="#fff" stroke="#94a3b8"/><text x="680" y="108">Owned state + binding</text><text x="680" y="128">Read-only at runtime</text></g>
+    <path d="M254 116H348M566 116H660" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="26" y="194" font-size="13" fill="#9a3412" font-weight="700">No overlap between preparation and runtime. Fresh central grant required.</text>
+    <rect x="24" y="210" width="872" height="326" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="40" y="233" font-size="16" font-weight="700">Internal bridge · no published ports · aggregate 4 CPU / 4 GiB / 512 PIDs</text>
+    <g font-size="13" text-anchor="middle">
+      <rect x="45" y="272" width="204" height="88" rx="8" fill="#fff" stroke="#64748b"/><text x="147" y="296" font-weight="700">Generator</text><text x="147" y="318">0.75 CPU / 512 MiB</text><text x="147" y="339">96 PIDs · C1 or C4</text>
+      <rect x="355" y="272" width="210" height="88" rx="8" fill="#dbeafe" stroke="#1d4ed8"/><text x="460" y="296" font-weight="700">Configured YARP proxy</text><text x="460" y="318">2 CPU / 2048 MiB</text><text x="460" y="339">192 PIDs · route + auth</text>
+      <rect x="674" y="250" width="202" height="73" rx="8" fill="#fff" stroke="#64748b"/><text x="775" y="272" font-weight="700">Sink A</text><text x="775" y="293">0.375 CPU / 512 MiB</text><text x="775" y="312">64 PIDs · ledger</text>
+      <rect x="674" y="340" width="202" height="73" rx="8" fill="#fff" stroke="#64748b"/><text x="775" y="362" font-weight="700">Sink B</text><text x="775" y="383">0.375 CPU / 512 MiB</text><text x="775" y="402">64 PIDs · ledger</text>
+      <rect x="355" y="446" width="210" height="72" rx="8" fill="#ecfdf5" stroke="#047857"/><text x="460" y="468" font-weight="700">Controller / collector</text><text x="460" y="489">0.5 CPU / 512 MiB</text><text x="460" y="508">96 PIDs · evidence + gates</text>
+    </g>
+    <g fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arr)"><path d="M249 315H349"/><path d="M565 302L668 286"/><path d="M565 333L668 374"/></g>
+    <path d="M249 278V253H662" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#blue)"/>
+    <text x="399" y="249" font-size="11" fill="#1d4ed8">Direct control skips proxy; no reallocation</text>
+    <g fill="none" stroke="#047857" stroke-width="1.6" stroke-dasharray="4 4"><path d="M147 360V480H355"/><path d="M460 360V446"/><path d="M775 413V480H565"/></g>
+    <text x="47" y="425" font-size="12" fill="#065f46">Read-only observations</text><text x="47" y="441" font-size="12" fill="#065f46">Boot-bound control gates</text>
+    <text x="598" y="510" font-size="12" fill="#9a3412">Host lifecycle adapter pending</text>
+  </g>
+</svg>

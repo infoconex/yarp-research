@@ -57,8 +57,11 @@ def classification(v,o,e):
         v.check("accepted bytes",o.get("sink_request_bytes"),e["request_bytes"])
         v.check("accepted SHA256",o.get("sink_request_sha256"),e["request_sha256"])
     if e["mode"]=="prefix":
-        v.check("prefix byte bound",o.get("prefix_bytes"),65536,lambda a,b:0<=a<=b)
-        v.check("prefix deadline",o.get("prefix_elapsed_seconds"),2,lambda a,b:0<=a<=b)
+        if e.get("coarse_deny"):
+            v.check("coarse denial before body read",o.get("body_read_calls"),0)
+        else:
+            v.check("prefix byte bound",o.get("prefix_bytes"),65536,lambda a,b:0<=a<=b)
+            v.check("prefix deadline",o.get("prefix_elapsed_seconds"),2,lambda a,b:0<=a<=b)
     if e.get("receiver_split_required"):
         v.check("actual receiver split",o.get("split_observed"),True)
 
@@ -104,7 +107,7 @@ def cancellation(v,o,e):
         v.check("idle cancellation after last progress seconds",o.get("cancel_from_last_progress"),5,lambda a,b:0<=a<=b)
     if e["fault"]=="total":
         v.check("total deadline upper bound seconds",o.get("cancel_from_start"),e["total_seconds"]+2,lambda a,b:0<=a<=b)
-        v.check("deadline actually reached",o.get("cancel_from_start"),e["total_seconds"],lambda a,b:a>=b-2)
+        v.check("deadline actually reached",o.get("cancel_from_start"),e["total_seconds"],lambda a,b:a>=b)
         v.check("continuous progress before deadline",o.get("continuous_progress_proven"),True)
     v.check("cleanup seconds",o.get("cleanup_seconds"),5,lambda a,b:0<=a<=b)
     v.check("no live stream/connection leak",o.get("no_leak_proven"),True)
@@ -132,7 +135,10 @@ def assess(group,observations,expected,*,controls_valid,evidence_complete):
     if expected.get("characterization_only"):
         # Native behavior is not mislabeled candidate acceptance. Preserve actual
         # observations separately and require full controls/evidence to characterize.
-        return {"status":"CHARACTERIZED" if controls_valid and evidence_complete else "INCONCLUSIVE",
+        # Until explicit characterization predicates are implemented, do not
+        # invent a result status outside the accepted evidence taxonomy.
+        return {"status":"INCONCLUSIVE",
+                "characterization":"OBSERVED_NOT_SCORED" if controls_valid and evidence_complete else "INCOMPLETE",
                 "negative_control":False,"assertions":[]}
     {"S01":transport,"S02":classification,"S03":cap,"S04":streaming,
      "S05":cancellation,"S06":replay}[group](v,observations,expected)

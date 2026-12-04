@@ -1,0 +1,70 @@
+{
+  "status": "STATIC_DATA_AND_SOURCE_REVIEW_ONLY",
+  "reviewed_implementation": "74bcba65b24ed1c5b0ff6d73d9ca8d1f8baccbbb",
+  "accepted_input_blobs": {
+    "workload-cells.csv": "32c25b732e6b3ac22f18fe412e5bea2b6799a973",
+    "scientific-schedule.csv": "430ca1e62a2d36903075c7f10397f96e892c22f5",
+    "budget-summary.csv": "0d27d411ad82777c6ef9ba9552bbb1703c133691",
+    "qualification-controls.csv": "3c3bac6317db9076c84fa54287b317df880b4f3c"
+  },
+  "science": {
+    "cells": 153,
+    "trials": 2028,
+    "attempts": 7632,
+    "reserved_traffic_bytes": 232926801408,
+    "descriptor_offered_upper_bound_bytes": 232736687544,
+    "max_concurrency": 4,
+    "groups": {
+      "S01": {
+        "trials": 144,
+        "attempts": 1872,
+        "bytes": 13639974912
+      },
+      "S02": {
+        "trials": 792,
+        "attempts": 2376,
+        "bytes": 293584896
+      },
+      "S03": {
+        "trials": 444,
+        "attempts": 1332,
+        "bytes": 113369997312
+      },
+      "S04": {
+        "trials": 384,
+        "attempts": 1224,
+        "bytes": 91249159680
+      },
+      "S05": {
+        "trials": 192,
+        "attempts": 576,
+        "bytes": 12100091904
+      },
+      "S06": {
+        "trials": 72,
+        "attempts": 252,
+        "bytes": 2273992704
+      }
+    }
+  },
+  "qualification": {
+    "batches": 18,
+    "attempts": 116,
+    "reserved_traffic_bytes": 11345428480
+  },
+  "classification": {
+    "recipes": 46,
+    "role_cells": 66
+  },
+  "role_caps_sum": {
+    "cpu": 4,
+    "memory": 4294967296,
+    "pids": 512
+  },
+  "disabled_candidate_entrypoint": true,
+  "internal_network": true,
+  "reservation_record_blob": "791cc424bbaa3c4db203d681fd0ceb72ca06484f",
+  "runtime_tests_executed": 0,
+  "ready_for_qualification": false,
+  "method": "Repository-authoring JavaScript independently recomputed descriptor counts and upper bounds from fetched accepted CSVs and JSON recipe/workload plans; not an execution of the Python/C# harness. Source changes in this review commit are not compiled."
+}
