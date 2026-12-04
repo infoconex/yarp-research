@@ -1,0 +1,34 @@
+# Interim multidisciplinary static review — incomplete
+
+Reviewed source-authored increments through 71ff48bbe9a889e1ce8edf0d92f97bf2c9d5ce43, not built or executed. Repository-only activity under formal suspension a63d9b3383ac73c24e04f27ace0f858ed8ac3b64; latest reconciled coordination revision 56b3ab0913444ac1a40a3ea08a35593cdf912d4e. No local command requested or executed, no automatic workflow, no preparation, qualification, or scientific attempts. Owner's voluntary memory update is supplementary evidence only.
+
+## Coverage and status
+
+All 153 accepted cell IDs represented in workload-plan.json; 2028 schedule rows reference those cells. Counts unchanged: 7632 scientific attempts, 232926801408 reserved bytes; qualification 116 planned attempts, 11345428480 reserved bytes. The 46 S02 byte recipes map all 66 classification cells. Repository-authoring logic computed exact lengths and SHA-256; the C# consumer has not been run. Static descriptor coverage is NOT executable coverage. No row is ready for scientific execution.
+
+| Group | Cells / trials | Authored mechanisms | Missing or unverified |
+|---|---:|---|---|
+| S01 | 12 / 144 | Ordered application outcome descriptors; bounded body recipe; exact HTTP version profile; configured forwarding, sink response and trailer primitives | Runtime host entry, direct/native parity, synthetic CA/leaves, real protocol/trailer checks, independent expected response assertions |
+| S02 | 66 / 792 | Recipes, synthetic roles, bounded prefix, XML and JSON authority, final configured route check, whole-body sink validation | Actual receiver split/deadline gate; prefix-boundary read-ahead, malformed/duplicate-tail behavior, resolver sentinel, authority/forward/commit evidence assertions |
+| S03 | 37 / 444 | Effective cap helper, capped stream, native early-read middleware, synthetic lock feature, planned framing/size descriptors | Raw H1/H2 malformed driver, gzip wire generation and decoded-boundary proof, native lock characterization and exact reject/reset/zero-commit assertions |
+| S04 | 16 / 384 | Incremental payload and response plans, generator barrier, pacing, hashing, role metric sampler | Fresh process/state runner, paced warmup and postcontrol, actual outbound first/last bytes per leg, RSS baselines/slopes and paired goodput, proof of no spool, all assertions |
+| S05 | 16 / 192 | Timeout configuration, linked request cancellation, paced stream primitives | Event gates at classifier/connect/headers/upload/response/client-read, shutdown/retirement, true idle/total deadline evidence, cleanup and recovery controls |
+| S06 | 6 / 72 | Single client serialization guard; unique sink attempt IDs and synthetic commit ledger | Before-body/midstream/postcommit failure gates, exact proxy resend detector/negative resend, ambiguous outcome checks; client guard alone is insufficient |
+| Qualification | 116 planned requests | Accepted controls and exact limits preserved; role cap sum static check | All actual identity/marker/isolation/representative transfer controls, evidence and measured feasibility; no qualification runner |
+
+## Cross-functional review
+
+- Architecture: pre-routing path selection uses configured route A/B; final middleware checks actual RouteModel metadata and cluster ID. No cluster reassignment. Both pinned YARP versions' ProxyEndpointFactory and RouteModel source confirm the intended API shape. Both versions' MapReverseProxy custom pipeline places LimitsMiddleware after custom components. This supports the design, not a compiled/runtime verification.
+- Security: reject anonymous/duplicate identity headers and validate actual endpoint. Synthetic header identities are not real authentication and must never be exposed to public traffic. DTD prohibited, null resolver; narrow XML lexical guard and JSON parser require adversarial boundary qualification. Content-Type charset and XML declaration checks included. Need independent oracle and resolver sentinel; do not infer success from rejection alone. TLS custom trust policy requires SAN/negative-control evidence; no bypass permitted.
+- .NET/build: project currently library only; no entry point. Need exact unchanged M source build, pinned archive import and rehash, transitive graph and lock validation, runtime/loaded DLL fingerprints, prepare and warm marker controls. No compiler verification; API compatibility, nullable warnings, Kestrel feature behavior and read-ahead may require correction.
+- Performance: bounded segments and 16 KiB generation buffer avoid intended full large-body allocation; actual allocations, backpressure and spool absence unproven. Prefix materializes at most 64 KiB per request; S02 generator materializes small fixtures within 128 KiB. Journal synchronously flushes event records, and metrics are 1s; measure their interference, actual evidence volume and generator lag. No observed throughput or RSS.
+- Network/SRE: exact version policy, isolated internal names and per-role cgroup sampler are candidates only. Missing Compose and actual aggregate enforcement, external egress controls, TLS issuance, phase barriers, cross-process timing, host pressure and cleanup orchestration. Direct mode must not start the proxy or redistribute its cap. New process and state every repetition required.
+- Evidence/operations: no executable authority while suspended. BudgetLedger is a reservation primitive, not a whole-package controller; enforce group and phase deadlines, actual counts/bytes, metadata bounds and aggregate evidence cap centrally. Journals are per role; need manifest, cases/assertions/requests/events/metrics/ledger, inspect, hash/ZIP, stop and scoped cleanup. No automatic retry or fallback. No independent human review.
+
+## Specific integration hazards
+
+XML exact-boundary acceptance can be affected by XmlReader read-ahead, and a PrefixExhaustedException after an incomplete tail token may not distinguish all early malformed content. Strict prefix semantics must be explicitly validated or corrected, not assumed. Sink synthetic ledger in memory is not cross-process durability. YARP outbound attempts and true first outbound byte cannot be inferred solely from generator serialization or sink reception. Proxy RequestAborted replacement and feature restore must be tested against Kestrel and YARP cancellation/error paths. Response trailers and abort-after-headers may differ by negotiated transport. No failure scenario or scientific result has been observed.
+
+## Disposition
+
+HOLD. Source implementation is materially advanced but not complete. Continue repository-only implementation. No request for new reservation, no local actions, no change to accepted thresholds or workload, and no claimed qualification or formal readiness. Static review must be repeated against the finished harness revision.

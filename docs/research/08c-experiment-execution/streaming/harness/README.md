@@ -1,13 +1,15 @@
-# Streaming lab implementation — in progress, no execution entry point
+# Streaming lab implementation — incomplete, no execution entry point
 
-Candidate library code and immutable inputs, not a complete runnable experiment. No restore, compile, container build, qualification or science performed. Repository-only implementation while the central reservation is suspended. Do not run any part on a workstation. No executable entrypoint, Compose service or CI workflow in this increment.
+Repository-only candidate code while central reservation is suspended. No restore, build, container launch, preparation, qualification or science performed. No executable entrypoint, Compose service, or CI workflow supplied. Do not run any component on a workstation.
 
-- inputs.json projects accepted exact archive hashes, pinned lanes and resource ceilings.
-- StreamingLab.csproj declares separate stable package/source-built development references, common target framework and locked-restore intent. Actual graph, installed frameworks, product source provenance and loaded identity still needed. No lockfile generated.
-- BoundedStreams.cs supplies bounded capture, cap wrapper, exact replay and streaming digest primitives; caller must enforce single ownership, cancellation and trace semantics.
-- Admission.cs supplies effective early Kestrel cap and final synthetic role equality; ingress identity and routing order remain unwired.
-- fixtures/ and FixtureRecipes.cs define all 46 S02 byte recipes and all 66 accepted cells; no HTTP split or parser outcomes observed.
-- JsonAuthority.cs and XmlAuthority.cs implement candidate bounded synthetic authority readers. XML uses DTD-prohibited, resolver-null XmlReader and a conservative lexical byte guard. XML is deliberately limited to the synthetic SOAP element shape, not general SOAP interoperability. XML exact-boundary read-ahead, incomplete-token rejection, BOM/declaration behavior and full live async reader behavior require explicit qualification. JSON partial state and exact token boundary require verification.
-- Classification.cs joins bounded prefix read and parse under a combined two-second deadline and checks synthetic SOAP action consistency. Content-Type charset versus detected XML encoding is not yet independently enforced; must be corrected before readiness.
+- inputs.json: accepted archive hashes, lanes, limits, role allocations.
+- StreamingLab.csproj: exact stable package or development source DLL reference, net10, runtime configuration intent.
+- BoundedStreams.cs, Admission.cs: bounded prefix/replay and effective pre-read cap primitives.
+- fixtures/ and FixtureRecipes.cs: 46 S02 recipes mapped to 66 cells, static hashes and byte/split offsets.
+- JsonAuthority.cs, XmlAuthority.cs, Classification.cs, FullBodyValidation.cs: narrow synthetic parsers, deadline, full-body validation and streaming hashes.
+- PayloadPlan.cs: incremental synthetic body/response recipes and expected digest.
+- ProxyHost.cs, SinkHost.cs, SyntheticIdentity.cs, RoleTransport.cs: candidate configured routing, synthetic authorization, full validation before commit, transport profile and trust policy.
+- GeneratorClient.cs, BudgetLedger.cs, Journal.cs, RoleMetrics.cs: generator and evidence/resource primitives.
+- workload-plan.json, WorkloadPlan.cs: static descriptors for all accepted cells, NOT execution authority.
 
-Full streaming sink validation/ledger, configured routes, TLS/framing, large fixtures, raw transports, fault gates, generator, controller, preparation, marker/isolation/evidence and scheduler remain incomplete. No scientific threshold or schedule changed. No new reservation requested.
+See [interim static review](static-review.md) for missing runtime integration, raw transport, fault gates, preparation and qualification, control assertions and evidence orchestration. No readiness claim; no reservation requested. Preserve accepted input CSVs and historical evidence.
