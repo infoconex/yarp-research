@@ -1,8 +1,8 @@
 # Activity 8A.2 — Effective cluster reassignment validation
 
-**Current disposition: PAUSED by owner directive; Activity 8A.2 remains OPEN. All 17 cases and 44 applicable case/lane combinations NOT RUN.** Date: 2026-12-03 UTC.
+**Current disposition: AUTHORIZED; documented sequential gate satisfied; live engine check and package qualification pending. Activity 8A.2 remains OPEN. All 17 cases and 44 applicable case/lane combinations NOT RUN.** Date: 2026-12-03 UTC.
 
-The owner has approved Docker-based local labs as the project standard and directed an immediate execution hold until the central shared lab foundation and 8A.2-specific environment amendment are accepted. Existing execution authorization is retained subject to that gate. See [Docker foundation requirements and resumption handoff](docker-environment-handoff.md). No new infrastructure, harness, experiment or environment substitution is authorized by this handoff.
+The owner accepted the community foundation and amendments at 93d06245b93ca56cc6db8d7001a519b7eb83c7db; formal acceptance 63c6f545d8452bf6e2088bcc0b4655a7420fdc6a. Activity 8A.1 resource release documented at af939a7fa44de62f4723119f01159439b9a89c57 and centrally reconciled at 70170ef3f711c2e97b6365a59b0cff4827b9a875. No new resumption approval required. [Current qualification candidate and commands](community-run.md); [resumption and implementation review](resumption-qualification.md). See [Docker foundation requirements and resumption handoff](docker-environment-handoff.md). No new infrastructure, harness, experiment or environment substitution is authorized by this handoff.
 
 Historical preflight (preserved unchanged in report, manifest, CSV and log): The recorded planning acceptance and explicit execution authorization were verified. The approved dedicated Ubuntu VM and exact SDKs are not available in the inspected execution environment. No substitution, harness creation, restore, build, test, synthetic HTTP request or upstream change occurred. No experimental finding establishes or refutes #1750 or any related hypothesis.
 
@@ -13,4 +13,4 @@ Historical preflight (preserved unchanged in report, manifest, CSV and log): The
 - [Case/lane disposition register](results.csv) — not measured data.
 - [Approved schematic sequence](../../assets/reassignment-sequence.svg) and [setup](../../assets/reassignment-setup.svg) — planning illustrations only.
 
-Resume only on owner direction after acceptance of the shared Docker foundation and applicable environment amendment, then verify the approved execution environment, exact SDKs, artifact identity and upstream overlap. Historical preflight remains blocked; it is not superseded as evidence. No formal activity closure or acceptance of experimental findings.
+Before any local operations verify live engine availability and resources; qualify exact lane builds, dependency graph, runner and named controls. This revision implements qualification only; all scientific cases remain NOT RUN. Complete the scientific harness and requalify its controls before executing. Historical preflight remains blocked; it is not superseded as evidence. No formal activity closure or acceptance of experimental findings.

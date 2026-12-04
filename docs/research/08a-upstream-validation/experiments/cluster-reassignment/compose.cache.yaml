@@ -1,0 +1,9 @@
+# Optional import of previously verified archive bytes; no historical workspace reuse.
+services:
+  prepare:
+    volumes:
+      - archive_seed:/seed:ro
+volumes:
+  archive_seed:
+    external: true
+    name: ${CR_CACHE_VOLUME:-yarp-8a-1_state}
