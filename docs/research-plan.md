@@ -158,19 +158,19 @@ Owner approval recorded 2026-12-03. See [coordination index](coordination/README
 
 | Workstream | Scope | Status |
 |---|---|---|
-| 5 | [Management interface feasibility](coordination/prompts/5.md) | Authorized to launch — unstarted |
-| 6A | [Protocols, routing and streaming](coordination/prompts/6a.md) | Authorized to launch — unstarted |
-| 6B | [Traffic management and admission](coordination/prompts/6b.md) | Authorized to launch — unstarted |
-| 6C | [Runtime configuration and operations](coordination/prompts/6c.md) | Authorized to launch — unstarted |
-| 7A | [Deployment foundations](coordination/prompts/7a.md) | Authorized to launch — unstarted |
-| 7B | [Enterprise reliability and geographic architecture](coordination/prompts/7b.md) | Authorized to launch — unstarted |
-| 8A | [Upstream validation planning](coordination/prompts/8a.md) | Complete — owner accepted 2026-12-03; planning revision f10f04c |
-| 8A.1 | [Passive health validation execution](coordination/prompts/8a-1.md) | CLOSED — owner accepted; 90/90 completed; closure af939a7 |
-| 8A.2 | [Cluster reassignment validation execution](coordination/prompts/8a-2.md) | OPEN — authorized; recorded resource release verified; live engine and package qualification pending |
-| 8B | [Enterprise experiment design](coordination/prompts/8b.md) | Conditional — unstarted |
-| 8C.1 | [Streaming and classification experiments](coordination/prompts/8c-1.md) | Conditional — unstarted |
-| 8C.2 | [Admission and isolation experiments](coordination/prompts/8c-2.md) | Conditional — unstarted |
-| 8C.3 | [Configuration, health and recovery experiments](coordination/prompts/8c-3.md) | Conditional — unstarted |
+| 5 | [Management interface feasibility](coordination/prompts/5.md) | CLOSED — owner accepted |
+| 6A | [Protocols, routing and streaming](coordination/prompts/6a.md) | CLOSED — owner accepted |
+| 6B | [Traffic management and admission](coordination/prompts/6b.md) | CLOSED — owner accepted |
+| 6C | [Runtime configuration and operations](coordination/prompts/6c.md) | CLOSED — owner accepted |
+| 7A | [Deployment foundations](coordination/prompts/7a.md) | CLOSED — owner accepted; predecessor reconciliation complete |
+| 7B | [Enterprise reliability and geographic architecture](coordination/prompts/7b.md) | CLOSED — owner accepted; predecessor reconciliation complete |
+| 8A | [Upstream validation planning](coordination/prompts/8a.md) | CLOSED — planning only; execution integration open |
+| 8A.1 | [Passive health validation execution](coordination/prompts/8a-1.md) | CLOSED — owner accepted; resource release recorded |
+| 8A.2 | [Cluster reassignment validation execution](coordination/prompts/8a-2.md) | OPEN — authorized; initial and unit-build qualification pass; final qualification pending; 132 repetitions NOT RUN |
+| 8B | [Enterprise experiment design](coordination/prompts/8b.md) | CLOSED — owner accepted all three specifications, criteria and environment/resource deltas |
+| 8C.1 | [Streaming and classification experiments](coordination/prompts/8c-1.md) | Specification accepted; implementation/qualification authorization pending; resource token and separate scientific go/no-go required |
+| 8C.2 | [Admission and isolation experiments](coordination/prompts/8c-2.md) | Specification accepted; implementation/qualification authorization pending; resource token and separate scientific go/no-go required |
+| 8C.3 | [Configuration, health and recovery experiments](coordination/prompts/8c-3.md) | Specification accepted; implementation/qualification authorization pending; resource token and separate scientific go/no-go required; R08 conditional separately gated |
 
 
 Historical initial hold: both 8A experimental packages were suspended. The shared Docker foundation is locally validated and formally owner-accepted 2026-12-03 for infrastructure only; [foundation acceptance](research/08a-upstream-validation/experiments/labs/acceptance.md) is complete; separate accepted Docker environment amendments and explicit owner resumption are mandatory before any YARP-specific experimental work. Original experimental criteria and toolchains are unchanged.
@@ -193,4 +193,7 @@ Historical proposal: the [proposed package Docker environment amendments](resear
 
 Historical hold: community lab owner decision f6e369e pauses 8A.1 (earlier contract accepted) and keeps 8A.2 suspended. [Revised portable foundation](research/08a-upstream-validation/experiments/labs/community/README.md) and [common delta](research/08a-upstream-validation/experiments/labs/amendments/community-contract.md) await local validation and exact acceptance. No experiment runs.
 
-**Current 8A status (supersedes earlier holds):** Community foundation and both amendments accepted, sequential resumption authorized at 63c6f545d8452bf6e2088bcc0b4655a7420fdc6a. [8A.1 closure](research/08a-upstream-validation/experiments/passive-health/closure.md) af939a7fa44de62f4723119f01159439b9a89c57; accepted assessment 09c70d9ba7cff4ef277bfcd615855ea14b126398. 90/90 completed, 54 pass and 36 fail, 18 baseline controls pass; #3083 reproduced on both pinned baselines and controlled stale callback behavior demonstrated. Upstream comment deferred. Recorded successful cleanup/resource release satisfies the sequential condition for 8A.2; confirm live engine idle and qualify exact package before assertions. No new resumption approval needed. 8A.2 scientific results acceptance remains separate. 8A experimental integration open; 8A planning complete. See [consolidation](coordination/consolidation.md).
+**Historical 8A.1 reconciliation (superseded by readiness below):** Community foundation and both amendments accepted, sequential resumption authorized at 63c6f545d8452bf6e2088bcc0b4655a7420fdc6a. [8A.1 closure](research/08a-upstream-validation/experiments/passive-health/closure.md) af939a7fa44de62f4723119f01159439b9a89c57; accepted assessment 09c70d9ba7cff4ef277bfcd615855ea14b126398. 90/90 completed, 54 pass and 36 fail, 18 baseline controls pass; #3083 reproduced on both pinned baselines and controlled stale callback behavior demonstrated. Upstream comment deferred. Recorded successful cleanup/resource release satisfies the sequential condition for 8A.2; confirm live engine idle and qualify exact package before assertions. No new resumption approval needed. 8A.2 scientific results acceptance remains separate. 8A experimental integration open; 8A planning complete. See [consolidation](coordination/consolidation.md).
+
+
+**Current readiness (supersedes earlier status):** [8B formally closed](research/08b-experiment-design/README.md), accepted assessment 1174e56b42f1e487ad3bb3c01d0e6b00d182fc5a, closure 4ee268fae42f3c2a08feafe8d9a926e879ae98f1. All Activities 5–7 predecessors closed and reconciled. 8A.2 remains authorized/open, intermediate qualification passed, 132 planned repetitions NOT RUN, final qualification and final resource release pending. 8C.1–8C.3 specifications accepted (18 core, six extended, one conditional), execution NOT authorized; separate implementation/qualification permission and scientific go/no-go, resource token and final acceptance mandatory. R08 also requires accepted relevant 8A.2 evidence and amendment; no scientific dependence for core. Last observed 8 CPUs / 7.61 GiB engine insufficient for full 8C 4 CPU/8 GiB profile; >=6 CPU/12 GiB engine recommended plus host reserve, >=40 GiB free. Preserve 8A.2 priority, prefer serial 8C.1 -> 8C.2 -> 8C.3 after release or separately approved engine. No new authorization or experiment initiated. See [central readiness](coordination/experiment-readiness.md).

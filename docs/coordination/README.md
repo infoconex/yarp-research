@@ -1,6 +1,14 @@
 # Research coordination
 
-## Current 8A execution disposition — 8A.1 closed
+## Current experimental readiness — 8B closed; 8C not authorized
+
+[8B formal closure](../research/08b-experiment-design/README.md) 4ee268fae42f3c2a08feafe8d9a926e879ae98f1; exact accepted assessment 1174e56b42f1e487ad3bb3c01d0e6b00d182fc5a. All six predecessor activities 5, 6A–6C, 7A and 7B formally closed (see accepted 8B traceability). 25 groups: 18 core, six extended, one conditional. All 8C groups NOT RUN. Specification, thresholds, resource profiles and environment deltas accepted; **separate explicit implementation/qualification authorization per package and separate scientific go/no-go after successful qualification remain required**, followed by formal results acceptance. Extended groups and conditional R08 require separate amendment approvals; R08 also requires relevant accepted 8A.2 evidence. No automatic 8C launch.
+
+[8A.2](../research/08a-upstream-validation/experiments/cluster-reassignment/README.md) remains OPEN, authorized, with four-lane initial qualification and intermediate unit compilation PASS; all unit/functional candidate methods authored, final build/runtime and case-specific qualification pending. All 17 cases / 44 case-lane combinations / 132 planned repetitions NOT RUN. Latest documented scoped cleanup succeeded, but not final package resource release. Preserve 8A.2 priority on the current owner engine until explicit recorded release; no fresh live host inspection by coordination. Full 8C profile 4 CPUs/8 GiB and >=40 GiB physical free; engine >=6 CPUs/12 GiB recommended plus host reserve. Last observed engine 8 CPUs/8168050688 bytes RAM (~7.61 GiB) is insufficient for full 8 GiB aggregate profile, even before reserve. No concurrent local lab work. Alternate independently approved engine or approved reduced subset only, after verification. See [resource and gate reconciliation](experiment-readiness.md).
+
+Recommended serial order after 8A.2 release: 8C.1, 8C.2, 8C.3; scheduling preference, not scientific dependency. Core S01–S06, A01–A05, R01–R07 do not require 8A.2 scientific results. All gates and scope boundaries preserved. Earlier status/hold paragraphs are historical.
+
+## Historical 8A.1 reconciliation
 
 Community foundation and both environment amendments accepted at 93d06245b93ca56cc6db8d7001a519b7eb83c7db; sequential resumption authorization 63c6f545d8452bf6e2088bcc0b4655a7420fdc6a. **8A.1 CLOSED — owner accepted** at [af939a7fa44de62f4723119f01159439b9a89c57](../research/08a-upstream-validation/experiments/passive-health/closure.md); accepted scientific assessment 09c70d9ba7cff4ef277bfcd615855ea14b126398. 90/90 repetitions completed, 54 case passes and 36 case failures (prospective correctness assertions, not runner failures), all 18 upstream baseline control results passed. #3083 reproduced on both pinned baselines; controlled stale-callback behavior demonstrated. See [scientific review](../research/08a-upstream-validation/experiments/passive-health/execution/20261204T022400710Z-14120431/review.md). Upstream comment draft deferred, not authorized for posting; no fix authorized.
 
@@ -19,19 +27,19 @@ Owner approved 2026-12-03: all recommended research plan refinements, repository
 
 | ID | Prompt | Wave | Prerequisite | Owned directory under docs/research |
 |---|---|---|---|---|
-| 5 | [Management interface feasibility](prompts/5.md) | 1 | A1–4 accepted; no future predecessor | `05-management-interface/` |
-| 6A | [Protocols, routing and streaming](prompts/6a.md) | 1 | A1–4 accepted | `06a-protocols-routing-streaming/` |
-| 6B | [Traffic management and admission](prompts/6b.md) | 1 | A1–4 accepted | `06b-traffic-management-admission/` |
-| 6C | [Runtime configuration and operations](prompts/6c.md) | 1 | A1–4 accepted | `06c-runtime-configuration-operations/` |
-| 7A | [Deployment foundations](prompts/7a.md) | 1 | A1–4 accepted; reconcile relevant 6A–6C accepted findings before final disposition; independent initial research | `07a-deployment-foundations/` |
-| 7B | [Enterprise reliability and geographic architecture](prompts/7b.md) | 1 | Independent initial research; final assessment requires accepted 5, 6A, 6B, 6C, 7A | `07b-enterprise-reliability/` |
-| 8A | [Upstream validation planning](prompts/8a.md) | 1 | A2–3 accepted; planning only; execution needs owner-approved specifications | `08a-upstream-validation/` |
-| 8A.1 | [Passive health validation execution](prompts/8a-1.md) | 2 | CLOSED; owner accepted, resource release recorded | `08a-upstream-validation/experiments/passive-health/` |
-| 8A.2 | [Cluster reassignment validation execution](prompts/8a-2.md) | 2 | Authorized; resource-release record verified; live engine check and package qualification required | `08a-upstream-validation/experiments/cluster-reassignment/` |
-| 8B | [Enterprise experiment design](prompts/8b.md) | 2 | Accepted 5, 6A–6C, 7A, 7B; independent upstream test outcomes optional unless directly required | `08b-experiment-design/` |
-| 8C.1 | [Streaming and classification experiments](prompts/8c-1.md) | 3 | Accepted 8B specification for 8C.1 AND explicit owner execution approval; verify relevant 6A closure | `08c-experiment-execution/streaming/` |
-| 8C.2 | [Admission and isolation experiments](prompts/8c-2.md) | 3 | Accepted 8B specification for 8C.2 AND explicit owner execution approval; verify relevant 6B/7A/7B closures | `08c-experiment-execution/admission/` |
-| 8C.3 | [Configuration, health and recovery experiments](prompts/8c-3.md) | 3 | Accepted 8B specification for 8C.3 AND explicit owner execution approval; verify relevant 5/6C/7A/7B closures | `08c-experiment-execution/recovery/` |
+| 5 | [Management interface feasibility](prompts/5.md) | 1 | CLOSED — owner accepted | `05-management-interface/` |
+| 6A | [Protocols, routing and streaming](prompts/6a.md) | 1 | CLOSED — owner accepted | `06a-protocols-routing-streaming/` |
+| 6B | [Traffic management and admission](prompts/6b.md) | 1 | CLOSED — owner accepted | `06b-traffic-management-admission/` |
+| 6C | [Runtime configuration and operations](prompts/6c.md) | 1 | CLOSED — owner accepted | `06c-runtime-configuration-operations/` |
+| 7A | [Deployment foundations](prompts/7a.md) | 1 | CLOSED — owner accepted; predecessor reconciliation complete | `07a-deployment-foundations/` |
+| 7B | [Enterprise reliability and geographic architecture](prompts/7b.md) | 1 | CLOSED — owner accepted; predecessor reconciliation complete | `07b-enterprise-reliability/` |
+| 8A | [Upstream validation planning](prompts/8a.md) | 1 | CLOSED — planning only; execution integration open | `08a-upstream-validation/` |
+| 8A.1 | [Passive health validation execution](prompts/8a-1.md) | 2 | CLOSED — owner accepted; resource release recorded | `08a-upstream-validation/experiments/passive-health/` |
+| 8A.2 | [Cluster reassignment validation execution](prompts/8a-2.md) | 2 | OPEN — authorized; initial and unit-build qualification pass; final qualification pending; 132 repetitions NOT RUN | `08a-upstream-validation/experiments/cluster-reassignment/` |
+| 8B | [Enterprise experiment design](prompts/8b.md) | 2 | CLOSED — owner accepted all three specifications, criteria and environment/resource deltas | `08b-experiment-design/` |
+| 8C.1 | [Streaming and classification experiments](prompts/8c-1.md) | 3 | Specification accepted; implementation/qualification authorization pending; resource token and separate scientific go/no-go required | `08c-experiment-execution/streaming/` |
+| 8C.2 | [Admission and isolation experiments](prompts/8c-2.md) | 3 | Specification accepted; implementation/qualification authorization pending; resource token and separate scientific go/no-go required | `08c-experiment-execution/admission/` |
+| 8C.3 | [Configuration, health and recovery experiments](prompts/8c-3.md) | 3 | Specification accepted; implementation/qualification authorization pending; resource token and separate scientific go/no-go required; R08 conditional separately gated | `08c-experiment-execution/recovery/` |
 
 Wave 2 includes independent 8A.1/8A.2 after their own approval and 8B after research acceptance; neither branch waits for the other unless a specific hypothesis requires it. Wave 3 is conditional. Parent activity completion requires coordination reconciliation of accepted child work. No automatic progression or assumed approval.
 
