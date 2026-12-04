@@ -24,7 +24,7 @@ public static class ProxyHost
     // Source-authored candidate, not a launch command. No dynamic cluster or
     // destination reassignment, no body buffering, no custom replay/retry policy.
     public static WebApplication Create(ProxyOptions opt, Journal journal,
-        X509Certificate2? leaf, X509Certificate2? root)
+        X509Certificate2? leaf, X509Certificate2? root, RoleCounters? counters = null)
     {
         if (opt.Mode is not ("native" or "native-early" or "header" or "prefix" or "pre-cap" or "one-send" or "negative-replay"))
             throw new InvalidDataException("Unsupported or not-yet-implemented proxy mode");
@@ -67,6 +67,12 @@ public static class ProxyHost
         builder.Services.AddSingleton<IForwarderHttpClientFactory>(new LabForwarderFactory(root, journal, opt.Hooks, opt.NegativeReplay));
         var app = builder.Build();
 
+        if (counters is not null)
+            app.Use(async (HttpContext context, RequestDelegate next) =>
+            {
+                using var active = counters.Enter();
+                await next(context);
+            });
         // Explicitly before UseRouting; only one synthetic ingress path.
         app.Use(async (HttpContext context, RequestDelegate next) =>
         {

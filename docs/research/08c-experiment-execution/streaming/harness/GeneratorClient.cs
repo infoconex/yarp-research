@@ -68,11 +68,13 @@ public sealed class GeneratorClient : IDisposable
     private readonly Journal _journal;
     private readonly TransportProfile _transport;
     private readonly FaultHooks? _hooks;
+    private readonly RoleCounters? _counters;
     public GeneratorClient(TransportProfile transport, X509Certificate2? root, Journal journal,
-        FaultHooks? hooks = null)
+        FaultHooks? hooks = null, RoleCounters? counters = null)
     {
         _transport = transport;
         _hooks = hooks;
+        _counters = counters;
         _journal = journal;
         var handler = new SocketsHttpHandler
         {
@@ -95,7 +97,9 @@ public sealed class GeneratorClient : IDisposable
         var start = new TaskCompletionSource<long>(TaskCreationOptions.RunContinuationsAsynchronously);
         var tasks = requests.Select(async request =>
         {
+            using var queued = _counters?.Queue();
             long offeredAt = await start.Task.WaitAsync(token);
+            queued?.Dispose();
             return await SendOnceAsync(request, direct, offeredAt, token);
         }).ToArray();
         start.SetResult(Stopwatch.GetTimestamp());
@@ -105,7 +109,9 @@ public sealed class GeneratorClient : IDisposable
     private async Task<GeneratorResult> SendOnceAsync(GeneratorRequest spec, bool direct,
         long offeredAt, CancellationToken token)
     {
+        using var active = _counters?.Enter();
         long began = Stopwatch.GetTimestamp();
+        _counters?.Lag(began-offeredAt);
         _journal.Event("generator-offered", spec.Correlation, spec.Attempt, spec.Body.Length,
             (began - offeredAt).ToString());
         using var requestCancellation = CancellationTokenSource.CreateLinkedTokenSource(token);

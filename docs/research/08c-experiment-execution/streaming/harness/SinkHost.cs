@@ -46,12 +46,18 @@ public static class SinkHost
 {
     public static WebApplication Create(string target, TransportProfile transport,
         X509Certificate2? leaf, IReadOnlyDictionary<string, SinkOracle> oracles, Journal journal,
-        FaultHooks? hooks = null)
+        FaultHooks? hooks = null, RoleCounters? counters = null)
     {
         if (target is not ("A" or "B")) throw new InvalidDataException("Unknown sink");
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { Args = [] });
         builder.WebHost.ConfigureKestrel(k => transport.Configure(k, leaf, Bounds.BodyBytes));
         var app = builder.Build();
+        if (counters is not null)
+            app.Use(async (HttpContext context, RequestDelegate next) =>
+            {
+                using var active = counters.Enter();
+                await next(context);
+            });
         var ledger = new CommitLedger(journal);
         app.MapPost("/" + target.ToLowerInvariant() + "/ingress", async (HttpContext context) =>
         {
