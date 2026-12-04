@@ -474,6 +474,10 @@ def main():
             manifest["finished"]=lab.utc(); manifest["elapsed_at_finish"]=elapsed()
             manifest["resource_observations"]=lab.metrics()
             if not seal(run,run/(phase+".json"),manifest): rc=1
+            if rc==0 and (remaining()<=0 or (phase=="prepare" and elapsed()>2400)):
+                manifest["status"]="BLOCKED_WALL_BUDGET"; rc=1
+                manifest["elapsed_after_export"]=elapsed()
+                seal(run,run/(phase+".json"),manifest)
             if phase=="prepare" and rc==0: write(READY,{"run":token,"mode":mode,"revision":rev,"start_epoch":START})
             print(json.dumps({k:v for k,v in manifest.items() if k not in ("lanes","input_hashes")},indent=2),flush=True)
             print("EVIDENCE",run,flush=True)

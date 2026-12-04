@@ -329,7 +329,9 @@ internal static class Program
         {
             if (Interlocked.Increment(ref _inflight)!=1) throw new InvalidOperationException("Serial request contract broken");
             string id=(++_requestId).ToString(System.Globalization.CultureInfo.InvariantCulture);
-            if (_requestId>1000) throw new InvalidOperationException("Request cap reached");
+            int cap=int.Parse(Environment.GetEnvironmentVariable("PH_REQUEST_LIMIT")??"0",System.Globalization.CultureInfo.InvariantCulture);
+            if (_requestId>cap) throw new InvalidOperationException("Remaining lane request cap reached");
+            Trace.Event("request-start",new {id,time=Clock.Now});
             var signal=NewSignal(); _requests[id]=signal;
             var c=C; int ver=_recorder.Version(c); int hits=Hits.Count;
             var before=c.DestinationsState.AllDestinations.ToDictionary(x=>x,x=>x.Health.Passive);
