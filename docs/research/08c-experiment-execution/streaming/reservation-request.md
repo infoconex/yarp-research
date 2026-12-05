@@ -1,5 +1,7 @@
 # Renewed exclusive 8C.1 qualification reservation request
 
+**Historical request:** fulfilled by reservation 8C1-QUAL-20261204-05. Preparation completed; qualification inconclusive. See [current review](execution/20261205t045258755z/review.md). Do not treat this historical request as renewed authorization; central suspension and bounded diagnosis required before new grant.
+
 **REQUESTED, NOT GRANTED.** [Owner-approved memory reduction](https://github.com/infoconex/yarp-research/blob/6b76fd303be612b6e8d2fcd482ac1bedbd79e30b/docs/coordination/8c-preparation-memory-amendment.md) and [focused review](preparation-memory-review.md) complete for central consideration. All four historical reservations retired; no active reservation. Preserve [failed preparation evidence](execution/20261205t032601812z/review.md) and [earlier failure](execution/20261204t202655z/review.md). No successful corrected compile or qualification established.
 
 Central coordinator: verify exact complete reviewed snapshot identified in handoff, including documentation inside guarded directories; bind the fresh exclusive qualification grant to that snapshot. Check current main ancestry and guarded paths, preserve accepted inputs and evidence; no source-only binding mismatch. New distinct 8C1-QUAL-* identifier, exact grant commit, preflight/preparation/qualification scope only. Verify resource availability. No new owner acceptance of approved cap requested.

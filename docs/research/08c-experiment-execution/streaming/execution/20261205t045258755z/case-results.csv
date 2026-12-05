@@ -1,0 +1,19 @@
+trial,lane,status,planned_controls,reserved_traffic_bytes,wall_seconds,disposition
+S-identity-controls-prefix,S,PASS,32,1179648,109.1948471,completed
+S-H1-C4-direct,S,PASS,4,629215232,41.2503802,completed
+S-H1-C4-native,S,PASS,4,1258430464,46.0612195,completed
+S-H1-C4-header,S,PASS,4,1258430464,51.5030612,completed
+S-H1-C4-prefix,S,PASS,4,1258430464,50.9673236,completed
+S-H2-C4-prefix,S,PASS,4,839000064,53.2199542,completed
+S-slow-sink-prefix,S,PASS,1,209750016,57.9169844,completed
+S-long-progress-prefix,S,PASS,1,209750016,133.5242613,completed
+S-warmup-prefix,S,PASS,4,8527872,53.2786636,completed
+M-identity-controls-prefix,M,NOT RUN,32,1179648,,startup attempted; no completed controls
+M-H1-C4-direct,M,NOT RUN,4,629215232,,not attempted
+M-H1-C4-native,M,NOT RUN,4,1258430464,,not attempted
+M-H1-C4-header,M,NOT RUN,4,1258430464,,not attempted
+M-H1-C4-prefix,M,NOT RUN,4,1258430464,,not attempted
+M-H2-C4-prefix,M,NOT RUN,4,839000064,,not attempted
+M-slow-sink-prefix,M,NOT RUN,1,209750016,,not attempted
+M-long-progress-prefix,M,NOT RUN,1,209750016,,not attempted
+M-warmup-prefix,M,NOT RUN,4,8527872,,not attempted

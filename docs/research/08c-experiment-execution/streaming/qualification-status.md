@@ -3,13 +3,13 @@
 | Gate | Status |
 |---|---|
 | Accepted workload, pins and scientific criteria | Preserved |
-| Preparation memory amendment | Owner approved 6b76fd303be612b6e8d2fcd482ac1bedbd79e30b; 2 GiB preparation profile implemented |
-| Repository-only static review | [Complete for coordinator consideration](preparation-memory-review.md); runtime unverified |
-| Historical reservations | All four suspended/retired |
-| New exclusive qualification reservation | Requested, NOT GRANTED |
-| Fresh reviewed preflight | Not begun under new grant; prior receipts not reusable |
-| Preparation | Two prior inconclusive attempts: ASPDEPR004 and host reserve; successful corrected build NOT ESTABLISHED |
-| Qualification and measured feasibility | NOT RUN / unverified |
-| Science approval/reservation/execution/acceptance | Not authorized / NOT RUN / pending |
+| Preparation memory amendment | Implemented and observed successful under 2 GiB |
+| Reservation 8C1-QUAL-20261204-05 | Central ACTIVE at grant 1e85af1b5586aa7b2bf0d54d1105c8fb480c46d7; activity HOLD, request suspension/retirement |
+| Preparation | COMPLETED; four build identities verified |
+| Qualification | INCONCLUSIVE; stable 9/9, development startup failure, 58/116 passed controls |
+| Measured feasibility | INCONCLUSIVE, incomplete two-lane coverage |
+| Final qualification cleanup | Confirmed; post-export final evidence outstanding |
+| Science | NO-GO pending valid full qualification; NOT RUN, unauthorized |
+| Acceptance/closure | Pending |
 
-[Timing review](operational-timing-review.md), [failure evidence](execution/20261205t032601812z/review.md), [renewed request](reservation-request.md). All operational durations planning estimates. No local operations or retries during suspension. Activity open.
+[Current evidence review](execution/20261205t045258755z/review.md). No automatic retry, new launch or source changes under consumed marker; request central disposition and bounded diagnostic remediation. All four prior reservations remain retired. No change to guarded source, accepted scope or resource caps.

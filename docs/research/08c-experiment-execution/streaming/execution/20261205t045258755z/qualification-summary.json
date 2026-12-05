@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "run": "20261205t045258755z",
+  "reservation": "8C1-QUAL-20261204-05",
+  "grant_revision": "1e85af1b5586aa7b2bf0d54d1105c8fb480c46d7",
+  "implementation_revision": "906459b58d3c04f3a83326c4dd416f0365133a6c",
+  "archive": {
+    "sha256": "db7e7f8f974a5a8d3841ea14bbef6fa1f8fb833dce54fab5b9b3dd6c75d45a56",
+    "bytes": 531376,
+    "entries": 432,
+    "verified_manifest_entries": 431,
+    "crc_valid": true
+  },
+  "preparation": {
+    "status": "COMPLETED",
+    "wall_seconds": 268.5235858,
+    "report_sha256": "ced16aaec9f94c0e74a3f94f7c66696a0a00868ae21540750f490f31fcff96eb",
+    "build_identity_hashes_verified": 4,
+    "host_samples": 93,
+    "min_available_bytes": 4666576896,
+    "max_cpu_percent": 35,
+    "nonzero_page_output_samples": 1,
+    "cleanup_confirmed": true
+  },
+  "qualification": {
+    "status": "INCONCLUSIVE",
+    "wall_seconds": 671.1630778,
+    "planned_trials": 18,
+    "passed_trials": 9,
+    "passed_request_controls": 58,
+    "planned_request_controls": 116,
+    "failed_startup_trial": "M-identity-controls-prefix",
+    "unattempted_trials": 8,
+    "development_trial_results": 0,
+    "stable_reserved_traffic_bytes": 5672714240,
+    "actual_generated_payload_wire_total": "not reconciled; reserved bytes are not measured wire bytes",
+    "generator_offered_events": 54,
+    "tls_probe_connected_events": 4,
+    "tls_probe_rejected_events": 4,
+    "host_samples": 238,
+    "min_available_bytes": 6125658112,
+    "max_cpu_percent": 42,
+    "max_processor_queue": 2,
+    "nonzero_page_output_samples": 0,
+    "min_backing_free_bytes": 580884099072,
+    "max_other_running": 0,
+    "cleanup_confirmed": true,
+    "engine_uncertain": false,
+    "volumes_removed": false
+  },
+  "failure": {
+    "application_roles": [
+      {
+        "role": "generator",
+        "exit_code": 1,
+        "oom_killed": false,
+        "log": "LAB_ROLE_FAILED InvalidDataException",
+        "journal_bytes": 0
+      },
+      {
+        "role": "proxy",
+        "exit_code": 1,
+        "oom_killed": false,
+        "log": "LAB_ROLE_FAILED InvalidDataException",
+        "journal_bytes": 0
+      },
+      {
+        "role": "sink-a",
+        "exit_code": 1,
+        "oom_killed": false,
+        "log": "LAB_ROLE_FAILED InvalidDataException",
+        "journal_bytes": 0
+      },
+      {
+        "role": "sink-b",
+        "exit_code": 1,
+        "oom_killed": false,
+        "log": "LAB_ROLE_FAILED InvalidDataException",
+        "journal_bytes": 0
+      }
+    ],
+    "collector": {
+      "exit_code": 143,
+      "oom_killed": false,
+      "log": "QUALIFICATION_STAGED M-identity-controls-prefix"
+    },
+    "suspected_location": "RuntimeIdentity.Verify after event journal creation, before loaded-identity event",
+    "exact_predicate": "unknown; logs omit exception message and predicate",
+    "leading_hypothesis": "development product informational version or loaded binary/framework identity mismatch; not proven"
+  },
+  "export": {
+    "archive_integrity_verified": true,
+    "post_export_cleanup": "not included in archive; retrieve export/host/export-final.json from owner evidence"
+  },
+  "science": "NOT RUN; NO-GO pending valid full qualification",
+  "raw_evidence": "Owner retains original archive, run directory, images and volumes; this is derived evidence, not raw replacement"
+}
