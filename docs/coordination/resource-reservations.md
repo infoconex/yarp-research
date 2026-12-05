@@ -1,25 +1,36 @@
 # Central experimental resource reservations
 
-**Current status: SUSPENDED — 8C1-QUAL-20261204-04 retired after host-reserve stop; no active reservation.**
+**Current status: ACTIVE — 8C1-QUAL-20261204-05; preflight, preparation and qualification only.**
 
-**Owner-approved [preparation memory reduction](8c-preparation-memory-amendment.md) (2026-12-04):** 2 CPU/2 GiB/256 PID preparation, no extra swap, for all 8C packages; 4 CPU/4 GiB qualification/science unchanged. 8C.1 repository-only cap adjustment and review authorized; 8C1-QUAL-20261204-04 suspended/retired. No local launch or science authorization.
+**Owner-approved [preparation memory reduction](8c-preparation-memory-amendment.md) (2026-12-04):** 2 CPU/2 GiB/256 PID preparation, no extra swap, for all 8C packages; 4 CPU/4 GiB qualification/science unchanged. 8C.1 cap adjustment reviewed; new qualification grant below; previous four tokens retired. Science unauthorized.
 
-## Current disposition — reduced preparation memory
+## Historical disposition — reduced preparation memory
 
 Owner approved reduced preparation memory across 8C packages. See [amendment and reported failure evidence](8c-preparation-memory-amendment.md). 8C.1 run 20261205t032601812z INCONCLUSIVE, available host RAM 918654976 bytes below 1 GiB floor; backing free 584645107712 bytes, cleanup confirmed, engine_uncertain=false, wall 171.82653 s. This is a host-safety stop, not a YARP finding or established container OOM. Preserve evidence and retained resources. Repository-only adjustment and focused review authorized; no new local run or active token until a complete revised snapshot is reviewed and fresh grant recorded. Historical grants below are retired and grant no current authority.
 
 **Owner-approved [operational timing amendment](8c-operational-timing-amendment.md) (2026-12-04):** operational phase/group/package durations are planning estimates only; cumulative time enforcement removed. Scientific timing criteria, non-time resource limits, safety controls and separate authorization gates remain. All four historical 8C.1 tokens retired; timing simplification reviewed; current memory amendment above.
 
-The old cumulative time ledger is historical, not a remaining allowance. Former cumulative enforcement blocker superseded. No active row; historical grants below authorize no current local work.
+The old cumulative time ledger is historical, not a remaining allowance. Former cumulative enforcement blocker superseded. Only the new active row and current grant authorize local work; historical grants authorize none.
 
 Authoritative central scheduling record for the existing owner workstation. Central coordination alone grants, suspends and releases reservations via non-force expected-HEAD commits. This token is administrative, not a distributed lock or live resource proof. Verify current main and active status before each local session. No competing experimental package on this engine.
 
 | Reservation identifier | Activity | Resource | Status | Allowed scope |
 |---|---|---|---|---|
+| 8C1-QUAL-20261204-05 | 8C.1 | Existing owner workstation / Docker engine | ACTIVE | preflight, preparation and qualification only, subject to reviewed live resource checks |
 | 8C1-QUAL-20261204-04 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; host reserve stop, retired |
 | 8C1-QUAL-20261204-03 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; historical timing hold superseded, retired |
 | 8C1-QUAL-20261204-02 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; failed preparation, retired |
 | 8C1-QUAL-20261203-01 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; historical grant, never reuse |
+
+## Current grant — 8C1-QUAL-20261204-05
+
+Exact controlling ImplementationRevision (complete reviewed snapshot, including documentation in guarded directories): `906459b58d3c04f3a83326c4dd416f0365133a6c`. GrantRevision is the commit introducing this active row. Controlling [owner-approved memory amendment](8c-preparation-memory-amendment.md) at 6b76fd303be612b6e8d2fcd482ac1bedbd79e30b. [Focused review](../research/08c-experiment-execution/streaming/preparation-memory-review.md), [renewed request](../research/08c-experiment-execution/streaming/reservation-request.md). Central verified main matches requested snapshot, direct ancestry from amendment, all 27 changes within streaming ownership, complete non-truncated trees with 103 guarded blobs. Parsed qualification Compose and inputs differ only by approved preparation memory/swap limits; effective preparation cgroup check revised to 2 GiB. Host storage/memory stop messages split without changing predicates. Fourth token and failed run retired in launcher; source science flag disabled. All five accepted workload CSVs, scientific Compose, qualification trial catalog, preparation build code and earlier failed-run evidence blob identities unchanged. Activity's static checks and 24 protected-artifact verification reported, not independently repeated in full. No actual compilation, Docker or cgroup test, current live inventory or independent human review by central coordination. Latest failed preparation reported scoped cleanup confirmed and no engine uncertainty; resource availability remains subject to fresh local evidence. No new owner acceptance required for approved reduction.
+
+- Fresh inventory and reviewed archive, backing and guest-storage checks; clean current main, exact snapshot and grant, new run identity and reviewed phase receipt. Verify guarded paths before launch; no competing workload.
+- Preparation 2 CPUs / 2 GiB RAM / 2 GiB combined memory+swap / 256 PIDs. Qualification 4 CPUs / 4 GiB aggregate / <=512 PIDs; existing role caps, zero extra swap; >=40 GiB actual backing free; one package; <=4 streams. Existing OS-only bootstrap exception unchanged. No host/WSL changes.
+- Qualification <=16 GiB and <=256 attempts within overall 260 GiB / 9000 attempts; 18 accepted trials, 116 planned attempts and 11345428480 reserved bytes. Raw evidence <=2 GiB, ZIP <=200 MiB. Retain >=5 GiB fresh host available-memory screen and no page-outs, 1 GiB runtime reserve, 3 consecutive nonzero page-output samples and 5 consecutive queue >12 stops.
+- Report actual durations; planning estimates only. Retain independent command/stall watchdogs, scientific timing criteria, non-time safety limits, scoped cleanup and termination verification. Stop on actual safety or validity failure; no automatic retry, cap increase, prune or volume deletion. Preserve evidence and resources.
+- Review successful preparation, identities/graphs/marker and cleanup before qualification with its fresh reviewed receipt. Review qualification and export cleanup. Science remains disabled pending explicit owner go/no-go and distinct scientific reservation; no extended cases, sibling launch, upstream action, production changes or external spend. Return qualification evidence or blocker to central coordination.
 
 ## Historical grant — 8C1-QUAL-20261204-04
 
