@@ -1,18 +1,34 @@
 # Central experimental resource reservations
 
-**Current status: SUSPENDED — 8C.1 harness readiness review; no active reservation.**
+**Current status: ACTIVE — 8C1-QUAL-20261204-04; preflight, preparation and qualification only.**
 
-**Owner-approved [operational timing amendment](8c-operational-timing-amendment.md) (2026-12-04):** operational phase/group/package durations are planning estimates only; cumulative time enforcement removed. Scientific timing criteria, non-time resource limits, safety controls and separate authorization gates remain. All prior 8C.1 tokens retired; repository-only harness simplification and readiness review authorized.
+**Owner-approved [operational timing amendment](8c-operational-timing-amendment.md) (2026-12-04):** operational phase/group/package durations are planning estimates only; cumulative time enforcement removed. Scientific timing criteria, non-time resource limits, safety controls and separate authorization gates remain. All three historical 8C.1 tokens retired; timing simplification reviewed; new exclusive qualification grant below.
 
-The old cumulative time ledger is historical, not a remaining allowance. No new grant; former cumulative enforcement blocker is superseded. All reservation history below is historical and grants no current authority. Current repository-only scope and retained safeguards are in the amendment.
+The old cumulative time ledger is historical, not a remaining allowance. Former cumulative enforcement blocker superseded. Only the new active row and current grant below authorize local work; historical grants do not.
 
 Authoritative central scheduling record for the existing owner workstation. Central coordination alone grants, suspends and releases reservations via non-force expected-HEAD commits. This token is administrative, not a distributed lock or live resource proof. Verify current main and active status before each local session. No competing experimental package on this engine.
 
 | Reservation identifier | Activity | Resource | Status | Allowed scope |
 |---|---|---|---|---|
+| 8C1-QUAL-20261204-04 | 8C.1 | Existing owner workstation / Docker engine | ACTIVE | preflight, preparation and qualification only, subject to reviewed live resource checks |
 | 8C1-QUAL-20261204-03 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; historical timing hold superseded, retired |
 | 8C1-QUAL-20261204-02 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; failed preparation, retired |
 | 8C1-QUAL-20261203-01 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; historical grant, never reuse |
+
+## Current grant — 8C1-QUAL-20261204-04
+
+Owner requested renewed exclusive qualification reservation on 2026-12-04 Pacific. Exact reviewed implementation: `9f4bb816b64fa75e78f8a7832c0f8c2e30fbdd0b`. Verified documentation and grant parent: `bbdeb33627916e90aa51219e796d0cd6813c8742`. Grant revision is the exact commit introducing the active row. Controlling [timing amendment](8c-operational-timing-amendment.md) at 9b934fc91600245da66bd611e46c239d0fdd469b. [Activity review](../research/08c-experiment-execution/streaming/operational-timing-review.md), [renewed request](../research/08c-experiment-execution/streaming/reservation-request.md). Verified amendment -> implementation -> documentation ancestry with zero behind counts; 22 implementation paths and 33 total paths all within streaming ownership; documentation-only delta after reviewed source. Complete parent tree not truncated, no sibling 8C execution artifacts; prior 8A releases recorded; register had no active row. All five accepted CSV blobs match e69c8e8f83779ade58f7f0d59a816c305fa53de2; previous failed-run evidence, input manifest, project and Compose files, and release-status unchanged from timing amendment parent.
+
+Central source review inspected host lifecycle/cleanup, qualification phase and authority, prepared evidence checks, Python command watchdog, C# non-time ledger, feasibility projection and science guard. Operational estimates are not cumulative execution deadlines. Independent watchdogs, cleanup/termination checks, reservation identity, workload and traffic/request controls retained. Five synthetic subprocess tests reported passing by activity; not independently rerun. No actual corrected compilation, Docker execution, qualification, live resource inspection, full integrated test or independent human review. Reservation is administrative and exclusive, not proof of actual host capacity. Prior failed preparation elapsed 278.9211778 s including cleanup is historical only; no qualification/scientific traffic recorded. Preserve prior evidence, volumes, caches and images. No automatic retries.
+
+### Scope and retained safeguards
+
+- Fresh read-only local inventory, reviewed resource/archives/backing/guest storage and phase-specific receipt before launch; new independent run identity. Verify clean current main, active token, exact grant and implementation, no competing workload. Prior host inventory is historical.
+- Preparation: 2 CPUs / 4 GiB / 256 PIDs. Qualification: 4 CPUs / 4 GiB aggregate / <=512 PIDs; accepted role allocations; zero extra swap; >=40 GiB backing free; one package, <=4 streams.
+- Qualification <=16 GiB and <=256 attempts within overall 260 GiB and 9000 attempts. Preserve approved 18 qualification trials, 116 planned attempts, 11345428480 reserved traffic bytes. Raw evidence <=2 GiB; ZIP <=200 MiB. Scientific workload/pins/controls unchanged; science disabled.
+- Duration estimates only: preparation 40 min, qualification 15 min, science 550 min, export/cleanup 25 min, package 630 min. Report actual durations/deviations; no cumulative time accounting or time-only stop. Retain command/no-progress watchdogs, scientific timing criteria and safety stops.
+- Apply reviewed operational guardrails: preflight >=5 GiB available samples and no page-outs; runtime 1 GiB reserve floor; three consecutive nonzero page-output samples and five consecutive processor queue >12 stop guards. Fresh evidence required. Stop on resource pressure, invalid controls, OOM, stalled/unsafe operations, actual non-time cap violations or uncertain termination. Do not stop unrelated workloads. Scoped cleanup/verification and evidence retention; no volume deletion, global prune, host/engine configuration change or external spend.
+- Review actual successful preparation build/identity/graph/marker and host cleanup before separately reviewed qualification receipt. Review full qualification/control/evidence and final cleanup before reporting. Report exact revisions, evidence and disposition; request central release/suspension on completion or blocker. No transfer. Separate explicit owner scientific go/no-go and distinct science reservation remain required. No production changes, upstream communication, extended work or sibling launch.
 
 ## Historical suspension — 8C1-QUAL-20261204-03
 
@@ -118,4 +134,4 @@ Accepted per-role qualification allocation: generator .75 CPU/512 MiB/96 PIDs; p
 
 ## Prior resource dispositions
 
-8A.1 and 8A.2 released as documented. 8C.2/8C.3 no reservation. All three 8C.1 grants suspended; no active reservation. Repository-only timing simplification and readiness review authorized under the current amendment. Retain required evidence and acceptance references.
+8A.1 and 8A.2 released as documented. 8C.2/8C.3 no reservation. All three historical 8C.1 grants suspended; new active qualification grant above. Retain required evidence and acceptance references.
