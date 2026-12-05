@@ -11,8 +11,10 @@ import os
 from pathlib import Path
 import re
 
-RETIRED_TOKENS=frozenset({"8C1-QUAL-20261203-01","8C1-QUAL-20261204-02","8C1-QUAL-20261204-03","8C1-QUAL-20261204-04"})
+RETIRED_TOKENS=frozenset({"8C1-QUAL-20261203-01","8C1-QUAL-20261204-02","8C1-QUAL-20261204-03","8C1-QUAL-20261204-04","8C1-QUAL-20261204-05"})
 RECORD="docs/coordination/resource-reservations.md"
+# Retire attempted run identities, not the owner's ability to start a new run.
+RETIRED_RUNS=frozenset({"20261204t202655z","20261205t032601812z","20261205t045258755z"})
 
 def require(value, why):
     if not value:
@@ -75,16 +77,19 @@ class PreparationBinding:
     fixture_catalog_sha256: str
     lane_build_record_sha256: dict
     graph_lock_sha256: dict
+    cold_build_record_sha256: dict
 
 def validate_binding(binding):
-    require(re.fullmatch(r"[A-Za-z0-9_-]{1,64}",binding.run_id),"invalid run ID")
+    require(re.fullmatch(r"[A-Za-z0-9_-]{1,64}",binding.run_id) and
+            binding.run_id not in RETIRED_RUNS,"invalid or retired run ID")
     require(binding.authority.reservation not in RETIRED_TOKENS,"retired token")
     require(re.fullmatch(r"sha256:[0-9a-f]{64}",binding.image_id),"invalid actual image ID")
     require(set(binding.lane_build_record_sha256)=={"S","M"} and
-            set(binding.graph_lock_sha256)=={"S","M"},"both lanes required")
+            set(binding.graph_lock_sha256)=={"S","M"} and
+            set(binding.cold_build_record_sha256)=={"S","M"},"both lanes required")
     values=[binding.input_sha256,binding.code_tree_sha256,binding.configuration_sha256,
             binding.fixture_catalog_sha256,*binding.lane_build_record_sha256.values(),
-            *binding.graph_lock_sha256.values()]
+            *binding.graph_lock_sha256.values(),*binding.cold_build_record_sha256.values()]
     require(all(valid_sha(x,64) for x in values),"incomplete preparation binding")
     return asdict(binding)
 

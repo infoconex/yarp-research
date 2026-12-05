@@ -35,7 +35,7 @@ function GitText([string[]]$argv){
 }
 $release=ReadJson (Join-Path $harness 'release-status.json')
 Need ($release.qualification_launch_enabled -eq $true -and $release.science_launch_enabled -eq $false) 'Static implementation hold'
-Need ($ReservationId -notin @('8C1-QUAL-20261203-01','8C1-QUAL-20261204-02','8C1-QUAL-20261204-03','8C1-QUAL-20261204-04') -and $RunId -notin @('20261204t202655z','20261205t032601812z') -and $ConfirmReviewedPreflight) 'New grant, run and reviewed preflight required'
+Need ($ReservationId -notin @('8C1-QUAL-20261203-01','8C1-QUAL-20261204-02','8C1-QUAL-20261204-03','8C1-QUAL-20261204-04','8C1-QUAL-20261204-05') -and $RunId -notin @('20261204t202655z','20261205t032601812z','20261205t045258755z') -and $ConfirmReviewedPreflight) 'New grant, run and reviewed preflight required'
 $head=(GitText @('rev-parse','HEAD')).Trim()
 $remote=(GitText @('ls-remote','--exit-code','origin','refs/heads/main')).Split([char]9)[0].Trim()
 Need ($head -eq $remote -and -not (GitText @('status','--porcelain')).Trim()) 'Current clean main required'

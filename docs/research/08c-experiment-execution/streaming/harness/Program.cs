@@ -37,6 +37,19 @@ public static class Program
     {
         try
         {
+            // Diagnostic-only entry: capped preparation controller supplies the
+            // expected file; no server, request, marker or admission operations.
+            if(args.Length==2&&args[0]=="preparation-identity")
+            {
+                if(Environment.GetEnvironmentVariable("LAB_ROLE")!="prepare")
+                    throw new InvalidDataException("Preparation role required");
+                var expected=Read<ExpectedRuntime>(args[1]);
+                var observed=RuntimeIdentity.Verify(expected);
+                var negatives=RuntimeIdentity.NegativeControls(expected,observed);
+                Console.WriteLine("PREPARATION_IDENTITY "+JsonSerializer.Serialize(
+                    new {status="PASS",observed,negative_controls=negatives},JsonOptions));
+                return 0;
+            }
             if(args.Length!=1||args[0] is not ("qualification-role" or "qualification-tls" or "science-role" or "science-tls"))
                 throw new InvalidDataException("Unregistered role entry");
             bool science=args[0].StartsWith("science-",StringComparison.Ordinal);
@@ -60,7 +73,7 @@ public static class Program
             if(generation!="1"&&(!science||role!="proxy"||generation!="2"||tlsStage))
                 throw new InvalidDataException("Invalid role generation");
             var launch=Read<Launch>(control+"/"+role+(generation=="2"?"-g2":"")+".launch.json");
-            if(launch.Role!=role||launch.Reservation is "8C1-QUAL-20261203-01" or "8C1-QUAL-20261204-02" or "8C1-QUAL-20261204-03" or "8C1-QUAL-20261204-04"||
+            if(launch.Role!=role||launch.Reservation is "8C1-QUAL-20261203-01" or "8C1-QUAL-20261204-02" or "8C1-QUAL-20261204-03" or "8C1-QUAL-20261204-04" or "8C1-QUAL-20261204-05"||
                 !launch.Reservation.StartsWith(science?"8C1-SCI-":"8C1-QUAL-",StringComparison.Ordinal)||
                 launch.DeadlineSeconds<1||launch.DeadlineSeconds>7200||
                 !System.Text.RegularExpressions.Regex.IsMatch(launch.Run,@"\A[A-Za-z0-9_-]{1,64}\z"))
@@ -152,6 +165,11 @@ public static class Program
             if(role=="generator")await RoleRuntime.GeneratorAsync(context,fixtures,lifetime.Token);
             else await RoleRuntime.ServerAsync(context,fixtures,lifetime.Token);
             return 0;
+        }
+        catch(IdentityFailure failure)
+        {
+            Console.Error.WriteLine(failure.Message);
+            return 1;
         }
         catch(Exception ex)
         {

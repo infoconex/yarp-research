@@ -9,6 +9,7 @@ import re
 import shutil
 
 from . import inputs as inp
+from . import identity as loaded
 
 def copy_reviewed_locks(prior_workspace, current_workspace, records):
     for record in records:
@@ -139,6 +140,14 @@ def build_lane(root, lane, archives, budget, prior=None):
               "deps_sha256":inp.digest(output/"StreamingLab.deps.json"),
               "outputs":[{"path":x.relative_to(output).as_posix(),"sha256":inp.digest(x)}
                          for x in sorted(output.rglob("*")) if x.is_file()]}
+    expected=loaded.expected_identity(identity,pins)
+    control=logs/"expected-runtime.json"
+    inp.write_json(control,expected)
+    probe=logs/"loaded-identity.log"
+    probe_env=dict(env,LAB_ROLE="prepare",DOTNET_EnableDiagnostics="0",
+                   DOTNET_CLI_HOME="/tmp")
+    budget.call([dotnet,harness,"preparation-identity",control],probe,cwd=host,env=probe_env)
+    identity["loaded_identity"]=loaded.read_probe(probe,expected)
     inp.write_json(lane_root/"build-identity.json",identity)
     budget.check()
     return identity

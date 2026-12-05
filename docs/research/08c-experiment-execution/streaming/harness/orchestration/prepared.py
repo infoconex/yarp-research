@@ -11,8 +11,8 @@ import re
 import time
 from .authority import (QualificationAuthority, PreparationBinding, validate_qualification,
     write_prepared_marker, consume_prepared_marker, validate_binding, canonical, file_sha,
-    require, write_once)
-from ..preparation import inputs, build
+    require, write_once, RETIRED_RUNS)
+from ..preparation import inputs, build, identity as loaded
 from ..evidence.observation import detector_control
 
 ROOT=Path("/opt/streaming")
@@ -27,7 +27,8 @@ def read(path,limit=32*1024**2):
 
 def context():
     run=os.environ.get("LAB_RUN","")
-    require(re.fullmatch(r"[a-z0-9_-]{1,64}",run),"invalid owned run")
+    require(re.fullmatch(r"[a-z0-9_-]{1,64}",run) and run not in RETIRED_RUNS,
+            "invalid or retired owned run")
     envelope=read(CONTROL/"authority.json")
     authority=QualificationAuthority(**envelope["authority"])
     record=(CONTROL/"reservation.md").read_text(encoding="utf-8")
@@ -53,10 +54,17 @@ def binding_for(run,authority,envelope):
     root=STATE/"runs"/run
     records={}
     graph={}
+    cold_records={}
     for lane in ("S","M"):
         path=root/lane/"build-identity.json"
         identity=read(path)
         require(identity["lane"]==lane,"build identity mismatch")
+        loaded.validate_observed(identity["loaded_identity"],loaded.expected_identity(identity,inputs.lock()))
+        cold_path=STATE/"runs"/(run+"-cold")/lane/"build-identity.json"
+        cold_identity=read(cold_path)
+        require(cold_identity["lane"]==lane,"cold build identity mismatch")
+        loaded.validate_observed(cold_identity["loaded_identity"],loaded.expected_identity(cold_identity,inputs.lock()))
+        cold_records[lane]=file_sha(cold_path)
         output=root/lane/"workspace/host/bin/Release/net10.0"
         require(set(x["path"] for x in identity["outputs"])==
                 {p.relative_to(output).as_posix() for p in output.rglob("*") if p.is_file()},
@@ -82,7 +90,7 @@ def binding_for(run,authority,envelope):
                 "archive changed after preparation")
     return PreparationBinding(run,authority,envelope["image_id"],file_sha(ROOT/"harness/inputs.json"),
         tree_hash(),envelope["configuration_sha256"],file_sha(ROOT/"harness/qualification-trials.json"),
-        records,graph)
+        records,graph,cold_records)
 
 def marker_controls(root,binding):
     # Deliberately separate scratch markers; never touch the actual run marker.
@@ -212,6 +220,8 @@ def runtime_identity(run,lane,binding):
               "corelib_sha256":b["installed"]["corelib_sha256"],
               "asp_net_hosting_sha256":b["installed"]["aspnet_sha256"],
               "upstream_commit":inputs.lock()["upstream"]["stable" if lane=="S" else "main"]}
+    require(b["lane"]==lane,"runtime lane mismatch")
+    loaded.validate_observed(b["loaded_identity"],identity)
     return root/"sdk"/"dotnet",output/"StreamingLab.dll",identity
 
 def role_limit(role):
