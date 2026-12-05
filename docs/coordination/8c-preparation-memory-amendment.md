@@ -1,5 +1,9 @@
 # Owner-approved preparation memory reduction — Activity 8C
 
+**Owner-approved [execution simplification](8c-execution-simplification.md) (2026-12-05):** independently restarted runs have fresh per-run bounds; no historical debits. Routine diagnosed corrections and restarts within standing authorization require no repeated owner or coordinator approval. Preserve exact binding, safety, evidence, and separate science authorization. 8C.1 8C1-QUAL-20261205-06 active for preparation/qualification only; 8C.2/8C.3 remain unauthorized.
+
+Original authorization and reservation history below is historical. Current authority and per-run budget interpretation follow the newer execution policy and reservation record.
+
 Approved December 4, 2026 Pacific. Applies to 8C.1, 8C.2 and 8C.3. Supersedes the 4 GiB preparation allocation in the accepted resource and workload records; all other scientific and operational requirements remain unchanged.
 
 | Phase | Aggregate CPU | Aggregate RAM | PIDs | Additional container swap |

@@ -1,5 +1,9 @@
 # Owner-approved operational timing simplification — Activity 8C
 
+**Owner-approved [execution simplification](8c-execution-simplification.md) (2026-12-05):** independently restarted runs have fresh per-run bounds; no historical debits. Routine diagnosed corrections and restarts within standing authorization require no repeated owner or coordinator approval. Preserve exact binding, safety, evidence, and separate science authorization. 8C.1 8C1-QUAL-20261205-06 active for preparation/qualification only; 8C.2/8C.3 remain unauthorized.
+
+Original authorization and reservation history below is historical. Current authority and per-run budget interpretation follow the newer execution policy and reservation record.
+
 Approved 2026-12-04 Pacific by the project owner in central coordination. This is a project-wide policy for current and future experimental work; the active application is 8C.1, 8C.2 and 8C.3. Historical accepted results and immutable acceptance revisions are unchanged. It supersedes conflicting operational elapsed-time ceilings in the accepted 8B design, constrained-resource amendment, 8C.1 budget acceptance and subsequent reservation/hold records. No scientific criteria or other limits are relaxed.
 
 ## Decision
