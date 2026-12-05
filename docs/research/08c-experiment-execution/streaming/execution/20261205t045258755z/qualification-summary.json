@@ -90,7 +90,8 @@
   },
   "export": {
     "archive_integrity_verified": true,
-    "post_export_cleanup": "not included in archive; retrieve export/host/export-final.json from owner evidence"
+    "post_export_cleanup": "Owner-reported export-final.json, status VERIFIED, cleanup_confirmed=true, engine_uncertain=false, volumes_removed=false; not embedded in ZIP",
+    "wall_seconds": 15.7300857
   },
   "science": "NOT RUN; NO-GO pending valid full qualification",
   "raw_evidence": "Owner retains original archive, run directory, images and volumes; this is derived evidence, not raw replacement"

@@ -1,0 +1,9 @@
+{
+  "volumes_removed": false,
+  "status": "VERIFIED",
+  "engine_uncertain": false,
+  "reason": null,
+  "planning_seconds": 1500,
+  "wall_seconds": 15.7300857,
+  "cleanup_confirmed": true
+}
