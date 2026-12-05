@@ -1,5 +1,7 @@
 # Replacement grant — cumulative deadline review / HOLD
 
+**Historical assessment; superseded by the [owner-approved operational timing amendment](https://github.com/infoconex/yarp-research/blob/9b934fc91600245da66bd611e46c239d0fdd469b/docs/coordination/8c-operational-timing-amendment.md). All three historical reservations retired. Remaining elapsed-time balances below no longer control execution. See [current review](operational-timing-review.md). Original observations retained.**
+
 Verified main and central grant `ed20bc08733dfddb19c821828eccf6f14f8af77b`; reviewed implementation `4ea65cb0b6f7d4b433b33e956546d9447c39b5ec` is an ancestor with zero protected-source/data changes. Canonical reservation record blob 59060a48253d6c8f877322f82c1405a69e31f57c. Exactly one active row, 8C1-QUAL-20261204-03, preflight/preparation/qualification only; both prior tokens suspended. Updated central prompt read. All five accepted data blob SHAs match owner acceptance. Central grant expressly requires cumulative accounting, demonstrable enforcement with reviewed controls, and hold rather than modify bound source or reset budget.
 
 ## Cumulative ledger

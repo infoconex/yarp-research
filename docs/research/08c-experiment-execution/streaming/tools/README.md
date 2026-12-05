@@ -1,11 +1,11 @@
 # Windows host tooling
 
-Source-authored, reviewed for requesting qualification; not compiled or executed. No workstation operations during suspension.
+Source-only; [current timing and readiness review](../operational-timing-review.md). No workstation operation before fresh central grant and reviewed preflight.
 
-- Get-Preflight.ps1: read-only inventory after fresh central grant and current clean main.
-- New-ReviewedPreflightReceipt.ps1: actual inventory and independent archive/backing/guest storage review; hash-bound receipt, 15-minute freshness, explicit reviewed host reserve, paging and CPU pressure stops. Do not infer values from historical observations.
-- Invoke-Qualification.ps1: two-phase adapter; fresh grant binds exact implementation, actual reviewed preflight, pinned preparation, one-use admission, 18 frozen qualification trials, scoped lifecycle and bounded export.
-- Invoke-Science.ps1: separate future entrypoint, requires exact successful qualification and archive, owner science go/no-go and distinct scientific central grant, reviewed fresh preflight and unchanged qualified source. Not authorized.
-- Host-Lifecycle.ps1: shared scoped lifecycle and guard implementation; not standalone.
+- Get-Preflight.ps1: read-only current clean main and live inventory after grant.
+- New-ReviewedPreflightReceipt.ps1: hash-bound fresh reviewed inventory, archive/storage checks and operational pressure limits; 15-minute receipt freshness is an authority safeguard, not an experiment duration cap.
+- Invoke-Qualification.ps1: preparation and 18 frozen qualification trials, exact authority and one-use marker, independent command/trial/stall guards, scoped cleanup and export; phase elapsed time reporting only.
+- Invoke-Science.ps1: separate future entrypoint; exact successful qualification, owner science go/no-go, distinct grant and reviewed preflight. Not authorized.
+- Host-Lifecycle.ps1: independent practical command timeouts, host resource checks, scoped stop/down/termination checks, no cumulative elapsed-time enforcement.
 
-Preserve existing cache/evidence. Never bypass admission or automatically retry. See [current review](../harness/static-review-04.md).
+Preserve evidence/cache; no automatic retry. Review host-final and export-final cleanup alongside other evidence.

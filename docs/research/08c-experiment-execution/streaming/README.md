@@ -1,12 +1,11 @@
 # Activity 8C.1 — Streaming and classification
 
-**Accepted workload and budget. First preparation failed on a harness compiler diagnostic; remediated source reviewed for renewed qualification request. Execution HOLD; qualification and science NOT RUN.**
+**Repository-only timing simplification reviewed; execution HOLD pending fresh central reservation and reviewed preflight. Corrected compilation, qualification and science NOT RUN.**
 
-[Owner acceptance](budget-acceptance.md) of e69c8e8f83779ade58f7f0d59a816c305fa53de2. 153 cells, 2,028 science trials, 7,632 reserved attempts and 216.93 GiB reserved science traffic. Accepted ceilings 260 GiB/9,000 attempts/630 min wall, 550 min science; existing resource and evidence limits unchanged.
+[Owner acceptance](budget-acceptance.md) of e69c8e8f83779ade58f7f0d59a816c305fa53de2; 153 cells, 2,028 science trials, 7,632 reserved attempts, 216.93 GiB reserved science traffic. Package limits 260 GiB and 9,000 attempts; all other non-time safeguards unchanged. [Owner-approved timing amendment](https://github.com/infoconex/yarp-research/blob/9b934fc91600245da66bd611e46c239d0fdd469b/docs/coordination/8c-operational-timing-amendment.md) makes operational durations planning estimates, not ceilings; scientific timing criteria unchanged.
 
-- [Budget proposal](budget-proposal.md), [cells](data/workload-cells.csv), [schedule](data/scientific-schedule.csv), [budget](data/budget-summary.csv).
-- [Qualification plan](qualification-plan.md), [allowance](data/qualification-controls.csv).
-- [Candidate harness](harness/README.md), [previous source review](harness/static-review-04.md), [current remediation review](remediation-review.md).
-- [Failed preparation](execution/20261204t202655z/review.md), [compiler log](execution/20261204t202655z/cold-S-host-build.log), [implementation status](implementation-status.md), [gate status](qualification-status.md), [renewed reservation request](reservation-request.md).
+- [Current implementation review](operational-timing-review.md), [implementation status](implementation-status.md), [gate status](qualification-status.md), [renewed reservation request](reservation-request.md).
+- [Budget proposal](budget-proposal.md), [cells](data/workload-cells.csv), [schedule](data/scientific-schedule.csv), [budget](data/budget-summary.csv), [qualification plan](qualification-plan.md).
+- [Candidate harness](harness/README.md), [compiler correction review](remediation-review.md), [failed preparation](execution/20261204t202655z/review.md), [compiler log](execution/20261204t202655z/cold-S-host-build.log).
 
-Reviewed remediated implementation `4ea65cb0b6f7d4b433b33e956546d9447c39b5ec`. Both old grant IDs suspended centrally and retired in code. Replacement 8C1-QUAL-20261204-03 verified active, but [cumulative deadline enforcement HOLD](cumulative-budget-hold.md) requires central disposition before local preflight; no automatic retry. Prior source/subsystem reviews and reservation receipt are historical. Successful compilation and qualification not verified; separate science authorization required. Activity open.
+Reviewed timing implementation 9f4bb816b64fa75e78f8a7832c0f8c2e30fbdd0b. Earlier cumulative-budget hold is historical and superseded. All three prior tokens retired; no active reservation. Prior elapsed 278.9211778 s including cleanup is retained as evidence, not a time entitlement debit. No automatic retry or science. Activity open.

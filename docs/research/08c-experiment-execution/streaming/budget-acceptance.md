@@ -1,5 +1,7 @@
 # Owner acceptance — 8C.1 workload and budget amendment
 
+**Timing overlay:** the [owner-approved operational timing amendment](https://github.com/infoconex/yarp-research/blob/9b934fc91600245da66bd611e46c239d0fdd469b/docs/coordination/8c-operational-timing-amendment.md) supersedes the operational elapsed-time ceilings in this historical acceptance. All scientific criteria and non-time caps remain controlling; recorded prior elapsed time is evidence, not a debit.
+
 **ACCEPTED 2026-12-03 Pacific. Implementation and qualification authorized; scientific execution NOT authorized.**
 
 Owner decision in the Activity 8C.1 conversation:
