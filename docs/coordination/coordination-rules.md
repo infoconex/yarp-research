@@ -32,6 +32,12 @@ Preserve original scientific evidence when needed for reproducibility, independe
 
 Existing ownership and concurrent-write safeguards remain mandatory. An activity may not modify another activity's owned files or central records under this policy; route cross-activity corrections to the responsible owner/coordinator. Coordination may maintain shared records within its authority. Routine maintenance of research scripts within approved scope is not authorization for new product implementation, executing scripts or experiments beyond existing approval, changing experimental criteria/budgets, local resource use, hardware/infrastructure changes, new repositories, upstream communication or submission, production architecture/adoption or formal acceptance. Respect the current reservation and all other existing gates. Apply the evidence and public vendor-neutral security standards below.
 
+## Operational timing safeguards
+
+**Owner-approved [operational timing amendment](8c-operational-timing-amendment.md) (2026-12-04):** operational phase/group/package durations are planning estimates only; cumulative time enforcement removed. Scientific timing criteria, non-time resource limits, safety controls and separate authorization gates remain. All prior 8C.1 tokens retired; repository-only harness simplification and readiness review authorized.
+
+Use proportionate command/hang detection, actual duration reporting, safe scoped cleanup and valid scientific timing controls. Do not treat elapsed planning estimates as hard limits or require cumulative accounting. Historical accepted scientific evidence is unchanged.
+
 ## Git procedure
 1. Verify current main HEAD and tree, permissions and accepted predecessor records.
 2. Before every write retrieve fresh HEAD/tree; compare owned paths for unexpected changes and pin consumed revisions.

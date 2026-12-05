@@ -1,16 +1,20 @@
 # Central experimental resource reservations
 
-**Current status: SUSPENDED — 8C.1 cumulative budget enforcement hold; no active reservation.**
+**Current status: SUSPENDED — 8C.1 harness readiness review; no active reservation.**
+
+**Owner-approved [operational timing amendment](8c-operational-timing-amendment.md) (2026-12-04):** operational phase/group/package durations are planning estimates only; cumulative time enforcement removed. Scientific timing criteria, non-time resource limits, safety controls and separate authorization gates remain. All prior 8C.1 tokens retired; repository-only harness simplification and readiness review authorized.
+
+The old cumulative time ledger is historical, not a remaining allowance. No new grant; former cumulative enforcement blocker is superseded. All reservation history below is historical and grants no current authority. Current repository-only scope and retained safeguards are in the amendment.
 
 Authoritative central scheduling record for the existing owner workstation. Central coordination alone grants, suspends and releases reservations via non-force expected-HEAD commits. This token is administrative, not a distributed lock or live resource proof. Verify current main and active status before each local session. No competing experimental package on this engine.
 
 | Reservation identifier | Activity | Resource | Status | Allowed scope |
 |---|---|---|---|---|
-| 8C1-QUAL-20261204-03 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; cumulative budget enforcement hold, retired |
+| 8C1-QUAL-20261204-03 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; historical timing hold superseded, retired |
 | 8C1-QUAL-20261204-02 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; failed preparation, retired |
 | 8C1-QUAL-20261203-01 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; historical grant, never reuse |
 
-## Suspension — 8C1-QUAL-20261204-03
+## Historical suspension — 8C1-QUAL-20261204-03
 
 Owner instruction 2026-12-04 Pacific: suspend current reservation and authorize repository-only cumulative budget enforcement implementation and review. Verified [assessment 7803fb4407309d7eb01ca6e52b24122ee5fab307](../research/08c-experiment-execution/streaming/cumulative-budget-hold.md) on main, previous grant ed20bc08733dfddb19c821828eccf6f14f8af77b, prior reviewed implementation 4ea65cb0b6f7d4b433b33e956546d9447c39b5ec. Independently inspected controller and lifecycle source: Invoke-Qualification.ps1 initializes 2400/900-second phase timer; Host-Lifecycle.ps1 derives Remaining from current clock and passes it as LAB_SECONDS, while NoWatch cleanup/inspection calls bypass current remaining-time checks and final elapsed recorded after cleanup. No demonstrable cumulative cleanup-inclusive enforcement. External CLI termination does not establish engine quiescence. This is a harness readiness blocker, not an experimental failure or resource-capacity conclusion.
 
@@ -114,4 +118,4 @@ Accepted per-role qualification allocation: generator .75 CPU/512 MiB/96 PIDs; p
 
 ## Prior resource dispositions
 
-8A.1 and 8A.2 released as documented. 8C.2/8C.3 no reservation. All three 8C.1 grants suspended; no active reservation. Repository-only cumulative budget enforcement remediation authorized. Retain required evidence and acceptance references.
+8A.1 and 8A.2 released as documented. 8C.2/8C.3 no reservation. All three 8C.1 grants suspended; no active reservation. Repository-only timing simplification and readiness review authorized under the current amendment. Retain required evidence and acceptance references.
