@@ -27,6 +27,7 @@ def run():
     root=base/"raw";root.mkdir()
     copied=0
     expected=set()
+    print('QUALIFICATION_EXPORT_START',flush=True)
     def copy(source,name):
         nonlocal copied
         p.require(safe_name(name) and source.is_file() and not source.is_symlink(),"invalid evidence source")
@@ -38,6 +39,7 @@ def run():
         p.require(not dest.exists(),"duplicate evidence")
         shutil.copyfile(source,dest)
         expected.add(name)
+        if len(expected)%25==0:print('QUALIFICATION_EXPORT_PROGRESS',len(expected),flush=True)
     def optional(source,name):
         if source.exists():copy(source,name)
     host=p.read(Path("/host/host-final.json"))
@@ -133,6 +135,7 @@ def run():
         "completed_trials":sum(x["status"]=="PASS" for x in cases),
         "note":"No automatic scientific approval or readiness inference from archive integrity."})
     expected.add("manifest.json")
+    print('QUALIFICATION_EXPORT_SEAL',flush=True)
     result=seal(root,base/(run+".zip"),expected)
     p.write_once(base/"archive.json",result)
     print("EVIDENCE_SEALED "+result["zip_sha256"],flush=True)

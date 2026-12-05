@@ -143,10 +143,10 @@ def build_lane(root, lane, archives, budget, prior=None):
     budget.check()
     return identity
 
-def prepare_candidate(run_id, deadline, *, reviewed_prior=None, allow_download=False):
+def prepare_candidate(run_id, *, reviewed_prior=None, allow_download=False):
     """Source-only integration; no token check/marker or executable service yet."""
     inp.require(re.fullmatch(r"[A-Za-z0-9_-]{1,64}",run_id) is not None,"invalid run identifier")
-    budget=inp.PrepareBudget(deadline)
+    budget=inp.PrepareBudget()
     budget.check()
     runs=inp.STATE/"runs";runs.mkdir(exist_ok=True)
     root=runs/run_id;root.mkdir(exist_ok=False)
@@ -159,8 +159,10 @@ def prepare_candidate(run_id, deadline, *, reviewed_prior=None, allow_download=F
             spec,archive_dir,budget,root/"archives.log",allow_download=allow_download)
     records={}
     for lane in ("S","M"):
+        print('PREPARATION_LANE_START',run_id,lane,flush=True)
         records[lane]=build_lane(root,lane,archives,budget,
                                  None if reviewed_prior is None else reviewed_prior[lane])
+    print('PREPARATION_LANES_COMPLETE',run_id,flush=True)
     inp.write_json(root/"candidate-build.json",{"status":"BUILD_ONLY_NOT_QUALIFIED",
                     "run":run_id,"input_sha256":inp.digest(inp.LOCK),"lanes":records})
     return records

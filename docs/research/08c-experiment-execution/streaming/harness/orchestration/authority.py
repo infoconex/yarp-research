@@ -11,7 +11,7 @@ import os
 from pathlib import Path
 import re
 
-RETIRED_TOKENS=frozenset({"8C1-QUAL-20261203-01","8C1-QUAL-20261204-02"})
+RETIRED_TOKENS=frozenset({"8C1-QUAL-20261203-01","8C1-QUAL-20261204-02","8C1-QUAL-20261204-03"})
 RECORD="docs/coordination/resource-reservations.md"
 
 def require(value, why):

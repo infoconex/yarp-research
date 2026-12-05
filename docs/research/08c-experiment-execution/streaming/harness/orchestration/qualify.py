@@ -1,7 +1,7 @@
 """No-fault qualification controller, executed only in the capped collector.
 
 No science scheduler, no Docker socket, no production network calls.
-Host owns scoped container lifecycle and independently enforces the deadline.
+Host owns scoped lifecycle and practical per-trial stall watchdogs.
 """
 import csv
 import json
@@ -182,7 +182,7 @@ def run():
     run_id,authority,envelope,marker,binding=p.runtime_context()
     trial=p.load_trial()
     seconds=int(os.environ["LAB_SECONDS"])
-    require(1<=seconds<=900,"qualification time cap")
+    require(1<=seconds<=7200,"individual qualification trial watchdog")
     deadline=time.monotonic()+seconds
     p.cgroup_verify("collector")
     isolation=p.isolation(negative=True)

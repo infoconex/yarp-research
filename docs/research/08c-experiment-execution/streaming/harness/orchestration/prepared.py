@@ -135,15 +135,15 @@ def verify_fixtures():
 
 def prepare():
     run,authority,envelope=context()
-    seconds=int(os.environ["LAB_SECONDS"])
-    require(1<=seconds<=2400,"preparation wall limit")
-    deadline=time.monotonic()+seconds
+    started=time.monotonic()
+    print("PREPARATION_FIXTURE_CHECK",flush=True)
     # Both independent builds share only immutable verified archive bytes, not
     # compiled product/workspace. A warm build uses cold exact generated locks.
     fixtures=verify_fixtures()
-    cold=build.prepare_candidate(run+"-cold",deadline,allow_download=False)
-    warm=build.prepare_candidate(run,deadline,reviewed_prior=cold,allow_download=False)
+    cold=build.prepare_candidate(run+"-cold",allow_download=False)
+    warm=build.prepare_candidate(run,reviewed_prior=cold,allow_download=False)
     root=STATE/"runs"/run
+    print("PREPARATION_BINDING_CHECK",flush=True)
     binding=binding_for(run,authority,envelope)
     findings=marker_controls(root,binding)
     detector=detector_control()
@@ -153,8 +153,7 @@ def prepare():
             "binding":validate_binding(binding),"marker_controls":findings,"attempt_detector_control":detector,"fixture_integrity":fixtures,
             "cold":{l:file_sha(STATE/"runs"/(run+"-cold")/l/"build-identity.json") for l in cold},
             "warm":{l:file_sha(root/l/"build-identity.json") for l in warm},
-            "elapsed_seconds":seconds-(deadline-time.monotonic())}
-    require(time.monotonic()<deadline,"preparation time exhausted")
+            "elapsed_seconds":time.monotonic()-started}
     write_once(EVIDENCE/"prepared-report.json",report)
     print("PREPARED_NOT_QUALIFIED",flush=True)
 

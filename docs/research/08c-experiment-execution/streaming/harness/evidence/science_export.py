@@ -103,6 +103,7 @@ def journal_rows(t):
     return rows
 
 def run():
+    print('SCIENCE_EXPORT_START',flush=True)
     run,auth,envelope,approval=sa.context()
     host=Path("/host")
     final=p.read(host/"host-final.json")
@@ -124,7 +125,8 @@ def run():
     windows={};statuses={};errors={}
     # Only small scalar summaries are retained across trials; raw event arrays
     # and full per-request reports are read one trial at a time.
-    for t in trials:
+    for index,t in enumerate(trials):
+        if index%50==0:print('SCIENCE_EXPORT_RECEIPTS',index,flush=True)
         try:
             r=receipt(t,host,marker)
             if r:
@@ -147,7 +149,8 @@ def run():
         ledger=table("ledger.csv",["trial","role","boot","sequence","phase","correlation","attempt","bytes","detail"])
         metrics=table("metrics.csv",["trial","role","generation","sample_json"])
         events=budget.writer(stack,"events.jsonl")
-        for t in trials:
+        for index,t in enumerate(trials):
+            if index%50==0:print('SCIENCE_EXPORT_PROGRESS',index,flush=True)
             name=t["trial"];r=None;rows=[];reason=errors.get(name,"")
             try:
                 if not reason:

@@ -104,7 +104,8 @@ def seal(root, destination, expected, *, raw_limit=RAW_LIMIT, zip_limit=ZIP_LIMI
     with tmp.open("x+b") as raw:
         with zipfile.ZipFile(BoundedZipOutput(raw,zip_limit),"w",compression=zipfile.ZIP_DEFLATED,
                              compresslevel=6,allowZip64=True) as z:
-            for name in sorted(set(entries)|{"SHA256SUMS"}):
+            for index,name in enumerate(sorted(set(entries)|{"SHA256SUMS"})):
+                if index%50==0:print('EVIDENCE_SEAL_PROGRESS',index,flush=True)
                 z.write(root/name,arcname=name)
         raw.flush()
     result=verify_zip(tmp,entries,sums,raw_limit,zip_limit)

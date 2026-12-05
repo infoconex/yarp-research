@@ -89,6 +89,6 @@ if ($requests -ne 7632 -or $traffic -ne 232926801408 -or $qReq -ne 116 -or $qByt
     scienceRequests=$requests; scienceReservedBytes=$traffic
     qualificationPlannedRequests=$qReq; qualificationPlannedBytes=$qBytes
     qualificationCapRequests=256; qualificationCapBytes=16GB
-    packageCapRequests=9000; packageCapBytes=260GB; wallCapMinutes=630
+    packageCapRequests=9000; packageCapBytes=260GB; packagePlanningMinutes=630
     scientificExecutionAuthorized=$false
 } | ConvertTo-Json

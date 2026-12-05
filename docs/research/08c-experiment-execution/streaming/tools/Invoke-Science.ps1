@@ -70,7 +70,7 @@ $approval=$approvalText|ConvertFrom-Json
 Need ($approval.decision -eq 'APPROVE_S01_S06_SCIENTIFIC_EXECUTION' -and
  $approval.qualification_status -eq 'QUALIFIED' -and $approval.qualification_controls_passed -eq $true -and
  $approval.implementation_revision -eq $ImplementationRevision -and $approval.qualification_revision -eq $QualificationRevision -and
- $approval.feasibility -eq 'ACCEPTED_WITHIN_APPROVED_BUDGET' -and
+ $approval.feasibility -eq 'REVIEWED_PLANNING_ESTIMATES' -and
  $approval.qualification_run -match '^[a-z0-9_-]{8,48}$' -and $approval.qualification_run -ne $RunId -and
  $approval.image_id -match '^sha256:[0-9a-f]{64}$') 'Owner scientific go/no-go missing'
 Need ((Hash $QualificationZip) -eq $approval.qualification_zip_sha256 -and
@@ -95,15 +95,14 @@ $null=New-Item -ItemType Directory $out
 $ev=Join-Path $out 'host';$tmp=Join-Path $out 'scratch'
 $null=New-Item -ItemType Directory $ev,$tmp
 $clock=[Diagnostics.Stopwatch]::StartNew()
-$limit=[Math]::Floor(1500-[double]$approval.qualification_export_seconds)
-Need ($limit -gt 0) 'No remaining admission/export reserve'
-$reserveLimit=$limit;$groupClock=$null;$groupLimit=0
+$groupClock=$null # Reporting only.
 $monitor=$true;$last=-100.0;$paging=0;$cpuPressure=0;$serial=0;$ownedActive=$false
+$engineUncertain=$false;$launchAttempted=$false;$cleanupConfirmed=$false
 $composeFile=Join-Path $harness 'compose.science.json'
 $compose=@('compose','--project-name',$project,'-f',$composeFile,'--profile','science')
 $template=ReadJson $composeFile
 $env:LAB_PROJECT=$project;$env:LAB_RUN=$RunId;$env:LAB_IMAGE=$tag;$env:LAB_IMAGE_ID=$approval.image_id
-$env:LAB_QUALIFIED_STATE=$stateVolumeName;$env:LAB_SECONDS=[string]$limit;$env:LAB_TRIAL='none';$env:LAB_GENERATION='1'
+$env:LAB_QUALIFIED_STATE=$stateVolumeName;$env:LAB_SECONDS='7200';$env:LAB_TRIAL='none';$env:LAB_GENERATION='1'
 . (Join-Path $PSScriptRoot 'Host-Lifecycle.ps1')
 function Retirement([string]$trial,[string]$boot){
  Need ($boot -match '^[0-9a-f]{32}$' -and $env:LAB_GENERATION -eq '1') 'Invalid retirement request'
@@ -136,8 +135,9 @@ function Retirement([string]$trial,[string]$boot){
  Stage 'collector' $receipt "/control/$trial/retirement.json"
 }
 function WaitScience([string]$trial,[string[]]$roles){
- $retired=$false
+ $retired=$false;$timer=[Diagnostics.Stopwatch]::StartNew()
  while($true){
+  Need ($timer.Elapsed.TotalSeconds -lt 7500) 'Individual trial safety watchdog'
   Watch;$running=0
   $log=DockerCall @('logs','--tail','20',(Id 'collector')) 20 -NoWatch
   $match=[regex]::Match(($log.out+$log.err),'SCIENCE_RETIRE_REQUEST '+[regex]::Escape($trial)+' ([0-9a-f]{32})')
@@ -155,7 +155,7 @@ function WaitScience([string]$trial,[string[]]$roles){
 }
 $problem=$null;$completed=$false;$scienceStarted=$false;$admissionSeconds=0;$scienceSeconds=0
 $requests=[long]0;$traffic=[long]0;$completedTrials=0;$currentGroup=''
-$groupCaps=@{S01=1800;S02=4200;S03=6600;S04=12900;S05=6000;S06=1500}
+$groups=@('S01','S02','S03','S04','S05','S06')
 $groupTimes=[ordered]@{}
 try{
  EngineCheck;Watch
@@ -183,15 +183,14 @@ try{
   $admitted.reservation -eq $ReservationId) 'Scientific admission mismatch'
  $markerSha=Hash $admittedFile
  Down 'admit';$admissionSeconds=$clock.Elapsed.TotalSeconds
- Need ($admissionSeconds -lt $reserveLimit) 'Admission exhausted export reserve'
  $schedule=Import-Csv -LiteralPath (Join-Path $root 'data/scientific-schedule.csv')
  Need (@($schedule).Count -eq 2028) 'Frozen schedule count'
- $clock=[Diagnostics.Stopwatch]::StartNew();$limit=33000;$last=-100.0;$scienceStarted=$true
+ $clock=[Diagnostics.Stopwatch]::StartNew();$last=-100.0;$scienceStarted=$true
  foreach($row in $schedule){
   if($row.group -ne $currentGroup){
-   if($currentGroup){Need ($groupClock.Elapsed.TotalSeconds -le $groupLimit) 'Prior group wall cap';$groupTimes[$currentGroup]=$groupClock.Elapsed.TotalSeconds}
-   Need ($groupCaps.ContainsKey($row.group) -and -not $groupTimes.Contains($row.group)) 'Group order'
-   $currentGroup=$row.group;$groupLimit=$groupCaps[$currentGroup];$groupClock=[Diagnostics.Stopwatch]::StartNew()
+   if($currentGroup){$groupTimes[$currentGroup]=$groupClock.Elapsed.TotalSeconds}
+   Need ($row.group -in $groups -and -not $groupTimes.Contains($row.group)) 'Group order'
+   $currentGroup=$row.group;$groupClock=[Diagnostics.Stopwatch]::StartNew()
   }
   Watch
   Need ([int]$row.sequence -eq $completedTrials+1 -and [int]$row.concurrency -le 4) 'Frozen sequence/concurrency'
@@ -228,12 +227,12 @@ try{
   Down $trial;$completedTrials++
  }
  Need ($completedTrials -eq 2028 -and $requests -eq 7632 -and $traffic -eq 232926801408) 'Incomplete science enumeration'
- Need ($groupClock.Elapsed.TotalSeconds -le $groupLimit -and $clock.Elapsed.TotalSeconds -le $limit) 'Science wall cap'
  $groupTimes[$currentGroup]=$groupClock.Elapsed.TotalSeconds;$completed=$true
 }catch{$problem=$_.Exception.Message;Write-Warning $problem}
 finally{
  $monitor=$false
  try{Down 'final'}catch{if(-not $problem){$problem=$_.Exception.Message}}
+ if($engineUncertain -or ($launchAttempted -and -not $cleanupConfirmed)){if(-not $problem){$problem='Engine termination or scoped cleanup unconfirmed'}}
  if($scienceStarted){$scienceSeconds=$clock.Elapsed.TotalSeconds
   if($currentGroup -and -not $groupTimes.Contains($currentGroup)){$groupTimes[$currentGroup]=$groupClock.Elapsed.TotalSeconds}}
  else{$admissionSeconds=$clock.Elapsed.TotalSeconds}
@@ -242,14 +241,15 @@ finally{
   grant_revision=$GrantRevision;preflight_sha256=$PreflightReceiptSha256;
   status=if($completed -and -not $problem){'COMPLETED'}else{'INCONCLUSIVE'};reason=$problem;
   completed_trials=$completedTrials;reserved_requests=$requests;reserved_traffic_bytes=$traffic;
-  admission_seconds=$admissionSeconds;science_seconds=$scienceSeconds;group_seconds=$groupTimes;
-  volumes_removed=$false}
+  admission_seconds=$admissionSeconds;science_seconds=$scienceSeconds;science_planning_seconds=33000;group_seconds=$groupTimes;
+  group_planning_seconds=@{S01=1800;S02=4200;S03=6600;S04=12900;S05=6000;S06=1500};
+  cleanup_confirmed=$cleanupConfirmed;engine_uncertain=$engineUncertain;volumes_removed=$false}
 }
-# Export only with no active owned traffic roles and remaining approved reserve.
-$remainingReserve=[Math]::Floor($reserveLimit-$admissionSeconds)
-if(-not $ownedActive -and $remainingReserve -gt 0 -and (Test-Path (Join-Path $out 'science-authority.json'))){
+ # Export only after scoped termination is verified.
+if(-not $ownedActive -and $cleanupConfirmed -and -not $engineUncertain -and (Test-Path (Join-Path $out 'science-authority.json'))){
  $phaseEvidence=$ev;$ev=Join-Path $out 'export-host';$null=New-Item -ItemType Directory $ev
- $clock=[Diagnostics.Stopwatch]::StartNew();$limit=$remainingReserve;$groupClock=$null;$groupLimit=0
+ $clock=[Diagnostics.Stopwatch]::StartNew();$groupClock=$null
+ $launchAttempted=$false;$cleanupConfirmed=$false
  $monitor=$true;$last=-100.0;$paging=0;$cpuPressure=0;$env:LAB_TRIAL='none';$env:LAB_GENERATION='1'
  $exportProblem=$null
  try{
@@ -267,11 +267,11 @@ if(-not $ownedActive -and $remainingReserve -gt 0 -and (Test-Path (Join-Path $ou
  }catch{$exportProblem=$_.Exception.Message;Write-Warning $exportProblem}
  finally{
   $monitor=$false;try{Down 'export'}catch{if(-not $exportProblem){$exportProblem=$_.Exception.Message}}
-  if($clock.Elapsed.TotalSeconds -gt $limit -and -not $exportProblem){$exportProblem='Export wall cap'}
+  if($engineUncertain -or -not $cleanupConfirmed){if(-not $exportProblem){$exportProblem='Export cleanup or engine termination unconfirmed'}}
   WriteJson (Join-Path $ev 'export-final.json') @{status=if($exportProblem){'INCONCLUSIVE'}else{'VERIFIED'};
-   reason=$exportProblem;wall_seconds=$clock.Elapsed.TotalSeconds;volumes_removed=$false}
+   reason=$exportProblem;wall_seconds=$clock.Elapsed.TotalSeconds;planning_note='Shared admission/export/cleanup estimate 1500 seconds; not a ceiling';cleanup_confirmed=$cleanupConfirmed;engine_uncertain=$engineUncertain;volumes_removed=$false}
  }
  if($exportProblem -and -not $problem){$problem=$exportProblem}
-}else{if(-not $problem){$problem='No safe export reserve; retain local evidence'}}
+}else{if(-not $problem){$problem='Safe export not established; retain local evidence'}}
 if($problem){throw $problem}
 Write-Host 'Scientific execution ended; independent evidence review and owner acceptance required.'

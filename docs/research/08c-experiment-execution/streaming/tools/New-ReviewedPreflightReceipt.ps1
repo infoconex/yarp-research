@@ -20,7 +20,7 @@ $now=[DateTimeOffset]::UtcNow
 $observed=[DateTimeOffset]::Parse($i.utc)
 if($i.status -ne 'INVENTORY_ONLY_REVIEW_REQUIRED' -or $i.runningContainers -ne 0 -or
  $observed -gt $now -or ($now-$observed).TotalMinutes -gt 15 -or $i.backingFreeBytes -lt 40GB -or
- $i.reservationId -in @('8C1-QUAL-20261203-01','8C1-QUAL-20261204-02') -or $i.phase -notin @('Prepare','Qualify','Science') -or
+ $i.reservationId -in @('8C1-QUAL-20261203-01','8C1-QUAL-20261204-02','8C1-QUAL-20261204-03') -or $i.phase -notin @('Prepare','Qualify','Science') -or
  $i.grantRevision -notmatch '^[0-9a-f]{40}$' -or @($i.hostPressureSamples).Count -lt 5 -or
  @($i.hostPressureSamples|Where-Object{[long]$_.availableBytes -lt $ReserveFloorBytes}).Count -ne 0){
  throw 'Inventory cannot support this receipt'

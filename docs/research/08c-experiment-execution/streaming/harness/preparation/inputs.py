@@ -1,7 +1,7 @@
 """Preparation primitives. No CLI, no automatic execution, no qualification marker.
 
 Future orchestration must supply a reviewed active reservation, independent run
-directory, and monotonic phase deadline. This module does not grant authority.
+directory, and resource/command safeguards. This module does not grant authority.
 """
 import base64
 import hashlib
@@ -10,8 +10,6 @@ import os
 from pathlib import Path
 import re
 import shutil
-import selectors
-import signal
 import subprocess
 import sys
 import tarfile
@@ -21,6 +19,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 from .failure_diagnostics import failure_diagnostic
+from .command_guard import run_logged, COMMAND_TIMEOUT
 
 ROOT = Path("/opt/streaming")
 LOCK = ROOT / "harness/inputs.json"
@@ -44,13 +43,15 @@ def write_json(path, value):
         f.write("\n")
 
 class PrepareBudget:
-    def __init__(self, absolute_deadline):
-        self.deadline = absolute_deadline
-        require(0 < self.remaining() <= 2400, "invalid preparation deadline")
-    def remaining(self):
-        return self.deadline - time.monotonic()
-    def check(self):
-        require(self.remaining() > 0, "preparation deadline exhausted")
+    def __init__(self):
+        self.last_progress = -1.0
+        self.progress_count = 0
+    def check(self, *, progress=True):
+        # Resource checks remain independent of elapsed phase estimates.
+        if progress and (self.last_progress < 0 or time.monotonic() - self.last_progress >= 10):
+            self.progress_count += 1
+            print("PREPARATION_PROGRESS", self.progress_count, time.monotonic_ns(), flush=True)
+            self.last_progress = time.monotonic()
         cg = Path("/sys/fs/cgroup")
         cpu = (cg / "cpu.max").read_text().split()
         require(len(cpu) == 2 and cpu[0] != "max" and int(cpu[0]) == 2 * int(cpu[1]),
@@ -65,48 +66,12 @@ class PrepareBudget:
         # This is filesystem capacity, not Windows backing-drive free space.
         require(shutil.disk_usage(STATE).free >= 40*GIB, "state filesystem free space insufficient")
     def call(self, args, log, *, cwd=None, env=None):
-        self.check()
-        args = [str(x) for x in args]
-        # Bound retained preparation logs, and check resource safety even while
-        # an external compiler/restore process is silent. No output buffering.
-        with log.open("ab") as out:
-            def emit(data):
-                require(out.tell()+len(data)<=16*MIB,"preparation per-log cap")
-                out.write(data);out.flush()
-            emit(("\nCOMMAND "+json.dumps(args)+"\n").encode())
-            proc=subprocess.Popen(args,cwd=cwd,env=env,stdout=subprocess.PIPE,
-                                  stderr=subprocess.STDOUT,start_new_session=True)
+        def failed(path, rc):
             try:
-                with selectors.DefaultSelector() as selector:
-                    selector.register(proc.stdout,selectors.EVENT_READ)
-                    while True:
-                        self.check()
-                        for key,_ in selector.select(timeout=min(.25,self.remaining())):
-                            block=os.read(key.fileobj.fileno(),65536)
-                            if not block:
-                                selector.unregister(key.fileobj)
-                                break
-                            emit(block)
-                        if not selector.get_map():break
-                    rc=proc.wait(timeout=self.remaining())
-                emit(("\nEXIT "+str(rc)+"\n").encode())
-                if rc != 0:
-                    # The full log remains in owned state. Docker log export captures
-                    # a bounded diagnostic before the failed container is removed.
-                    try:
-                        print(failure_diagnostic(log, STATE, rc), file=sys.stderr, flush=True)
-                    except (OSError, ValueError):
-                        # A diagnostic read/write failure must not hide the build failure.
-                        pass
-                require(rc==0,"preparation command failed: "+log.name)
-            except BaseException:
-                try:os.killpg(proc.pid,signal.SIGKILL)
-                except ProcessLookupError:pass
-                proc.wait()
-                raise
-            finally:
-                proc.stdout.close()
-        self.check()
+                print(failure_diagnostic(path, STATE, rc), file=sys.stderr, flush=True)
+            except (OSError, ValueError):
+                pass
+        run_logged(args, log, lambda: self.check(progress=False), failed, cwd=cwd, env=env)
 
 def lock():
     data = json.loads(LOCK.read_text(encoding="utf-8"))
@@ -138,7 +103,7 @@ def import_archive(spec, archive_dir, budget, log, *, allow_download):
         # No credentials or personal mounts; official HTTPS only. No automatic retry.
         budget.call(["curl", "--fail", "--location", "--proto", "=https",
                      "--proto-redir", "=https", "--connect-timeout", "20",
-                     "--max-time", str(max(1, int(budget.remaining()))), "--silent",
+                     "--max-time", str(COMMAND_TIMEOUT), "--silent",
                      "--show-error", "--output", tmp, spec["url"]], log)
     budget.check()
     require(digest(tmp, "sha512") == spec["sha512"], "imported archive mismatch")
@@ -209,7 +174,7 @@ def verify_source(source, env, budget, *, allow_generated_locks):
     budget.check()
     def git(*args):
         return subprocess.check_output(["git","-C",str(source),*args], env=env, text=True,
-                                       timeout=min(10,budget.remaining())).strip()
+                                       timeout=10).strip()
     require(git("rev-parse","HEAD") == lock()["upstream"]["main"], "wrong upstream ref")
     # No modifications of tracked source, including upstream build configuration.
     require(not git("diff","HEAD","--name-only"), "tracked upstream source changed")

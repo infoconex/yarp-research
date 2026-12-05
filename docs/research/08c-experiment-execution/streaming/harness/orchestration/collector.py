@@ -74,7 +74,7 @@ class JournalReader:
 class Collector:
     def __init__(self,run,trial,control,role_dirs,deadline):
         self.run=label(run);self.trial=trial;self.control=control
-        require(0<deadline-time.monotonic()<=37800,"invalid outer deadline")
+        require(0<deadline-time.monotonic()<=7200,"invalid individual trial watchdog")
         self.deadline=deadline
         expected=set(trial["roles"])-{"collector"}
         require(set(role_dirs)==expected,"unexpected role set")
@@ -85,7 +85,7 @@ class Collector:
         require(len(self.attempts)==sum(len(b) for b in trial["batches"]),"duplicate correlation")
         self.phase_started=time.monotonic()
     def check(self):
-        require(time.monotonic()<self.deadline,"controller deadline exceeded")
+        require(time.monotonic()<self.deadline,"individual trial watchdog expired")
         # Role journal/metric bytes are only part of total evidence. Host must
         # account for prepare logs, inspect, Docker logs and aggregate exports.
         total=0

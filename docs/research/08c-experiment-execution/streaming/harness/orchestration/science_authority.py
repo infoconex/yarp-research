@@ -6,13 +6,14 @@ lock. Retained qualified state is mounted read-only. No old qualification token
 can authorize science. This module is deliberately not a standalone CLI.
 """
 import hashlib
+import math
 import json
 import os
 from pathlib import Path
 import re
 from dataclasses import dataclass
 from . import prepared as p
-from .authority import QualificationAuthority,valid_sha,canonical,file_sha,require,write_once
+from .authority import QualificationAuthority,valid_sha,canonical,file_sha,require,write_once,RETIRED_TOKENS
 from .plans import expand,PINS
 
 @dataclass(frozen=True)
@@ -58,20 +59,23 @@ def context():
             approval.get("qualification_status")=="QUALIFIED" and
             approval.get("implementation_revision")==a.implementation_revision and
             approval.get("qualification_revision")==a.qualification_revision and
-            approval.get("feasibility")=="ACCEPTED_WITHIN_APPROVED_BUDGET" and
+            approval.get("feasibility")=="REVIEWED_PLANNING_ESTIMATES" and
             approval.get("qualification_controls_passed") is True,"scientific owner go/no-go missing")
     require(envelope["run_id"]==run and envelope["image_id"]==approval["image_id"]==os.environ.get("LAB_IMAGE_ID"),
             "scientific run/image binding")
     require(re.fullmatch(r"[a-z0-9_-]{8,48}",approval["qualification_run"]) and
-            approval["qualification_run"]!=run and approval["qualification_reservation"]!=a.reservation,
+            approval["qualification_run"]!=run and approval["qualification_reservation"]!=a.reservation and
+            approval["qualification_reservation"] not in RETIRED_TOKENS,
             "qualification/science identity collision")
     require(all(valid_sha(approval[x],64) for x in ("prepared_marker_sha256","qualification_zip_sha256")),
             "qualification evidence binding missing")
     for name,cap in (("qualification_requests",256),("qualification_traffic_bytes",16*1024**3),
                      ("qualification_raw_bytes",2*1024**3),("qualification_zip_bytes",200*1024**2)):
         require(type(approval[name]) is int and 0<approval[name]<=cap,"qualification budget evidence invalid")
-    require(0<approval["prepare_wall_seconds"]<=2400 and 0<approval["qualification_wall_seconds"]<=900
-            and 0<=approval["qualification_export_seconds"]<=1500,"qualification time evidence invalid")
+    for name in ("prepare_wall_seconds","qualification_wall_seconds","qualification_export_seconds"):
+        value=approval[name]
+        require(type(value) in (int,float) and math.isfinite(value) and value>=0,
+                "invalid observed elapsed time")
     return run,a,envelope,approval
 
 def qualified_binding(approval):

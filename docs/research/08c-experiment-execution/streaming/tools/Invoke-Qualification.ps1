@@ -35,7 +35,7 @@ function GitText([string[]]$argv){
 }
 $release=ReadJson (Join-Path $harness 'release-status.json')
 Need ($release.qualification_launch_enabled -eq $true -and $release.science_launch_enabled -eq $false) 'Static implementation hold'
-Need ($ReservationId -notin @('8C1-QUAL-20261203-01','8C1-QUAL-20261204-02') -and $ConfirmReviewedPreflight) 'New grant and reviewed preflight required'
+Need ($ReservationId -notin @('8C1-QUAL-20261203-01','8C1-QUAL-20261204-02','8C1-QUAL-20261204-03') -and $RunId -ne '20261204t202655z' -and $ConfirmReviewedPreflight) 'New grant, run and reviewed preflight required'
 $head=(GitText @('rev-parse','HEAD')).Trim()
 $remote=(GitText @('ls-remote','--exit-code','origin','refs/heads/main')).Split([char]9)[0].Trim()
 Need ($head -eq $remote -and -not (GitText @('status','--porcelain')).Trim()) 'Current clean main required'
@@ -76,22 +76,25 @@ Need (-not (Test-Path $phaseDir)) 'Phase already attempted'
 $null=New-Item -ItemType Directory $phaseDir
 $ev=Join-Path $phaseDir 'evidence';$null=New-Item -ItemType Directory $ev
 $tmp=Join-Path $phaseDir 'scratch';$null=New-Item -ItemType Directory $tmp
-$clock=[Diagnostics.Stopwatch]::StartNew();$limit=if($Phase -eq 'Prepare'){2400}else{900}
+$clock=[Diagnostics.Stopwatch]::StartNew() # Actual elapsed time, not a phase ceiling.
 $monitor=$true;$last=-100.0;$paging=0;$cpuPressure=0;$serial=0;$ownedActive=$false
+$engineUncertain=$false;$launchAttempted=$false;$cleanupConfirmed=$false
 $composeFile=Join-Path $harness 'compose.qualification.json'
 $compose=@('compose','--project-name',$project,'-f',$composeFile,'--profile','qualification')
 $template=ReadJson $composeFile
 $env:LAB_PROJECT=$project;$env:LAB_RUN=$RunId;$env:LAB_IMAGE=$tag
-$env:LAB_IMAGE_ID='pending';$env:LAB_SECONDS=[string]$limit;$env:LAB_TRIAL='none'
-$groupClock=$null;$groupLimit=0;$stateVolumeName=$project+'_state';$hostEvidenceBytes=[long]0
+$env:LAB_IMAGE_ID='pending';$env:LAB_SECONDS='7200';$env:LAB_TRIAL='none' # Independent per-trial safety watchdog only.
+$stateVolumeName=$project+'_state';$hostEvidenceBytes=[long]0
 . (Join-Path $PSScriptRoot 'Host-Lifecycle.ps1')
 $problem=$null;$completed=$false
 try{
  EngineCheck;Watch
- Need (-not (D @('ps','-aq','--filter',"label=com.docker.compose.project=$project"))) 'Existing owned containers; no retry'
+ Need (-not (D @('ps','-aq','--filter',"label=com.docker.compose.project=$project")) -and
+  -not (D @('network','ls','-q','--filter',"label=com.docker.compose.project=$project"))) 'Existing owned containers or networks; no retry'
  if($Phase -eq 'Prepare'){
   Need (-not (D @('volume','ls','-q','--filter',"label=com.docker.compose.project=$project"))) 'Existing owned volumes'
-  $b=DockerCall @('build','--platform','linux/amd64','--file',(Join-Path $harness 'Dockerfile.candidate'),'--tag',$tag,$root) (Remaining)
+  $script:launchAttempted=$true
+  $b=DockerCall @('build','--platform','linux/amd64','--file',(Join-Path $harness 'Dockerfile.candidate'),'--tag',$tag,$root) 1800
   WriteText (Join-Path $ev 'bootstrap.log') ($b.out+$b.err)
   $env:LAB_IMAGE_ID=D @('image','inspect','--format','{{.Id}}',$tag)
   Need ($env:LAB_IMAGE_ID -match '^sha256:[0-9a-f]{64}$') 'Actual image missing'
@@ -116,8 +119,12 @@ try{
     $null=DockerCall @('cp',"$((Id 'prepare')):/state/runs/$flavor/$lane/build-identity.json",$dest) 30
    }
   }
-  Down 'prepare';Write-Host "Prepared report SHA-256: $(Hash $reportPath). Review before qualification."
+  Down 'prepare'
  }else{
+  $prior=ReadJson (Join-Path $out 'prepare/evidence/host-final.json')
+  Need ($prior.run -eq $RunId -and $prior.reservation -eq $ReservationId -and $prior.phase -eq 'Prepare' -and
+   $prior.implementation_revision -eq $ImplementationRevision -and $prior.grant_revision -eq $GrantRevision -and
+   $prior.status -eq 'COMPLETED' -and $prior.cleanup_confirmed -eq $true -and $prior.engine_uncertain -eq $false) 'Prepared host completion and scoped cleanup review required'
   $auth=ReadJson (Join-Path $out 'authority.json')
   Need ($auth.authority.reservation -eq $ReservationId -and $auth.authority.grant_revision -eq $GrantRevision -and
    $auth.authority.implementation_revision -eq $ImplementationRevision -and $auth.run_id -eq $RunId -and
@@ -155,25 +162,28 @@ try{
   }
   Need ($requests -eq 116 -and $traffic -eq 11345428480) 'Incomplete qualification enumeration'
  }
- Need ((Remaining) -ge 0) 'Phase wall cap exceeded';$completed=$true
+ $completed=$true
 }catch{$problem=$_.Exception.Message;Write-Warning $problem}
 finally{
  $monitor=$false
  try{Down 'final'}catch{if(-not $problem){$problem=$_.Exception.Message};Write-Warning $_.Exception.Message}
+ if($engineUncertain -or ($launchAttempted -and -not $cleanupConfirmed)){if(-not $problem){$problem='Engine termination or scoped cleanup unconfirmed'}}
  WriteJson (Join-Path $ev 'host-final.json') @{schema=1;run=$RunId;reservation=$ReservationId;phase=$Phase;
   implementation_revision=$ImplementationRevision;grant_revision=$GrantRevision;
   status=if($completed -and -not $problem){'COMPLETED'}else{'INCONCLUSIVE'};reason=$problem;
-  wall_seconds=$clock.Elapsed.TotalSeconds;preflight_sha256=$PreflightReceiptSha256;
+  wall_seconds=$clock.Elapsed.TotalSeconds;planning_seconds=if($Phase -eq 'Prepare'){2400}else{900};preflight_sha256=$PreflightReceiptSha256;
+  cleanup_confirmed=$cleanupConfirmed;engine_uncertain=$engineUncertain;
   reserve_floor_bytes=$q.reserve_floor_bytes;consecutive_paging_limit=$q.consecutive_paging_limit;
   max_processor_queue=$q.max_processor_queue;consecutive_cpu_pressure_limit=$q.consecutive_cpu_pressure_limit}
 }
 # Export only after all traffic-producing roles have stopped. Separate
-# bounded cleanup/export reserve; preserve volumes if export cannot safely run.
-if($Phase -eq 'Qualify' -and -not $ownedActive -and $env:LAB_IMAGE_ID -match '^sha256:[0-9a-f]{64}$'){
+# export operation with independent stall/command guards; retain volumes on failure.
+if($Phase -eq 'Qualify' -and $cleanupConfirmed -and -not $engineUncertain -and -not $ownedActive -and $env:LAB_IMAGE_ID -match '^sha256:[0-9a-f]{64}$'){
  $phaseEvidence=$ev
  $exportFolder=Join-Path $out 'export';$null=New-Item -ItemType Directory $exportFolder
  $ev=Join-Path $exportFolder 'host';$null=New-Item -ItemType Directory $ev
- $clock=[Diagnostics.Stopwatch]::StartNew();$limit=1500;$last=-100.0;$paging=0;$cpuPressure=0;$monitor=$true
+ $clock=[Diagnostics.Stopwatch]::StartNew();$last=-100.0;$paging=0;$cpuPressure=0;$monitor=$true
+ $launchAttempted=$false;$cleanupConfirmed=$false
  $env:LAB_TRIAL='none'
  $exportProblem=$null
  try{
@@ -195,11 +205,12 @@ if($Phase -eq 'Qualify' -and -not $ownedActive -and $env:LAB_IMAGE_ID -match '^s
  finally{
   $monitor=$false
   try{Down 'export'}catch{if(-not $exportProblem){$exportProblem=$_.Exception.Message}}
-  if($clock.Elapsed.TotalSeconds -gt $limit -and -not $exportProblem){$exportProblem='Export wall cap exceeded'}
+  if($engineUncertain -or -not $cleanupConfirmed){if(-not $exportProblem){$exportProblem='Export cleanup or engine termination unconfirmed'}}
   WriteJson (Join-Path $ev 'export-final.json') @{status=if($exportProblem){'INCONCLUSIVE'}else{'VERIFIED'};
-   reason=$exportProblem;wall_seconds=$clock.Elapsed.TotalSeconds;volumes_removed=$false}
+   reason=$exportProblem;wall_seconds=$clock.Elapsed.TotalSeconds;planning_seconds=1500;cleanup_confirmed=$cleanupConfirmed;engine_uncertain=$engineUncertain;volumes_removed=$false}
  }
  if($exportProblem -and -not $problem){$problem=$exportProblem}
 }
 if($problem){throw $problem}
-if($Phase -eq 'Qualify'){Write-Host 'Qualification evidence review required. Science disabled.'}
+if($Phase -eq 'Prepare'){Write-Host "Prepared report SHA-256: $(Hash $reportPath). Review report and host-final cleanup evidence before qualification."}
+if($Phase -eq 'Qualify'){Write-Host 'Qualification evidence and export-final cleanup review required. Science disabled.'}

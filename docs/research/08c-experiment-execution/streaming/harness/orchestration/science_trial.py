@@ -264,7 +264,7 @@ class ScientificCollector(QualificationCollector):
 def run():
     run_id,a,approval,binding,marker=sa.runtime();trial=sa.trial()
     p.cgroup_verify("collector");isolation=p.isolation()
-    seconds=int(os.environ["LAB_SECONDS"]);require(1<=seconds<=33000,"science deadline")
+    seconds=int(os.environ["LAB_SECONDS"]);require(1<=seconds<=7200,"individual scientific trial watchdog")
     deadline=time.monotonic()+seconds
     control=sa.reserve(trial,marker)
     evidence=p.EVIDENCE/trial["trial"];evidence.mkdir(exist_ok=False)

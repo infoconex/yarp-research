@@ -1,12 +1,7 @@
-# Shared scoped Docker lifecycle; dot-source only after exact authority and preflight gates.
-function Remaining{
- $seconds=$limit-$clock.Elapsed.TotalSeconds
- if($null -ne $groupClock){$seconds=[Math]::Min($seconds,$groupLimit-$groupClock.Elapsed.TotalSeconds)}
- [Math]::Floor($seconds)
-}
+# Shared scoped Docker lifecycle. Phase clocks measure elapsed time only.
+# Each Docker CLI call has an independent practical timeout; NoWatch avoids recursion.
 function DockerCall([string[]]$argv,[double]$seconds=20,[switch]$NoWatch,[switch]$AllowNonzero){
- if(-not $NoWatch){$seconds=[Math]::Min($seconds,(Remaining))}
- Need ($seconds -gt 0) 'Phase wall cap exhausted'
+ Need ($seconds -gt 0) 'Invalid command timeout'
  $script:serial++
  $prefix=Join-Path $tmp ("cmd-"+$script:serial)
  $stdout=$prefix+'.out';$stderr=$prefix+'.err'
@@ -16,34 +11,46 @@ function DockerCall([string[]]$argv,[double]$seconds=20,[switch]$NoWatch,[switch
  })
  $opts=@{FilePath='docker.exe';ArgumentList=($quoted -join ' ');WorkingDirectory=$root;NoNewWindow=$true;
   RedirectStandardOutput=$stdout;RedirectStandardError=$stderr;PassThru=$true}
- $proc=Start-Process @opts;$timer=[Diagnostics.Stopwatch]::StartNew()
+ $proc=$null;$timer=[Diagnostics.Stopwatch]::StartNew();$succeeded=$false
  try{
+  $proc=Start-Process @opts
   while(-not $proc.WaitForExit(250)){
    Need ($timer.Elapsed.TotalSeconds -lt $seconds) 'Docker operation deadline'
    if(-not $NoWatch){Watch}
    foreach($f in @($stdout,$stderr)){if(Test-Path $f){Need ((Get-Item $f).Length -le 16MB) 'Command output cap'}}
   }
+  Need ($timer.Elapsed.TotalSeconds -le $seconds) 'Docker operation timeout'
   $proc.WaitForExit()
   $result=@{code=$proc.ExitCode;out=[IO.File]::ReadAllText($stdout);err=[IO.File]::ReadAllText($stderr)}
   Need ($result.out.Length -le 16MB -and $result.err.Length -le 16MB) 'Command output cap'
   if($result.code -ne 0 -and -not $AllowNonzero){throw "Docker command failed: $($argv[0])"}
+  $succeeded=($result.code -eq 0)
   return $result
- }catch{if(-not $proc.HasExited){& taskkill.exe /PID $proc.Id /T /F 2>&1|Out-Null};throw}
- finally{
-  if($proc.HasExited -and $proc.ExitCode -eq 0){Remove-Item -LiteralPath $stdout,$stderr -Force -ErrorAction SilentlyContinue}
-  $proc.Dispose()
+ }catch{
+  if($null -eq $proc -or -not $proc.HasExited -or $timer.Elapsed.TotalSeconds -gt $seconds){
+   # CLI termination is not daemon-side cancellation proof, particularly for BuildKit.
+   $script:engineUncertain=$true
+   if($null -ne $proc -and -not $proc.HasExited){
+    try{$proc.Kill();$null=$proc.WaitForExit(5000)}catch{Write-Warning 'CLI termination unconfirmed'}
+   }
+  }
+  throw
+ }finally{
+  if($null -ne $proc){
+   if($succeeded){Remove-Item -LiteralPath $stdout,$stderr -Force -ErrorAction SilentlyContinue}
+   $proc.Dispose()
+  }
  }
 }
 function D([string[]]$argv){(DockerCall $argv 20 -NoWatch).out.Trim()}
 function Lines([string]$s){@($s -split '\r?\n'|Where-Object{$_})}
 function Watch{
  if(-not $script:monitor){return}
- Need ((Remaining) -gt 0) 'Phase deadline'
  if($clock.Elapsed.TotalSeconds-$script:last -lt 1){return};$script:last=$clock.Elapsed.TotalSeconds
  $drive=Get-PSDrive -Name $q.backing_drive -PSProvider FileSystem
- $m=Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory
- $s=Get-CimInstance Win32_PerfFormattedData_PerfOS_System
- $cpu=Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'"
+ $m=Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory -OperationTimeoutSec 10
+ $s=Get-CimInstance Win32_PerfFormattedData_PerfOS_System -OperationTimeoutSec 10
+ $cpu=Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'" -OperationTimeoutSec 10
  $all=@(Lines (D @('ps','-q')));$ours=@(Lines (D @('ps','-q','--filter',"label=com.docker.compose.project=$project")))
  $other=@($all|Where-Object{$_ -notin $ours})
  $sample=@{utc=[DateTimeOffset]::UtcNow.ToString('o');elapsed_seconds=$clock.Elapsed.TotalSeconds;
@@ -114,8 +121,8 @@ function InspectRole([string]$role,[string]$stage,[bool]$running=$false){
   mounts=@($obj.Mounts|ForEach-Object{@{destination=$_.Destination;name=$_.Name;rw=$_.RW;type=$_.Type}})}
 }
 function CreateRoles([string[]]$roles,[string]$stage){
- Need ((Remaining) -gt 0) 'No remaining lifecycle budget'
- $env:LAB_SECONDS=[string](Remaining);$script:ownedActive=$true
+ Need (-not $script:engineUncertain) 'Unconfirmed prior engine operation; no further launch'
+ $script:ownedActive=$true;$script:launchAttempted=$true
  $null=DockerCall ($compose+@('create','--no-build','--no-recreate')+$roles) 60
  foreach($role in $roles){InspectRole $role "$stage-created"}
 }
@@ -124,10 +131,25 @@ function StartRoles([string[]]$roles,[string]$stage){
  foreach($role in $roles){InspectRole $role "$stage-started" $true}
 }
 function WaitRoles([string[]]$roles,[string]$stage){
+ $timer=[Diagnostics.Stopwatch]::StartNew()
+ $progressAt=0.0;$lastPoll=-10.0;$previous=''
+ $longRole=($roles.Count -eq 1 -and $roles[0] -in @('prepare','admit','export'))
  while($true){
   Watch;$running=0
   foreach($role in $roles){$s=State $role;Need (-not $s.OOMKilled) 'OOM observed';if($s.Running){$running++}else{Need ($s.ExitCode -eq 0) "Role failed: $role"}}
-  if($running -eq 0){break};Start-Sleep -Milliseconds 150
+  if($running -eq 0){break}
+  if($longRole){
+   # Watch actual progress messages, not total phase duration. A single
+   # compiler command has its own timeout; progress can continue beyond estimates.
+   if($timer.Elapsed.TotalSeconds-$lastPoll -ge 5){
+    $log=DockerCall @('logs','--tail','10',(Id $roles[0])) 20 -NoWatch
+    $signature=$log.out+$log.err
+    if($signature -cne $previous){$previous=$signature;$progressAt=$timer.Elapsed.TotalSeconds}
+    $lastPoll=$timer.Elapsed.TotalSeconds
+   }
+   Need ($timer.Elapsed.TotalSeconds-$progressAt -lt 1800) 'No role progress for 30 minutes'
+  }else{Need ($timer.Elapsed.TotalSeconds -lt 7500) 'Individual trial safety watchdog'}
+  Start-Sleep -Milliseconds 150
  }
  foreach($role in $roles){
   $s=State $role;$logs=DockerCall @('logs','--tail','2000',(Id $role)) 20 -NoWatch
@@ -136,23 +158,41 @@ function WaitRoles([string[]]$roles,[string]$stage){
  }
 }
 function Down([string]$stage){
- if(-not $script:ownedActive){return}
- $null=DockerCall ($compose+@('stop','-t','5')) 30 -NoWatch -AllowNonzero
- # Preserve failure logs/state before removing owned containers.
- if($stage -eq 'final'){
-  foreach($id in @(Lines (D @('ps','-aq','--filter',"label=com.docker.compose.project=$project")))){
-   $obj=(D @('inspect','--format','{{json .}}',$id))|ConvertFrom-Json
-   $role=$obj.Config.Labels.'com.docker.compose.service'
-   Need ($role -in @('prepare','admit','collector','proxy','sink-a','sink-b','generator','export')) 'Unexpected owned role'
-   $logs=DockerCall @('logs','--tail','2000',$id) 20 -NoWatch -AllowNonzero
-   WriteText (Join-Path $ev "failure-$role.log") ($logs.out+$logs.err)
-   WriteJson (Join-Path $ev "failure-$role.exit.json") @{running=$obj.State.Running;exitCode=$obj.State.ExitCode;oomKilled=$obj.State.OOMKilled;
-    started=$obj.State.StartedAt;finished=$obj.State.FinishedAt}
+ # Safety cleanup is never skipped because elapsed estimates were exceeded.
+ # Attempt stop, evidence capture and down independently; retain named volumes.
+ if(-not $script:launchAttempted){return}
+ $issues=@()
+ if($script:ownedActive){
+  try{
+   $stop=DockerCall ($compose+@('stop','-t','5')) 30 -NoWatch -AllowNonzero
+   if($stop.code -ne 0){$issues+=@('Scoped stop returned nonzero')}
+  }catch{$issues+=@($_.Exception.Message)}
+  if($stage -eq 'final'){
+   try{
+    foreach($id in @(Lines (D @('ps','-aq','--filter',"label=com.docker.compose.project=$project")))){
+     $obj=(D @('inspect','--format','{{json .}}',$id))|ConvertFrom-Json
+     $role=$obj.Config.Labels.'com.docker.compose.service'
+     Need ($role -in @('prepare','admit','collector','proxy','sink-a','sink-b','generator','export')) 'Unexpected owned role'
+     $logs=DockerCall @('logs','--tail','2000',$id) 20 -NoWatch -AllowNonzero
+     WriteText (Join-Path $ev "failure-$role.log") ($logs.out+$logs.err)
+     WriteJson (Join-Path $ev "failure-$role.exit.json") @{running=$obj.State.Running;exitCode=$obj.State.ExitCode;oomKilled=$obj.State.OOMKilled;
+      started=$obj.State.StartedAt;finished=$obj.State.FinishedAt}
+    }
+   }catch{$issues+=@($_.Exception.Message)}
   }
+  try{$null=DockerCall ($compose+@('down','--timeout','5')) 60 -NoWatch}catch{$issues+=@($_.Exception.Message)}
  }
- $null=DockerCall ($compose+@('down','--timeout','5')) 60 -NoWatch
- Need (-not (D @('ps','-aq','--filter',"label=com.docker.compose.project=$project"))) 'Owned containers remain after down'
- $script:ownedActive=$false
- WriteJson (Join-Path $ev "$stage-cleanup.json") @{owned_running=0;volumes_removed=$false}
+ $confirmed=$false
+ try{
+  $ids=D @('ps','-aq','--filter',"label=com.docker.compose.project=$project")
+  $nets=D @('network','ls','-q','--filter',"label=com.docker.compose.project=$project")
+  Need (-not $ids -and -not $nets) 'Owned containers or networks remain'
+  $script:ownedActive=$false
+  $confirmed=(-not $script:engineUncertain)
+ }catch{$issues+=@($_.Exception.Message)}
+ $script:cleanupConfirmed=$confirmed
+ WriteJson (Join-Path $ev "$stage-cleanup.json") @{owned_running=if($confirmed){0}else{$null};cleanup_confirmed=$confirmed;
+  engine_uncertain=$script:engineUncertain;issues=$issues;volumes_removed=$false}
+ Need ($confirmed -and $issues.Count -eq 0) ('Scoped cleanup not established: '+($issues -join '; '))
 }
 function Stage([string]$role,[string]$file,[string]$dest){$null=DockerCall @('cp',$file,"$((Id $role)):$dest") 30}
