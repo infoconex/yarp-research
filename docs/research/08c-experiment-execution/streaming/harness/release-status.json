@@ -3,5 +3,5 @@
   "qualification_launch_enabled": true,
   "science_launch_enabled": false,
   "scientific_source_ready": true,
-  "reason": "Source integration review complete for requesting qualification only. Fresh exclusive central reservation and reviewed preflight mandatory. Not compiled or qualified; science requires separate exact owner approval and scientific grant."
+  "reason": "Remediated source candidate for fresh qualification request only. Failed and historical qualification tokens retired in source guards. New exact central binding and fresh reviewed preflight mandatory. Successful compilation and qualification not established; science remains disabled pending separate authorization."
 }

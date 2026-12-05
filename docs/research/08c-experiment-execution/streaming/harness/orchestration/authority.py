@@ -11,7 +11,7 @@ import os
 from pathlib import Path
 import re
 
-OLD_TOKEN="8C1-QUAL-20261203-01"
+RETIRED_TOKENS=frozenset({"8C1-QUAL-20261203-01","8C1-QUAL-20261204-02"})
 RECORD="docs/coordination/resource-reservations.md"
 
 def require(value, why):
@@ -30,7 +30,7 @@ class QualificationAuthority:
     implementation_revision: str
 
 def validate_qualification(record_text, authority):
-    require(authority.reservation != OLD_TOKEN and
+    require(authority.reservation not in RETIRED_TOKENS and
             re.fullmatch(r"8C1-QUAL-[A-Za-z0-9_-]{1,64}",authority.reservation),
             "fresh exclusive reservation required")
     require(all(valid_sha(s) for s in (authority.grant_revision,authority.confirmed_main,
@@ -78,7 +78,7 @@ class PreparationBinding:
 
 def validate_binding(binding):
     require(re.fullmatch(r"[A-Za-z0-9_-]{1,64}",binding.run_id),"invalid run ID")
-    require(binding.authority.reservation!=OLD_TOKEN,"suspended token")
+    require(binding.authority.reservation not in RETIRED_TOKENS,"retired token")
     require(re.fullmatch(r"sha256:[0-9a-f]{64}",binding.image_id),"invalid actual image ID")
     require(set(binding.lane_build_record_sha256)=={"S","M"} and
             set(binding.graph_lock_sha256)=={"S","M"},"both lanes required")

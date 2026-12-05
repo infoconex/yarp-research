@@ -1,7 +1,6 @@
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
-using Microsoft.AspNetCore.Hosting;
 using Yarp.ReverseProxy.Forwarder;
 
 namespace StreamingLab;
@@ -33,7 +32,11 @@ public static class RuntimeIdentity
             Environment.Version.ToString()!="10.0.15")
             throw new InvalidDataException("Runtime platform or pin mismatch");
         var product=typeof(ForwarderRequestConfig).Assembly;
-        var hosting=typeof(WebHostBuilder).Assembly;
+        // Pin the same framework assembly without a deprecated hosting API anchor.
+        var hosting=Assembly.Load("Microsoft.AspNetCore.Hosting");
+        if(hosting.GetName().Name!="Microsoft.AspNetCore.Hosting" ||
+            Path.GetFileName(hosting.Location)!="Microsoft.AspNetCore.Hosting.dll")
+            throw new InvalidDataException("Loaded hosting assembly identity mismatch");
         string? info=product.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
         if(info is null || !info.Contains(commit,StringComparison.OrdinalIgnoreCase) ||
             Hash(product)!=expected.ProductSha256 ||

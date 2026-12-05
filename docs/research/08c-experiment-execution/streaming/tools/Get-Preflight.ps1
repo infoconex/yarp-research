@@ -11,7 +11,7 @@ param(
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
-if ($ReservationId -eq '8C1-QUAL-20261203-01') { throw 'Historical reservation suspended; new identifier required' }
+if ($ReservationId -in @('8C1-QUAL-20261203-01','8C1-QUAL-20261204-02')) { throw 'Historical or failed reservation retired; new identifier required' }
 if ($GrantRecord -ne 'docs/coordination/resource-reservations.md') { throw 'Canonical reservation record required' }
 if (-not $ConfirmActiveCentralGrant) { throw 'Central grant must be independently confirmed active' }
 if ($GrantRecord.Contains('..')) { throw 'Invalid central record path' }

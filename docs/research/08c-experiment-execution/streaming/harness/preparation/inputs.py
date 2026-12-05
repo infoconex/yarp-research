@@ -13,11 +13,14 @@ import shutil
 import selectors
 import signal
 import subprocess
+import sys
 import tarfile
 import tempfile
 import time
 import xml.etree.ElementTree as ET
 import zipfile
+
+from .failure_diagnostics import failure_diagnostic
 
 ROOT = Path("/opt/streaming")
 LOCK = ROOT / "harness/inputs.json"
@@ -87,6 +90,14 @@ class PrepareBudget:
                         if not selector.get_map():break
                     rc=proc.wait(timeout=self.remaining())
                 emit(("\nEXIT "+str(rc)+"\n").encode())
+                if rc != 0:
+                    # The full log remains in owned state. Docker log export captures
+                    # a bounded diagnostic before the failed container is removed.
+                    try:
+                        print(failure_diagnostic(log, STATE, rc), file=sys.stderr, flush=True)
+                    except (OSError, ValueError):
+                        # A diagnostic read/write failure must not hide the build failure.
+                        pass
                 require(rc==0,"preparation command failed: "+log.name)
             except BaseException:
                 try:os.killpg(proc.pid,signal.SIGKILL)
