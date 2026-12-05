@@ -1,0 +1,12 @@
+COMMAND ["/state/runs/20261204t202655z-cold/S/sdk/dotnet", "build", "/state/runs/20261204t202655z-cold/S/workspace/host/StreamingLab.csproj", "--no-restore", "-c", "Release", "-f", "net10.0", "-m:1", "-p:BuildInParallel=false", "-p:RestorePackagesWithLockFile=true", "-p:ProductLane=S"]
+/state/runs/20261204t202655z-cold/S/workspace/host/RuntimeIdentity.cs(36,28): error ASPDEPR004: 'WebHostBuilder' is obsolete: 'WebHostBuilder is deprecated in favor of HostBuilder and WebApplicationBuilder. For more information, visit https://aka.ms/aspnet/deprecate/004.' (https://aka.ms/aspnet/deprecate/004) [/state/runs/20261204t202655z-cold/S/workspace/host/StreamingLab.csproj]
+
+Build FAILED.
+
+/state/runs/20261204t202655z-cold/S/workspace/host/RuntimeIdentity.cs(36,28): error ASPDEPR004: 'WebHostBuilder' is obsolete: 'WebHostBuilder is deprecated in favor of HostBuilder and WebApplicationBuilder. For more information, visit https://aka.ms/aspnet/deprecate/004.' (https://aka.ms/aspnet/deprecate/004) [/state/runs/20261204t202655z-cold/S/workspace/host/StreamingLab.csproj]
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:04.50
+
+EXIT 1

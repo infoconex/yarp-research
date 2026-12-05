@@ -8,7 +8,7 @@
 | Historical exclusive reservation | SUSPENDED 8C1-QUAL-20261203-01 |
 | Fresh exclusive qualification reservation | ACTIVE 8C1-QUAL-20261204-02; grant c4678baaa37e82a6c4ea8893a9dea7c5ca7fe12a |
 | Fresh reviewed preflight | Passed for preparation; receipt a67843070528d2474d47e73827180ac16ab4a10757839af782fffc9fce55272e consumed by failed attempt |
-| Build/lock/loaded identity/control/qualification | Preparation INCONCLUSIVE — internal host build failed; qualification NOT RUN |
+| Build/lock/loaded identity/control/qualification | Preparation INCONCLUSIVE — cold S harness compile failed ASPDEPR004; qualification NOT RUN |
 | Measured feasibility | Unverified |
 | Science authorization and grant | Not authorized |
 | Science and formal acceptance | NOT RUN / pending |
