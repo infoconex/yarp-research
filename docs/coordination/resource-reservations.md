@@ -6,10 +6,37 @@ Authoritative central scheduling record for the existing owner workstation. Cent
 
 | Reservation identifier | Activity | Resource | Status | Allowed scope |
 |---|---|---|---|---|
-| 8C1-QUAL-20261204-02 | 8C.1 | Existing owner workstation / Docker engine | ACTIVE | Preflight, preparation and qualification only |
+| 8C1-QUAL-20261204-03 | 8C.1 | Existing owner workstation / Docker engine | ACTIVE | Preflight, preparation and qualification only |
+| 8C1-QUAL-20261204-02 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; failed preparation, retired |
 | 8C1-QUAL-20261203-01 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; historical grant, never reuse |
 
-## Fresh grant — 8C1-QUAL-20261204-02
+## Replacement grant — 8C1-QUAL-20261204-03
+
+Owner authorized suspension of 8C1-QUAL-20261204-02 and a fresh exclusive grant on 2026-12-04 Pacific after repository remediation. Reviewed implementation: `4ea65cb0b6f7d4b433b33e956546d9447c39b5ec`. Verified remediation documentation and grant parent: `d29257e4b6c8eaaeca1c5a81ae198d791ffbda88`. Grant revision is the commit introducing the new active row; use its exact SHA in the coordinator handoff. [Renewed request](../research/08c-experiment-execution/streaming/reservation-request.md), [remediation review](../research/08c-experiment-execution/streaming/remediation-review.md), [failure review](../research/08c-experiment-execution/streaming/execution/20261204t202655z/review.md), [failure summary](../research/08c-experiment-execution/streaming/execution/20261204t202655z/failure-summary.json), [compiler log transcription](../research/08c-experiment-execution/streaming/execution/20261204t202655z/cold-S-host-build.log). Original diagnostics remain owner-retained; compiler transcription is not byte-for-byte forensic evidence.
+
+Verified source -> documentation -> current main ancestry, zero behind counts. Reviewed exact nine-path source commit and compared prior bound source to current tree: all five accepted CSV blobs unchanged from e69c8e8f83779ade58f7f0d59a816c305fa53de2; pinned input manifest, project warning policy, qualification/science Compose, trial/batch/workload/fixture catalogs, Host-Lifecycle, Invoke-Science, qualification plan and budget acceptance unchanged. Source removes deprecated WebHostBuilder anchor via Assembly.Load("Microsoft.AspNetCore.Hosting") with name/file checks and existing digest/path/version comparisons; adds bounded failed-command logging and retires both old tokens in source. Four synthetic Python tests reported passing in remediation record; not independently rerun by coordination. Successful .NET compilation, assembly resolution, full graph, loaded identities, marker and actual qualification remain unverified. Science launch disabled. No product defect claim.
+
+### Failed-grant suspension and availability
+
+8C1-QUAL-20261204-02 is SUSPENDED in the same atomic central commit as replacement grant. Previous grant c4678baaa37e82a6c4ea8893a9dea7c5ca7fe12a bound 01af8e7c72635326605b73d7744bf556cbb42002; failed run 20261204t202655z, preparation INCONCLUSIVE, cold S host-build exit 1 (ASPDEPR004). Host wall 278.9211778 s including cleanup; container 37.56 s, exit 1, not OOM-killed. 168 host samples, minimum available 3661709312 bytes (~3.410 GiB), peak CPU 45%, max queue 2, one nonzero page-output sample, no reported competing containers or resource guard trip. No successful qualification marker, qualification or science. Owner diagnostics show zero remaining owned containers, three retained project volumes, no volumes removed. Retain failed run, original diagnostics, receipt, bootstrap image, all state and historical resources. No reusing failed run ID, receipt, marker or token. No independent live engine inspection. Complete tree at grant parent checked (not truncated), no sibling 8C execution files; prior 8A packages released, only previous 8C.1 token active before replacement, no competing recorded reservation. First historical token 8C1-QUAL-20261203-01 remains suspended. One active reservation after atomic replacement; no transfer to sibling package.
+
+### Authorized scope and unchanged limits
+
+| Item | Accepted limit |
+|---|---|
+| Preflight | Fresh read-only inventory, reviewed receipt, current archive/backing/guest storage and host reserve/safety review |
+| Preparation | 2 CPU / 4 GiB / 256 PIDs / 40 min |
+| Qualification | 4 CPU / 4 GiB aggregate / <=512 PIDs / 15 min / <=16 GiB generated traffic / <=256 attempts |
+| Swap / backing storage | Zero extra container swap / >=40 GiB physical free |
+| Concurrent packages / streams | 1 / <=4 |
+| Evidence | <=2 GiB raw / <=200 MiB ZIP |
+| Package ceilings (science separately gated) | 260 GiB / 9000 attempts / 630 min overall including 550 min science |
+
+Owner explicitly authorizes one renewed qualification attempt, not automatic retries or extra budget. Charge observed failed preparation 278.9211778 s to existing cumulative 40-minute preparation and 630-minute package ceilings; remaining preparation at most 2121.0788222 s (35 min 21.0788222 s) and overall at most 37521.0788222 s (625 min 21.0788222 s), less any other chargeable work. No scientific or qualification traffic/attempts recorded in failed run. Prior preparation archive/build traffic separate from generated workload per accepted proposal. Retain evidence of all prior consumption. Before launch reconcile complete cumulative ledger and show how remaining ceiling is enforced with existing harness and host stop controls (wrapper timer alone starts at each phase; do not rely on reset to grant extra time). Do not modify bound source, loosen cap or silently proceed if enforcement cannot be demonstrated; hold for coordinator disposition. This conservative accounting preserves accepted limits, not a changed scientific criterion.
+
+Follow reviewed [operational guardrails](../research/08c-experiment-execution/streaming/preflight/preparation-operational-review-20261204.md), refresh clean current main, exact grant and implementation, fresh read-only preflight and phase receipt, archive and actual backing/guest space; screen with >=5 GiB available samples and no page-outs, runtime 1 GiB reserve floor, three consecutive nonzero page-output and five consecutive processor queue >12 stop guards as previously reviewed. Reconfirm actual environment; do not weaken guards. New independent run ID/state; reuse verified archives read-only. Review successful capped prepare and marker/loaded identity before separately reviewed qualification receipt. Preserve exact accepted per-role allocations, qualification trial catalog (18 trials, 116 slots, 11345428480 reserved bytes), both product pins, all isolation and evidence criteria. No global prune, deletion, host/WSL/Docker configuration change, extra spending, upstream action or subsequent package. Stop on failed controls, resource pressure, cap, any blocker; scoped cleanup without volume deletion, export/check evidence and request central release/suspension. No automatic retries. Successful qualification, explicit owner science go/no-go and fresh scientific execution reservation required; no science authorized. Administrative scheduling authority only, not technical lock or evidence of live headroom.
+
+## Historical grant — 8C1-QUAL-20261204-02 (suspended)
 
 Owner request 2026-12-04 Pacific. Reviewed implementation: `01af8e7c72635326605b73d7744bf556cbb42002`. Grant parent and reviewed request snapshot: `0a6ab2bceee019e0c5a738ab0bf34395f4f48351`. Grant revision is the commit introducing this active row and section; use the exact verified commit in the coordinator handoff. [Fresh request](../research/08c-experiment-execution/streaming/reservation-request.md), [source review](https://github.com/infoconex/yarp-research/blob/01af8e7c72635326605b73d7744bf556cbb42002/docs/research/08c-experiment-execution/streaming/harness/static-review-04.md), [static audit](../research/08c-experiment-execution/streaming/harness/static-audit-04.json), [owner budget acceptance](../research/08c-experiment-execution/streaming/budget-acceptance.md). Review revision is an ancestor of main (behind_by=0); changes since review restricted to 4A and 8C.1 status/request documentation. Compared all five accepted data blob SHAs at e69c8e8f83779ade58f7f0d59a816c305fa53de2 against current tree; all unchanged. Formal budget acceptance 6b01035ef876a3f4136ba995cf572f1a47773fa2 remains controlling. Source-only review completed; no compilation, restore, measured qualification or science. No independent human review claimed.
 
@@ -68,4 +95,4 @@ Accepted per-role qualification allocation: generator .75 CPU/512 MiB/96 PIDs; p
 
 ## Prior resource dispositions
 
-8A.1 and 8A.2 released as documented. 8C.2/8C.3 no reservation. Prior 8C.1 grant remains suspended; fresh grant 8C1-QUAL-20261204-02 is active for qualification only. Retain required evidence and acceptance references.
+8A.1 and 8A.2 released as documented. 8C.2/8C.3 no reservation. Both prior 8C.1 grants remain suspended; replacement 8C1-QUAL-20261204-03 is active for qualification only. Retain required evidence and acceptance references.
