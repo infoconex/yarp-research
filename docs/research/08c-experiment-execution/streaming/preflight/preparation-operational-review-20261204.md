@@ -1,5 +1,7 @@
 # Preparation operational review — receipt pending
 
+**Current memory overlay:** [Owner-approved preparation memory amendment](https://github.com/infoconex/yarp-research/blob/6b76fd303be612b6e8d2fcd482ac1bedbd79e30b/docs/coordination/8c-preparation-memory-amendment.md) supersedes the historical 4 GiB preparation limit with 2 CPU / 2 GiB RAM / 2 GiB combined RAM+swap / 256 PIDs. Qualification/science remain 4 CPU / 4 GiB / <=512 PIDs; no extra swap. Existing host safety screens and runtime guards remain unchanged. Historical observations and decisions below are retained as such.
+
 Reservation 8C1-QUAL-20261204-02, reviewed implementation 01af8e7c72635326605b73d7744bf556cbb42002. Central record verified active at 9dfe8159f6203cabecc99726653e9eb0fcc04ebd. Owner-local [ten host pressure samples](fresh-host-pressure-20261204.csv), rounded as reported, no timestamps in supplied table: available memory 5.14–5.74 GiB, CPU 3–23%, queue 0–1, zero page outputs. [Earlier settled baseline](fresh-settled-memory-assessment-20261204.md) and [fresh archive/storage review](fresh-archive-review-20261204.md) also reviewed. These are idle observations, not under-load measurements.
 
 Operational decision under existing delegated implementation/qualification authority (not a scientific criterion or change to container limits):

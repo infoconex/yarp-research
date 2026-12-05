@@ -1,5 +1,7 @@
 # 8C.1 — Full workload enumeration and proposed budget amendment
 
+**Current memory overlay:** [Owner-approved preparation memory amendment](https://github.com/infoconex/yarp-research/blob/6b76fd303be612b6e8d2fcd482ac1bedbd79e30b/docs/coordination/8c-preparation-memory-amendment.md) supersedes the historical 4 GiB preparation limit with 2 CPU / 2 GiB RAM / 2 GiB combined RAM+swap / 256 PIDs. Qualification/science remain 4 CPU / 4 GiB / <=512 PIDs; no extra swap. Existing host safety screens and runtime guards remain unchanged. Historical observations and decisions below are retained as such.
+
 **PROPOSED / NOT RUN.** [Accepted specification](https://github.com/infoconex/yarp-research/blob/1174e56b42f1e487ad3bb3c01d0e6b00d182fc5a/docs/research/08b-experiment-design/specifications/streaming.md), [evidence](https://github.com/infoconex/yarp-research/blob/1174e56b42f1e487ad3bb3c01d0e6b00d182fc5a/docs/research/08b-experiment-design/evidence-standards.md), [resources](https://github.com/infoconex/yarp-research/blob/1174e56b42f1e487ad3bb3c01d0e6b00d182fc5a/docs/research/08b-experiment-design/resources.md), [constrained amendment](https://github.com/infoconex/yarp-research/blob/b355f9446c86376ee441e87679415c70fea61a53/docs/coordination/8c-constrained-resource-amendment.md). Owner authorized enumeration/proposal, not budget change; [prior blocker](budget-feasibility.md) preserved.
 
 ## Schedule

@@ -40,8 +40,8 @@
         "prepare"
       ],
       "cpus": 2,
-      "mem_limit": "4g",
-      "memswap_limit": "4g",
+      "mem_limit": "2g",
+      "memswap_limit": "2g",
       "pids_limit": 256,
       "read_only": false,
       "networks": [

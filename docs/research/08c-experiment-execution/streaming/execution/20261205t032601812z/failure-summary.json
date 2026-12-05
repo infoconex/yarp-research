@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "source": "Owner-reported excerpts reproduced in central amendment 6b76fd303be612b6e8d2fcd482ac1bedbd79e30b; not original raw evidence",
+  "run": "20261205t032601812z",
+  "reservation": "8C1-QUAL-20261204-04",
+  "grant_revision": "ac62aa1c1bcc614dd9a71911b1b2997e21bb4197",
+  "implementation_revision": "bbdeb33627916e90aa51219e796d0cd6813c8742",
+  "phase": "Prepare",
+  "status": "INCONCLUSIVE",
+  "reason": "Storage or reserve breached",
+  "wall_seconds": 171.82653,
+  "cleanup_confirmed": true,
+  "engine_uncertain": false,
+  "last_sample": {
+    "elapsed_seconds": 165.3185898,
+    "available_bytes": 918654976,
+    "reserve_floor_bytes": 1073741824,
+    "backing_free_bytes": 584645107712,
+    "minimum_backing_bytes": 42949672960,
+    "owned_running": 1,
+    "other_running": 0,
+    "cpu_percent": 42,
+    "processor_queue": 0,
+    "pages_output_per_sec": 0
+  },
+  "last_five_available_bytes": [
+    2233761792,
+    2063294464,
+    1666756608,
+    1095622656,
+    918654976
+  ],
+  "last_five_page_outputs": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "qualification_executed": false,
+  "science_executed": false,
+  "generated_qualification_or_science_traffic": "None expected from Prepare-only launch; no measured ledger provided",
+  "compiler_outcome": "unknown",
+  "container_oom": "unknown",
+  "retained_resources": "Preserve owner-local evidence/images/caches/volumes; exact post-cleanup inventory not supplied"
+}

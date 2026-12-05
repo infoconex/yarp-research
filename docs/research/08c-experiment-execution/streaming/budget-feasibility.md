@@ -1,5 +1,7 @@
 # Static pre-qualification: S04 traffic budget
 
+**Current memory overlay:** [Owner-approved preparation memory amendment](https://github.com/infoconex/yarp-research/blob/6b76fd303be612b6e8d2fcd482ac1bedbd79e30b/docs/coordination/8c-preparation-memory-amendment.md) supersedes the historical 4 GiB preparation limit with 2 CPU / 2 GiB RAM / 2 GiB combined RAM+swap / 256 PIDs. Qualification/science remain 4 CPU / 4 GiB / <=512 PIDs; no extra swap. Existing host safety screens and runtime guards remain unchanged. Historical observations and decisions below are retained as such.
+
 ## Controlling evidence
 
 - [Accepted streaming specification](https://github.com/infoconex/yarp-research/blob/1174e56b42f1e487ad3bb3c01d0e6b00d182fc5a/docs/research/08b-experiment-design/specifications/streaming.md): pairwise workload, three paired trials per cell/lane; native vs header routing vs bounded prefix; direct sink control.

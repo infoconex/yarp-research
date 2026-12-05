@@ -2,14 +2,14 @@
 
 | Gate | Status |
 |---|---|
-| Accepted workload, scientific criteria, pins, non-time limits | Preserved |
-| Operational timing simplification | Owner approved 9b934fc91600245da66bd611e46c239d0fdd469b; source review complete for central consideration |
-| Reviewed implementation | 9f4bb816b64fa75e78f8a7832c0f8c2e30fbdd0b; five isolated subprocess tests passed; integrated runtime unverified |
-| Historical reservations | 8C1-QUAL-20261203-01, 8C1-QUAL-20261204-02 and 8C1-QUAL-20261204-03 suspended/retired |
+| Accepted workload, pins and scientific criteria | Preserved |
+| Preparation memory amendment | Owner approved 6b76fd303be612b6e8d2fcd482ac1bedbd79e30b; 2 GiB preparation profile implemented |
+| Repository-only static review | [Complete for coordinator consideration](preparation-memory-review.md); runtime unverified |
+| Historical reservations | All four suspended/retired |
 | New exclusive qualification reservation | Requested, NOT GRANTED |
-| Fresh reviewed preflight | Not begun; historical receipts not reusable |
-| Preparation | Previous attempt INCONCLUSIVE (ASPDEPR004); corrected build NOT RUN |
-| Qualification, measured feasibility | NOT RUN / unverified |
-| Science approval/reservation, execution, acceptance | Not authorized / NOT RUN / pending |
+| Fresh reviewed preflight | Not begun under new grant; prior receipts not reusable |
+| Preparation | Two prior inconclusive attempts: ASPDEPR004 and host reserve; successful corrected build NOT ESTABLISHED |
+| Qualification and measured feasibility | NOT RUN / unverified |
+| Science approval/reservation/execution/acceptance | Not authorized / NOT RUN / pending |
 
-[Timing review](operational-timing-review.md) and [renewed request](reservation-request.md). No cumulative time entitlement; actual elapsed and planning deviations will be reported. Central coordinator owns shared status. No owner-local operations, automatic retries, changes to scientific criteria or non-time limits. Activity open.
+[Timing review](operational-timing-review.md), [failure evidence](execution/20261205t032601812z/review.md), [renewed request](reservation-request.md). All operational durations planning estimates. No local operations or retries during suspension. Activity open.

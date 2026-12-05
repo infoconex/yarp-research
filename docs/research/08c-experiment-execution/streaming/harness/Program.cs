@@ -60,7 +60,7 @@ public static class Program
             if(generation!="1"&&(!science||role!="proxy"||generation!="2"||tlsStage))
                 throw new InvalidDataException("Invalid role generation");
             var launch=Read<Launch>(control+"/"+role+(generation=="2"?"-g2":"")+".launch.json");
-            if(launch.Role!=role||launch.Reservation is "8C1-QUAL-20261203-01" or "8C1-QUAL-20261204-02" or "8C1-QUAL-20261204-03"||
+            if(launch.Role!=role||launch.Reservation is "8C1-QUAL-20261203-01" or "8C1-QUAL-20261204-02" or "8C1-QUAL-20261204-03" or "8C1-QUAL-20261204-04"||
                 !launch.Reservation.StartsWith(science?"8C1-SCI-":"8C1-QUAL-",StringComparison.Ordinal)||
                 launch.DeadlineSeconds<1||launch.DeadlineSeconds>7200||
                 !System.Text.RegularExpressions.Regex.IsMatch(launch.Run,@"\A[A-Za-z0-9_-]{1,64}\z"))

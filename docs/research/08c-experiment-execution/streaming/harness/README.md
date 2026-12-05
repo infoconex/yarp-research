@@ -1,6 +1,6 @@
 # Streaming lab candidate harness
 
-**Source candidate integrated; qualification and science NOT RUN.** [Current review](../operational-timing-review.md) and [audit](static-audit-04.json). Earlier reviews remain historical. Operational elapsed durations are planning estimates; scientific timing and non-time safeguards remain controlling.
+**Source candidate integrated; qualification and science NOT RUN.** [Current memory review](../preparation-memory-review.md), [timing review](../operational-timing-review.md) and [audit](static-audit-04.json). Earlier reviews remain historical. Operational elapsed durations are planning estimates; scientific timing and non-time safeguards remain controlling.
 
 - C# role implementations, configured routing, streaming/fixtures, TLS, bounded parsing, phase gates, cancellation and transport evidence.
 - [Frozen qualification trials](qualification-trials.json), [qualification topology](compose.qualification.json), [entry](entry.py), [qualification host adapter](../tools/Invoke-Qualification.ps1).

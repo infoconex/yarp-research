@@ -1,11 +1,12 @@
 # Activity 8C.1 — Streaming and classification
 
-**Repository-only timing simplification reviewed; execution HOLD pending fresh central reservation and reviewed preflight. Corrected compilation, qualification and science NOT RUN.**
+**Repository-only reduced-memory preparation profile reviewed; HOLD pending new exclusive reservation. Qualification and science NOT RUN.**
 
-[Owner acceptance](budget-acceptance.md) of e69c8e8f83779ade58f7f0d59a816c305fa53de2; 153 cells, 2,028 science trials, 7,632 reserved attempts, 216.93 GiB reserved science traffic. Package limits 260 GiB and 9,000 attempts; all other non-time safeguards unchanged. [Owner-approved timing amendment](https://github.com/infoconex/yarp-research/blob/9b934fc91600245da66bd611e46c239d0fdd469b/docs/coordination/8c-operational-timing-amendment.md) makes operational durations planning estimates, not ceilings; scientific timing criteria unchanged.
+[Owner-approved memory amendment](https://github.com/infoconex/yarp-research/blob/6b76fd303be612b6e8d2fcd482ac1bedbd79e30b/docs/coordination/8c-preparation-memory-amendment.md) reduces preparation to 2 CPU / 2 GiB memory and combined RAM+swap / 256 PIDs; 4 CPU / 4 GiB full-profile qualification and science unchanged. [Current review](preparation-memory-review.md), [implementation status](implementation-status.md), [gates](qualification-status.md), [renewed request](reservation-request.md).
 
-- [Current implementation review](operational-timing-review.md), [implementation status](implementation-status.md), [gate status](qualification-status.md), [renewed reservation request](reservation-request.md).
+[Accepted workload](budget-acceptance.md): 153 cells, 2028 science trials, 7632 reserved attempts, 232926801408 reserved science bytes; package limits 260 GiB/9000 attempts. [Operational timing review](operational-timing-review.md): elapsed durations planning estimates only, independent watchdogs and scientific timing unchanged.
+
 - [Budget proposal](budget-proposal.md), [cells](data/workload-cells.csv), [schedule](data/scientific-schedule.csv), [budget](data/budget-summary.csv), [qualification plan](qualification-plan.md).
-- [Candidate harness](harness/README.md), [compiler correction review](remediation-review.md), [failed preparation](execution/20261204t202655z/review.md), [compiler log](execution/20261204t202655z/cold-S-host-build.log).
+- [Harness](harness/README.md), [compiler correction](remediation-review.md), [first failed preparation](execution/20261204t202655z/review.md), [host-reserve stop](execution/20261205t032601812z/review.md).
 
-Reviewed timing implementation 9f4bb816b64fa75e78f8a7832c0f8c2e30fbdd0b. Earlier cumulative-budget hold is historical and superseded. All three prior tokens retired; no active reservation. Prior elapsed 278.9211778 s including cleanup is retained as evidence, not a time entitlement debit. No automatic retry or science. Activity open.
+All four former tokens retired. Preserve original evidence, images, caches and volumes. No automatic retry, local operations without new grant, scientific authorization or closure.

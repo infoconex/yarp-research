@@ -56,7 +56,7 @@ class PrepareBudget:
         cpu = (cg / "cpu.max").read_text().split()
         require(len(cpu) == 2 and cpu[0] != "max" and int(cpu[0]) == 2 * int(cpu[1]),
                 "unexpected preparation CPU quota")
-        require((cg / "memory.max").read_text().strip() == str(4*GIB), "memory cap mismatch")
+        require((cg / "memory.max").read_text().strip() == str(2*GIB), "memory cap mismatch")
         require((cg / "memory.swap.max").read_text().strip() == "0", "swap cap mismatch")
         require((cg / "pids.max").read_text().strip() == "256", "PID cap mismatch")
         require((cg / "memory.swap.current").read_text().strip() == "0", "preparation swap observed")

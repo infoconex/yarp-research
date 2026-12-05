@@ -1,5 +1,7 @@
 # Owner acceptance — 8C.1 workload and budget amendment
 
+**Current memory overlay:** [Owner-approved preparation memory amendment](https://github.com/infoconex/yarp-research/blob/6b76fd303be612b6e8d2fcd482ac1bedbd79e30b/docs/coordination/8c-preparation-memory-amendment.md) supersedes the historical 4 GiB preparation limit with 2 CPU / 2 GiB RAM / 2 GiB combined RAM+swap / 256 PIDs. Qualification/science remain 4 CPU / 4 GiB / <=512 PIDs; no extra swap. Existing host safety screens and runtime guards remain unchanged. Historical observations and decisions below are retained as such.
+
 **Timing overlay:** the [owner-approved operational timing amendment](https://github.com/infoconex/yarp-research/blob/9b934fc91600245da66bd611e46c239d0fdd469b/docs/coordination/8c-operational-timing-amendment.md) supersedes the operational elapsed-time ceilings in this historical acceptance. All scientific criteria and non-time caps remain controlling; recorded prior elapsed time is evidence, not a debit.
 
 **ACCEPTED 2026-12-03 Pacific. Implementation and qualification authorized; scientific execution NOT authorized.**

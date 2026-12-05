@@ -60,7 +60,8 @@ function Watch{
   backing_free_bytes=[long]$drive.Free;owned_running=$ours.Count;other_running=$other.Count}
  [IO.File]::AppendAllText((Join-Path $ev 'host-metrics.jsonl'),($sample|ConvertTo-Json -Compress)+[char]10,[Text.UTF8Encoding]::new($false))
  Need ($other.Count -eq 0) 'Competing workload; stop only owned package'
- Need ([long]$drive.Free -ge 40GB -and [long]$m.AvailableBytes -ge [long]$q.reserve_floor_bytes) 'Storage or reserve breached'
+ Need ([long]$drive.Free -ge 40GB) 'Backing storage free-space floor breached'
+ Need ([long]$m.AvailableBytes -ge [long]$q.reserve_floor_bytes) 'Host available-memory reserve breached'
  if([long]$m.PagesOutputPersec -gt 0){$script:paging++}else{$script:paging=0}
  if([int]$s.ProcessorQueueLength -gt [int]$q.max_processor_queue){$script:cpuPressure++}else{$script:cpuPressure=0}
  Need ($script:paging -lt [int]$q.consecutive_paging_limit -and $script:cpuPressure -lt [int]$q.consecutive_cpu_pressure_limit) 'Sustained host pressure'

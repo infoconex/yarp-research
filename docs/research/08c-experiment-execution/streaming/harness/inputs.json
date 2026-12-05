@@ -57,7 +57,7 @@
   "limits": {
     "prepare": {
       "cpu": 2,
-      "memory": 4294967296,
+      "memory": 2147483648,
       "pids": 256,
       "wall_seconds": 2400
     },

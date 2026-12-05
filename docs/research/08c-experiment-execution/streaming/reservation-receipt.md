@@ -1,5 +1,7 @@
 # Central reservation receipt
 
+**Current disposition:** all four former reservations retired, including 8C1-QUAL-20261204-04 after host reserve stop. [Memory amendment](https://github.com/infoconex/yarp-research/blob/6b76fd303be612b6e8d2fcd482ac1bedbd79e30b/docs/coordination/8c-preparation-memory-amendment.md). No active reservation; all entries below historical. New complete snapshot and fresh grant required.
+
 ## Replacement grant — verified 2026-12-04 Pacific
 
 8C1-QUAL-20261204-03 ACTIVE, grant `ed20bc08733dfddb19c821828eccf6f14f8af77b`, reviewed implementation `4ea65cb0b6f7d4b433b33e956546d9447c39b5ec`. Current main verified at grant; canonical record blob 59060a48253d6c8f877322f82c1405a69e31f57c; both old tokens suspended. All five accepted data blobs unchanged; no protected source changes. Updated central specification read. **HOLD: cumulative deadline enforcement not demonstrated.** See [budget review](cumulative-budget-hold.md). No local activity, new reservation charge or new resources. Central disposition requested; no execution under existing reviewed source. Central record controls authority.
