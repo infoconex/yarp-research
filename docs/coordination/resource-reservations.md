@@ -1,8 +1,10 @@
 # Central experimental resource reservations
 
-**Current status: SUSPENDED — 8C1-QUAL-20261204-05 retired after partial qualification; no active reservation.**
+**Current status: ACTIVE — 8C1-QUAL-20261205-06; standing preflight, preparation and qualification only.**
 
-**Owner-approved [preparation memory reduction](8c-preparation-memory-amendment.md) (2026-12-04):** 2 CPU/2 GiB/256 PID preparation, no extra swap, for all 8C packages; 4 CPU/4 GiB qualification/science unchanged. 8C.1 2 GiB preparation succeeded; partial qualification inconclusive; all five tokens retired. Science unauthorized.
+**Owner-approved [execution simplification](8c-execution-simplification.md) (2026-12-05):** independent runs have fresh per-run bounds, no historical debits; routine diagnosed corrections/restarts within standing authority require no repeated owner or coordinator approval. Exact binding, resource isolation, fresh reviewed preflight, safety and separate science authorization retained. 8C.1 8C1-QUAL-20261205-06 active for preparation/qualification only; 8C.2/8C.3 remain unauthorized.
+
+**Owner-approved [preparation memory reduction](8c-preparation-memory-amendment.md) (2026-12-04):** 2 CPU/2 GiB/256 PID preparation, no extra swap, for all 8C packages; 4 CPU/4 GiB qualification/science unchanged. 8C.1 identity remediation reviewed; standing qualification grant below; five former tokens retired. Science unauthorized.
 
 ## Historical disposition — reduced preparation memory
 
@@ -10,19 +12,31 @@ Owner approved reduced preparation memory across 8C packages. See [amendment and
 
 **Owner-approved [operational timing amendment](8c-operational-timing-amendment.md) (2026-12-04):** operational phase/group/package durations are planning estimates only; cumulative time enforcement removed. Scientific timing criteria, non-time resource limits, safety controls and separate authorization gates remain. All five historical 8C.1 tokens retired; timing simplification reviewed; current memory amendment above.
 
-The old cumulative time ledger is historical, not a remaining allowance. Former cumulative enforcement blocker superseded. No active row; all historical grants authorize no current local work.
+The old cumulative time ledger is historical, not a remaining allowance. Former cumulative enforcement blocker superseded. Only the current active row and grant authorize local work. Historical grants authorize none.
 
-Authoritative central scheduling record for the existing owner workstation. Central coordination alone grants, suspends and releases reservations via non-force expected-HEAD commits. This token is administrative, not a distributed lock or live resource proof. Verify current main and active status before each local session. No competing experimental package on this engine.
+Authoritative central scheduling record for the existing owner workstation. Central coordination grants, suspends and releases reservations via non-force expected-HEAD commits. Active activity has narrow delegated binding-only update authority per execution simplification; no scope, token or status change. This token is administrative, not a distributed lock or live resource proof. Verify current main and active status before each local session. No competing experimental package on this engine.
 
 | Reservation identifier | Activity | Resource | Status | Allowed scope |
 |---|---|---|---|---|
+| 8C1-QUAL-20261205-06 | 8C.1 | Existing owner workstation / Docker engine | ACTIVE | standing preflight, preparation and qualification only; diagnosed independent restarts subject to live safety checks |
 | 8C1-QUAL-20261204-05 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; partial qualification INCONCLUSIVE, retired |
 | 8C1-QUAL-20261204-04 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; host reserve stop, retired |
 | 8C1-QUAL-20261204-03 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; historical timing hold superseded, retired |
 | 8C1-QUAL-20261204-02 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; failed preparation, retired |
 | 8C1-QUAL-20261203-01 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; historical grant, never reuse |
 
-## Current disposition — partial qualification and bounded runtime identity remediation
+## Current grant — 8C1-QUAL-20261205-06
+
+**Exact controlling ImplementationRevision:** `1bccfdb3078eba14baab21e83555437567652099` (complete reviewed source-and-documentation snapshot). GrantRevision is the commit introducing this binding; after authorized routine binding-only update use that exact commit. [Controlling execution simplification](8c-execution-simplification.md); [remediation review](../research/08c-experiment-execution/streaming/runtime-identity-remediation.md), [focused validation](../research/08c-experiment-execution/streaming/runtime-identity-validation.md). Initial binding reviewed by central: main equals requested snapshot; ancestry from b58ef3265ad94d5985f982e682445a646ba21d34; 18 changed paths all owned by streaming; complete trees 103 prior/105 current guarded blobs. Source review confirms original identity predicates retained, controlled diagnostics, same verifier during preparation and runtime, 15 designed negative controls, cold/warm proof/marker binding, retired tokens/run IDs and unchanged launch binding. Test file blobs match recorded evidence; 11 Python tests reported passed, not independently rerun. Accepted CSVs, pinned manifest, Compose, Dockerfile, science flags/runner, trial catalog, previous evidence and host safeguards unchanged. Exact historical predicate unknown, no demonstrated YARP defect; actual C# compilation, loaded probes and full qualification outstanding. No live host inspection by central.
+
+Standing authority covers fresh independent preparation and qualification restarts after diagnosed routine failure, verified cleanup, new run ID and reviewed exact snapshot under [execution simplification](8c-execution-simplification.md). Activity may review its routine fixes, preflight and prepared evidence. Narrow delegated permission to update ONLY the exact controlling ImplementationRevision paragraph above for subsequent routine guarded changes (record previous binding and evidence/review reference in that paragraph; separate binding-only commit; verify ancestry and guarded paths; keep active row/token/scope unchanged). Central alone changes token/status/scope. Preserve previous runs and evidence; no automatic retry loop. Prior attempts are historical, not debits.
+
+- Preparation 2 CPU/2 GiB RAM/2 GiB combined memory+swap/256 PIDs; qualification 4 CPU/4 GiB aggregate/<=512 PIDs; zero extra swap, >=40 GiB actual backing free, one package, <=4 streams; role limits and OS-only bootstrap exception unchanged. No host changes or pruning.
+- Fresh reviewed inventory/phase receipt, exact clean current main and binding, no competing workload; >=5 GiB available host RAM/no page-outs, 1 GiB runtime reserve, 3 consecutive nonzero page-output and 5 consecutive queue >12 stops. Retain command/stall, identity, marker and cleanup safeguards.
+- Per independent run qualification <=256 attempts/16 GiB, 18 trials/116 planned attempts/11345428480 reserved bytes. Qualification plus associated separately authorized science <=9000 attempts/260 GiB, raw <=2 GiB/ZIP <=200 MiB. No historical debits; within-run caps unchanged. Operational times estimates.
+- Run capped preparation including four actual loaded identity probes and designed negative controls before marker. On mismatch capture exact safe predicate and diagnose; correct only evidenced mismatch retaining full assurance. After successful preparation/cleanup review and fresh qualification receipt, run full two-lane qualification. Preserve historical stable results. Science requires separate owner go/no-go and scientific reservation. Report incremental engineering findings and genuine blockers, eventual completion. No sibling launch, extended cases, production or upstream actions.
+
+## Historical disposition — partial qualification and bounded runtime identity remediation
 
 Owner authorized 2026-12-04 Pacific: suspend and retire 8C1-QUAL-20261204-05; repository-only investigation and remediation within 8C.1 owned streaming directory. Verified [assessment](../research/08c-experiment-execution/streaming/execution/20261205t045258755z/review.md) at `6eaee70e97e821cd2180da3cca3ff5ee64ed7893`, previous grant 1e85af1b5586aa7b2bf0d54d1105c8fb480c46d7, implementation 906459b58d3c04f3a83326c4dd416f0365133a6c. Central verified assessment ancestry, seven changed files all in activity-owned documentary/evidence paths, derived summary, trial CSV and reported export cleanup. Activity verified original archive CRC and 431 checksum entries; central did not independently inspect raw ZIP or workstation. Preserve original archive, logs, evidence, successful stable controls, retained volumes/images/caches.
 
