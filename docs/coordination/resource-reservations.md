@@ -1,16 +1,35 @@
 # Central experimental resource reservations
 
-**Current status: ACTIVE — 8C.1 qualification only.**
+**Current status: SUSPENDED — 8C.1 cumulative budget enforcement hold; no active reservation.**
 
 Authoritative central scheduling record for the existing owner workstation. Central coordination alone grants, suspends and releases reservations via non-force expected-HEAD commits. This token is administrative, not a distributed lock or live resource proof. Verify current main and active status before each local session. No competing experimental package on this engine.
 
 | Reservation identifier | Activity | Resource | Status | Allowed scope |
 |---|---|---|---|---|
-| 8C1-QUAL-20261204-03 | 8C.1 | Existing owner workstation / Docker engine | ACTIVE | Preflight, preparation and qualification only |
+| 8C1-QUAL-20261204-03 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; cumulative budget enforcement hold, retired |
 | 8C1-QUAL-20261204-02 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; failed preparation, retired |
 | 8C1-QUAL-20261203-01 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; historical grant, never reuse |
 
-## Replacement grant — 8C1-QUAL-20261204-03
+## Suspension — 8C1-QUAL-20261204-03
+
+Owner instruction 2026-12-04 Pacific: suspend current reservation and authorize repository-only cumulative budget enforcement implementation and review. Verified [assessment 7803fb4407309d7eb01ca6e52b24122ee5fab307](../research/08c-experiment-execution/streaming/cumulative-budget-hold.md) on main, previous grant ed20bc08733dfddb19c821828eccf6f14f8af77b, prior reviewed implementation 4ea65cb0b6f7d4b433b33e956546d9447c39b5ec. Independently inspected controller and lifecycle source: Invoke-Qualification.ps1 initializes 2400/900-second phase timer; Host-Lifecycle.ps1 derives Remaining from current clock and passes it as LAB_SECONDS, while NoWatch cleanup/inspection calls bypass current remaining-time checks and final elapsed recorded after cleanup. No demonstrable cumulative cleanup-inclusive enforcement. External CLI termination does not establish engine quiescence. This is a harness readiness blocker, not an experimental failure or resource-capacity conclusion.
+
+No additional local preflight, new receipt/run, preparation, qualification, container/volume/image creation or generated requests/traffic under replacement grant as recorded in assessment. No new scoped cleanup necessary; previous failed-run cleanup and retention remain recorded. No independent live inspection by coordination. All three tokens now suspended; no active scheduling reservation. No new grant or sibling transfer.
+
+| Ledger | Accepted ceiling | Recorded consumption | Maximum remaining |
+|---|---:|---:|---:|
+| Preparation wall seconds (including cleanup) | 2400 | 278.9211778 | 2121.0788222 |
+| Package wall seconds | 37800 | 278.9211778 | 37521.0788222 |
+| Qualification generated attempts / bytes | 256 / 17179869184 | 0 recorded | unchanged |
+| Package generated attempts / bytes | 9000 / 279172874240 | 0 recorded | unchanged |
+
+Remaining amounts are maxima, less any additional chargeable work. Preserve original failure evidence and prior consumption; no resetting, transferring or expanding ceilings. All accepted per-role caps, resource restrictions, pins, scientific criteria, plans and data unchanged.
+
+### Repository-only authorization and review boundary
+
+Implement cumulative budget enforcement within the 8C.1 owned directory under existing autonomous governance. Bind cumulative ledger and remaining phase/package budgets to exact authority, receipt, implementation and run identity; reject missing, invalid, stale, inconsistent or exhausted balances and retired tokens. Use conservative rounding and a work cutoff plus explicit cleanup allowance within the remaining phase/package budget, propagate bounded time to Docker operations and in-container work, account for all lifecycle/cleanup/verification time and record actual consumption even on failures. Review every deadline bypass, phase reset, export and failure path. Fail closed if cleanup/engine-side termination cannot be confirmed; preserve evidence and do not label uncertain cleanup a successful bounded run. Never skip safety cleanup merely to meet a timer; record any overrun as a blocker, not a pass. No hard real-time guarantees for engine or OS scheduling. Check scientific controller interactions for unintended cap reset without enabling science. Verify with bounded synthetic deadline, ledger, stale/retired authority, exhaustion and failure-path tests outside the owner workstation, no Docker or experimental workload. These are implementation review controls, not new scientific criteria. No owner-local commands, restore/build/prepare/qualification, resource acquisition, pruning/deletion, host changes or science. Commit exact reviewed implementation and limitations, present remaining ledger and renewed reservation request; new central grant bound to reviewed revision, fresh local preflight and phase-specific reviewed receipts required before resumption. Science still separately gated. No implementation of production features or new activity authorized.
+
+## Historical replacement grant — 8C1-QUAL-20261204-03 (suspended)
 
 Owner authorized suspension of 8C1-QUAL-20261204-02 and a fresh exclusive grant on 2026-12-04 Pacific after repository remediation. Reviewed implementation: `4ea65cb0b6f7d4b433b33e956546d9447c39b5ec`. Verified remediation documentation and grant parent: `d29257e4b6c8eaaeca1c5a81ae198d791ffbda88`. Grant revision is the commit introducing the new active row; use its exact SHA in the coordinator handoff. [Renewed request](../research/08c-experiment-execution/streaming/reservation-request.md), [remediation review](../research/08c-experiment-execution/streaming/remediation-review.md), [failure review](../research/08c-experiment-execution/streaming/execution/20261204t202655z/review.md), [failure summary](../research/08c-experiment-execution/streaming/execution/20261204t202655z/failure-summary.json), [compiler log transcription](../research/08c-experiment-execution/streaming/execution/20261204t202655z/cold-S-host-build.log). Original diagnostics remain owner-retained; compiler transcription is not byte-for-byte forensic evidence.
 
@@ -95,4 +114,4 @@ Accepted per-role qualification allocation: generator .75 CPU/512 MiB/96 PIDs; p
 
 ## Prior resource dispositions
 
-8A.1 and 8A.2 released as documented. 8C.2/8C.3 no reservation. Both prior 8C.1 grants remain suspended; replacement 8C1-QUAL-20261204-03 is active for qualification only. Retain required evidence and acceptance references.
+8A.1 and 8A.2 released as documented. 8C.2/8C.3 no reservation. All three 8C.1 grants suspended; no active reservation. Repository-only cumulative budget enforcement remediation authorized. Retain required evidence and acceptance references.
