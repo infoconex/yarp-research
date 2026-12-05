@@ -1,6 +1,10 @@
 # Central reservation receipt
 
-## Current grant — verified 2026-12-04 Pacific
+## Replacement grant — verified 2026-12-04 Pacific
+
+8C1-QUAL-20261204-03 ACTIVE, grant `ed20bc08733dfddb19c821828eccf6f14f8af77b`, reviewed implementation `4ea65cb0b6f7d4b433b33e956546d9447c39b5ec`. Current main verified at grant; canonical record blob 59060a48253d6c8f877322f82c1405a69e31f57c; both old tokens suspended. All five accepted data blobs unchanged; no protected source changes. Updated central specification read. **HOLD: cumulative deadline enforcement not demonstrated.** See [budget review](cumulative-budget-hold.md). No local activity, new reservation charge or new resources. Central disposition requested; no execution under existing reviewed source. Central record controls authority.
+
+## Historical receipt — failed and suspended, not current authority
 
 **ACTIVE — exclusive preflight, preparation and qualification only.** Token 8C1-QUAL-20261204-02, grant [c4678baaa37e82a6c4ea8893a9dea7c5ca7fe12a](https://github.com/infoconex/yarp-research/commit/c4678baaa37e82a6c4ea8893a9dea7c5ca7fe12a), reviewed implementation [01af8e7c72635326605b73d7744bf556cbb42002](https://github.com/infoconex/yarp-research/commit/01af8e7c72635326605b73d7744bf556cbb42002). Verified main 632ddd8a762cdd887418e837408c95987a11802a, [central record](https://github.com/infoconex/yarp-research/blob/632ddd8a762cdd887418e837408c95987a11802a/docs/coordination/resource-reservations.md) blob 3682078d9207f3792422489204a65d601aaee95d matches grant revision. Updated controlling prompt reviewed at main. Implementation and grant ancestors (behind=0); changes within activity since implementation limited to four status/request documents; all five accepted data blob SHAs match e69c8e8f83779ade58f7f0d59a816c305fa53de2. Exactly one active row. Historical token suspended. No local resource observation or operation in this receipt. Fresh preflight and reviewed phase-specific receipt required; archive and backing/guest storage integrity, host memory reserve and stop parameters must be verified. No science, automatic retries, source changes without renewed grant binding, or unrelated operations. On blocker/completion preserve evidence and request central disposition. Central record controls authority.
 
