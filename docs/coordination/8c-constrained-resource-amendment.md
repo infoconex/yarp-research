@@ -1,8 +1,10 @@
 # 8C — Constrained-resource execution amendment
 
+**Owner-approved [preparation memory reduction](8c-preparation-memory-amendment.md) (2026-12-04):** 2 CPU/2 GiB/256 PID preparation, no extra swap, for all 8C packages; 4 CPU/4 GiB qualification/science unchanged. 8C.1 repository-only cap adjustment and review authorized; 8C1-QUAL-20261204-04 suspended/retired. No local launch or science authorization.
+
 **Owner-approved [operational timing amendment](8c-operational-timing-amendment.md) (2026-12-04):** operational phase/group/package durations are planning estimates only; cumulative time enforcement removed. Scientific timing criteria, non-time resource limits, safety controls and separate authorization gates remain. All three historical 8C.1 tokens retired; timing simplification reviewed; current qualification grant recorded in central reservations.
 
-**Historical 8C.1-only budget acceptance:** 6b01035ef876a3f4136ba995cf572f1a47773fa2 remains controlling for workload and non-time limits. All three prior reservations retired; see central reservation history. Former cumulative time enforcement requirement superseded by the owner-approved timing amendment. Prior preparation elapsed 278.9211778 s including cleanup; corrected compilation and qualification NOT RUN. Timing simplification reviewed; 8C1-QUAL-20261204-04 active; fresh reviewed preflight required. No science or sibling authorization. Original constrained amendment b355f9446c86376ee441e87679415c70fea61a53.
+**Historical 8C.1-only budget acceptance:** 6b01035ef876a3f4136ba995cf572f1a47773fa2 remains controlling for workload and non-time limits. All three prior reservations retired; see central reservation history. Former cumulative time enforcement requirement superseded by the owner-approved timing amendment. Prior preparation elapsed 278.9211778 s including cleanup; corrected compilation and qualification NOT RUN. Timing simplification reviewed; 8C1-QUAL-20261204-04 retired after host reserve stop; 2 GiB preparation adjustment and review authorized; fresh grant/preflight required. No science or sibling authorization. Original constrained amendment b355f9446c86376ee441e87679415c70fea61a53.
 
 **Owner-approved resource direction and aggregate profile; qualification pending. No package implementation or scientific execution authorized.** December 3, 2026 Pacific. Prepared against repository HEAD 5e06235c1efed791460e9e40840e55ad6d6826f8.
 
@@ -32,7 +34,7 @@ Owner-local PowerShell and Docker output supplied in conversation; no independen
 
 | Phase | CPU cap | RAM cap | PIDs | Extra container swap | Physical free |
 |---|---:|---:|---:|---|---:|
-| Connected preparation | 2 | 4 GiB | 256 | 0 | >=40 GiB |
+| Connected preparation | 2 | 2 GiB | 256 | 0 | >=40 GiB |
 | Core scientific / corresponding full-profile qualification | 4 | 4 GiB | <=512 aggregate | 0 | >=40 GiB |
 
 Only one package on the engine at a time, with one active experimental lane/case/comparison variant at a time, except the simultaneous roles/requests and topology required by the accepted case. No change to within-case concurrency, offered demand, time windows or required replica overlap. All roles including generator, proxies, sinks, controller/collector and any extra experimental service count against aggregate caps. No parallel SDK restore/build and scientific runner. Preserve OS-only BuildKit exception and 40-minute preparation estimate; no SDK/restore/build outside capped prepare. Original small-correctness subset profile (2 CPUs/4 GiB, 256 PIDs) remains separately gated, not a substitute for the core profile.
@@ -64,4 +66,4 @@ Use incremental deterministic payload generation, bounded prefix/replay buffers,
 
 ## Unchanged scientific and governance limits
 
-S01–S06, A01–A05, R01–R07 (18 core); both exact pinned lanes; three fresh repetitions as accepted, all workload windows, controls and fixed scientific criteria retained. Non-time limits: 8C.1 260 GiB/9000 requests/200 MiB ZIP, 8C.2 100 GiB/250000 requests/250 MiB ZIP, 8C.3 40 GiB/120000 requests/250 MiB ZIP; raw <=2 GiB each. Operational duration allocations (630/270/210 min overall; 40 min prepare and 15 min qualification per package) are estimates only. No new traffic, cost, repetition or failure-injection budget approved. Report actual resource/control infeasibility; extended S07–S08, A06–A07, R09–R10 and conditional R08 excluded. 8A.1/8A.2 closed; no rerun, fix, upstream action or product decision. No launch, token or science approval; qualification required.
+S01–S06, A01–A05, R01–R07 (18 core); both exact pinned lanes; three fresh repetitions as accepted, all workload windows, controls and fixed scientific criteria retained. Non-time limits: 8C.1 260 GiB/9000 requests/200 MiB ZIP, 8C.2 100 GiB/250000 requests/250 MiB ZIP, 8C.3 40 GiB/120000 requests/250 MiB ZIP; raw <=2 GiB each. Operational duration allocations (630/270/210 min overall; 40 min prepare and 15 min qualification per package) are estimates only. No new traffic, cost, repetition or failure-injection budget approved. Preparation cap revised to 2 GiB by subsequent owner amendment. Report actual resource/control infeasibility; extended S07–S08, A06–A07, R09–R10 and conditional R08 excluded. 8A.1/8A.2 closed; no rerun, fix, upstream action or product decision. No launch, token or science approval; qualification required.

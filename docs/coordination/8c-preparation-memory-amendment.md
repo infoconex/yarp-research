@@ -1,0 +1,19 @@
+# Owner-approved preparation memory reduction — Activity 8C
+
+Approved December 4, 2026 Pacific. Applies to 8C.1, 8C.2 and 8C.3. Supersedes the 4 GiB preparation allocation in the accepted resource and workload records; all other scientific and operational requirements remain unchanged.
+
+| Phase | Aggregate CPU | Aggregate RAM | PIDs | Additional container swap |
+|---|---:|---:|---:|---:|
+| Preparation | 2 | 2 GiB | 256 | 0 |
+| Full-profile qualification | 4 | 4 GiB | <=512 | 0 |
+| Scientific execution | 4 | 4 GiB | <=512 | 0 |
+
+For Compose preparation use cpus=2, mem_limit=2g, memswap_limit=2g and pids_limit=256. Match input limits and all configuration/runtime validation to the new preparation cap, including effective cgroup memory.max and memory.swap.max. Keep role allocations and comparison conditions for qualification/science unchanged. Keep existing serial restore and single-worker build; no new build optimizations unless necessary and evidence-supported. No reduction of workload coverage, pins, controls, scientific thresholds or retained evidence. Existing OS-only bootstrap exception is unchanged; no SDK/build outside capped preparation. No Docker/WSL configuration change or additional hardware assumed. The reduced container limit does not cap total Windows/WSL/Docker memory and is not a guarantee of successful compilation. If OOM or actual host pressure occurs, retain evidence and assess, rather than silently increase caps or retry.
+
+## Reported failed preparation under previous cap
+
+Reservation 8C1-QUAL-20261204-04, amended grant ac62aa1c1bcc614dd9a71911b1b2997e21bb4197, prior complete implementation bbdeb33627916e90aa51219e796d0cd6813c8742. Run 20261205t032601812z. Owner reported a host-reserve stop; controller reported INCONCLUSIVE, wall 171.82653 seconds, cleanup_confirmed=true, engine_uncertain=false. Last sample at elapsed 165.3185898 s: available physical host memory 918654976 bytes versus required 1073741824; backing free 584645107712 bytes versus required 42949672960; 1 owned running container, 0 others, CPU 42%, processor queue 0, pages output/sec 0. Last five available memory samples 2233761792, 2063294464, 1666756608, 1095622656, 918654976 bytes. All five had zero page output. Host memory threshold explains stop; actual compiler outcome, per-container peak/OOM, WSL/host overhead attribution not established. No qualification/science results. Owner-supplied excerpts, not independent live inspection or complete raw evidence. Preserve raw run evidence, volumes, images, caches; activity to reconcile actual generated qualification/science traffic (expected none) and retained resources from evidence. Elapsed time is an observation, not a debit.
+
+## Authorization and next action
+
+Suspend/retire 8C1-QUAL-20261204-04 following the inconclusive preparation. No active reservation. Owner approved repository-only 8C.1 changes needed for the reduced preparation cap, focused static review and evidence reconciliation. Change only the assigned streaming directory. Inspect all consumers of the preparation memory/swap limits, including Compose, inputs, Python and PowerShell validation, documentation and effective limits; avoid broad refactoring. Preserve failure diagnostics and compiler correction; improve distinction between disk and memory errors only if straightforward and useful. No new timing-budget mechanism, no weakening of host safety guards. Return exact complete reviewed snapshot, source changes, evidence summary, validation and request for a fresh qualification grant; no additional owner acceptance of the already approved cap required. No local launch until new grant and fresh reviewed preflight. 8C.2 and 8C.3 adopt the 2 GiB preparation profile when separately authorized; no launch or implementation authority for them granted here. Science remains separately gated.

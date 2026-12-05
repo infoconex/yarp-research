@@ -1,21 +1,27 @@
 # Central experimental resource reservations
 
-**Current status: ACTIVE — 8C1-QUAL-20261204-04; preflight, preparation and qualification only.**
+**Current status: SUSPENDED — 8C1-QUAL-20261204-04 retired after host-reserve stop; no active reservation.**
 
-**Owner-approved [operational timing amendment](8c-operational-timing-amendment.md) (2026-12-04):** operational phase/group/package durations are planning estimates only; cumulative time enforcement removed. Scientific timing criteria, non-time resource limits, safety controls and separate authorization gates remain. All three historical 8C.1 tokens retired; timing simplification reviewed; new exclusive qualification grant below.
+**Owner-approved [preparation memory reduction](8c-preparation-memory-amendment.md) (2026-12-04):** 2 CPU/2 GiB/256 PID preparation, no extra swap, for all 8C packages; 4 CPU/4 GiB qualification/science unchanged. 8C.1 repository-only cap adjustment and review authorized; 8C1-QUAL-20261204-04 suspended/retired. No local launch or science authorization.
 
-The old cumulative time ledger is historical, not a remaining allowance. Former cumulative enforcement blocker superseded. Only the new active row and current grant below authorize local work; historical grants do not.
+## Current disposition — reduced preparation memory
+
+Owner approved reduced preparation memory across 8C packages. See [amendment and reported failure evidence](8c-preparation-memory-amendment.md). 8C.1 run 20261205t032601812z INCONCLUSIVE, available host RAM 918654976 bytes below 1 GiB floor; backing free 584645107712 bytes, cleanup confirmed, engine_uncertain=false, wall 171.82653 s. This is a host-safety stop, not a YARP finding or established container OOM. Preserve evidence and retained resources. Repository-only adjustment and focused review authorized; no new local run or active token until a complete revised snapshot is reviewed and fresh grant recorded. Historical grants below are retired and grant no current authority.
+
+**Owner-approved [operational timing amendment](8c-operational-timing-amendment.md) (2026-12-04):** operational phase/group/package durations are planning estimates only; cumulative time enforcement removed. Scientific timing criteria, non-time resource limits, safety controls and separate authorization gates remain. All four historical 8C.1 tokens retired; timing simplification reviewed; current memory amendment above.
+
+The old cumulative time ledger is historical, not a remaining allowance. Former cumulative enforcement blocker superseded. No active row; historical grants below authorize no current local work.
 
 Authoritative central scheduling record for the existing owner workstation. Central coordination alone grants, suspends and releases reservations via non-force expected-HEAD commits. This token is administrative, not a distributed lock or live resource proof. Verify current main and active status before each local session. No competing experimental package on this engine.
 
 | Reservation identifier | Activity | Resource | Status | Allowed scope |
 |---|---|---|---|---|
-| 8C1-QUAL-20261204-04 | 8C.1 | Existing owner workstation / Docker engine | ACTIVE | preflight, preparation and qualification only, subject to reviewed live resource checks |
+| 8C1-QUAL-20261204-04 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; host reserve stop, retired |
 | 8C1-QUAL-20261204-03 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; historical timing hold superseded, retired |
 | 8C1-QUAL-20261204-02 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; failed preparation, retired |
 | 8C1-QUAL-20261203-01 | 8C.1 | Existing owner workstation / Docker engine | SUSPENDED | None; historical grant, never reuse |
 
-## Current grant — 8C1-QUAL-20261204-04
+## Historical grant — 8C1-QUAL-20261204-04
 
 Owner requested renewed exclusive qualification reservation on 2026-12-04 Pacific. Original reviewed source implementation: `9f4bb816b64fa75e78f8a7832c0f8c2e30fbdd0b`. **Controlling implementation binding (complete reviewed source-and-documentation snapshot): `bbdeb33627916e90aa51219e796d0cd6813c8742`.** Original grant: `4c1dcfbb425903b3ea0a2f7bad73a48235590a66`. Use the exact commit introducing this binding correction as the amended GrantRevision, not the original grant revision. The existing token, active status, scope and limits are unchanged. Controlling [timing amendment](8c-operational-timing-amendment.md) at 9b934fc91600245da66bd611e46c239d0fdd469b. [Activity review](../research/08c-experiment-execution/streaming/operational-timing-review.md), [renewed request](../research/08c-experiment-execution/streaming/reservation-request.md). Verified amendment -> implementation -> documentation ancestry with zero behind counts; 22 implementation paths and 33 total paths all within streaming ownership; documentation-only delta after reviewed source. Complete parent tree not truncated, no sibling 8C execution artifacts; prior 8A releases recorded; register had no active row. All five accepted CSV blobs match e69c8e8f83779ade58f7f0d59a816c305fa53de2; previous failed-run evidence, input manifest, project and Compose files, and release-status unchanged from timing amendment parent.
 
