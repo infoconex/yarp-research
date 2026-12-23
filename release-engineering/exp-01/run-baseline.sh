@@ -24,7 +24,7 @@ git diff --quiet && git diff --cached --quiet || { report "FAIL: initial tracked
 cat global.json TFMs.props
 report "Source identity: PASS ($actual)"
 report "Stage 1: build and pack core library using upstream script"
-if bash ./pack.sh --configuration Release --projects src/ReverseProxy/Yarp.ReverseProxy.csproj 2>&1 | tee "$work/pack.log"; then
+if bash ./pack.sh --configuration Release --projects "$PWD/src/ReverseProxy/Yarp.ReverseProxy.csproj" 2>&1 | tee "$work/pack.log"; then
   report "Stage 1 exit: 0"
 else
   status=$?
@@ -84,7 +84,7 @@ report "Stage 2 exit: 0 (package asset shape only)"
 run_test() {
   local label="$1" project="$2" status
   report "Stage $label: $project (net8.0)"
-  if bash ./build.sh --configuration Release --test --projects "$project" /p:TestTFMs=net8.0 2>&1 | tee "$work/$label.log"; then
+  if bash ./build.sh --configuration Release --test --projects "$PWD/$project" /p:TestTFMs=net8.0 2>&1 | tee "$work/$label.log"; then
     report "Stage $label exit: 0; verify actual discovered test counts in log"
     return 0
   else
