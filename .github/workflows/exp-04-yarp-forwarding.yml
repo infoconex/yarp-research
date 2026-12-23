@@ -1,0 +1,20 @@
+name: EXP-04 YARP package forwarding
+on:
+  push:
+    branches:
+      - release-engineering/exp-04-package-forwarding
+    paths:
+      - release-engineering/exp-04/**
+      - .github/workflows/exp-04-yarp-forwarding.yml
+permissions:
+  contents: read
+jobs:
+  forwarding-linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test packaged proxy
+        run: bash release-engineering/exp-04/run-forwarding.sh
