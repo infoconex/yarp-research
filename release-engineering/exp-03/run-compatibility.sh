@@ -11,16 +11,18 @@ git fetch --depth 1 origin "$pin"
 git checkout --detach FETCH_HEAD
 [[ "$(git rev-parse HEAD)" == "$pin" ]]
 echo "Upstream: $pin"
-bash ./pack.sh --configuration Release --projects "$PWD/src/ReverseProxy/Yarp.ReverseProxy.csproj" \
-  /p:PackageId=Infoconex.Yarp.ReverseProxy /p:PackageVersion=3.0.0-community.1
+bash ./pack.sh --configuration Release --projects "$PWD/src/ReverseProxy/Yarp.ReverseProxy.csproj"
 export DOTNET_ROOT="$PWD/.dotnet" PATH="$PWD/.dotnet:$PATH"
+dotnet pack src/ReverseProxy/Yarp.ReverseProxy.csproj --configuration Release --no-build --no-restore \
+  --output "$PWD/artifacts/community-packages" \
+  /p:PackageId=Infoconex.Yarp.ReverseProxy /p:PackageVersion=3.0.0-community.1
 mkdir -p "$work/packages" "$work/legacy" "$work/host"
 python3 - "$work/packages" <<'PY'
 from pathlib import Path
 import shutil, sys, zipfile
 import xml.etree.ElementTree as ET
 matches = []
-for p in Path("artifacts/packages").rglob("*.nupkg"):
+for p in Path("artifacts/community-packages").rglob("*.nupkg"):
     if p.name.lower().endswith(".symbols.nupkg"):
         continue
     with zipfile.ZipFile(p) as z:
