@@ -64,7 +64,7 @@ def read_package(path):
 reference = read_package(Path(sys.argv[1]))
 candidates = []
 for path in Path("artifacts/packages").rglob("*.nupkg"):
-    if not path.name.lower().startswith("yarp.reverseproxy."):
+    if not path.name.lower().startswith("yarp.reverseproxy.") or path.name.lower().endswith(".symbols.nupkg"):
         continue
     candidate = read_package(path)
     if candidate["id"].lower() == "yarp.reverseproxy":
