@@ -29,7 +29,7 @@ git checkout --detach FETCH_HEAD
 [[ "$(git rev-parse HEAD)" == "$pin" ]]
 python3 - <<'PY'
 import xml.etree.ElementTree as ET
-if ET.parse("eng/Versions.props").findtext(".//VersionPrefix") != "3.0.0":
+if ET.parse("eng/Versions.props").findtext(".//{*}VersionPrefix") != "3.0.0":
     raise RuntimeError("This candidate process supports the 3.0.0 development line")
 PY
 bash ./pack.sh --configuration Release --projects "$PWD/src/ReverseProxy/Yarp.ReverseProxy.csproj" \
