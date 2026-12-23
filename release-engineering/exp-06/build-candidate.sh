@@ -37,6 +37,38 @@ bash ./pack.sh --configuration Release --projects "$PWD/src/ReverseProxy/Yarp.Re
 export DOTNET_ROOT="$PWD/.dotnet" PATH="$PWD/.dotnet:$PATH"
 dotnet pack src/ReverseProxy/Yarp.ReverseProxy.csproj -c Release --no-build --no-restore \
   --output "$out" /p:PackageId=Infoconex.Yarp.ReverseProxy "/p:PackageVersion=$version"
+export CANDIDATE_OUT="$out" CANDIDATE_WORK="$work" CANDIDATE_VER="$version"
+python3 - <<'PY'
+import hashlib, json, os, shutil, zipfile
+from pathlib import Path
+import xml.etree.ElementTree as ET
+out, work, version = Path(os.environ["CANDIDATE_OUT"]), Path(os.environ["CANDIDATE_WORK"]), os.environ["CANDIDATE_VER"]
+main = out / f"Infoconex.Yarp.ReverseProxy.{version}.nupkg"
+if not main.is_file():
+    raise RuntimeError("Missing library package")
+with zipfile.ZipFile(main) as package:
+    if package.testzip() or "lib/net10.0/Yarp.ReverseProxy.dll" not in package.namelist():
+        raise RuntimeError("Invalid library package contents")
+    meta = ET.fromstring(package.read(next(n for n in package.namelist() if n.endswith(".nuspec"))))
+    fields = {e.tag.split("}")[-1]: e.text for e in next(e for e in meta if e.tag.split("}")[-1] == "metadata")}
+    if fields["id"] != "Infoconex.Yarp.ReverseProxy" or fields["version"] != version:
+        raise RuntimeError("Unexpected library package identity")
+symbols = out / f"Infoconex.Yarp.ReverseProxy.{version}.symbols.nupkg"
+status = "not generated"
+if symbols.exists():
+    with zipfile.ZipFile(symbols) as package:
+        names = package.namelist()
+        pdbs = [n for n in names if n.endswith("/Yarp.ReverseProxy.pdb")]
+        bad = package.testzip()
+    same = hashlib.sha256(main.read_bytes()).digest() == hashlib.sha256(symbols.read_bytes()).digest()
+    print("Symbols inspection:", {"pdbs": pdbs, "duplicate_library": same, "invalid_entry": bad}, flush=True)
+    if same or bad or not pdbs:
+        status = "excluded: duplicate, invalid archive or missing PDB"
+        shutil.move(str(symbols), str(work / symbols.name))
+    else:
+        status = "included"
+(work / "symbols-status.json").write_text(json.dumps(status))
+PY
 for item in unit:ReverseProxy.Tests/Yarp.ReverseProxy.Tests.csproj functional:ReverseProxy.FunctionalTests/Yarp.ReverseProxy.FunctionalTests.csproj; do
   label="${item%%:*}"
   project="${item#*:}"
@@ -111,6 +143,7 @@ packages = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(o
 if not any(name.endswith(".nupkg") and not name.endswith(".symbols.nupkg") for name in packages):
     raise RuntimeError("Missing library package")
 manifest = {
+    "symbols": json.loads((work / "symbols-status.json").read_text()),
     "upstream_commit": e["CANDIDATE_PIN"], "version": e["CANDIDATE_VER"],
     "sdk": e["CANDIDATE_SDK"], "packages_sha256": packages, "tests": tests,
     "base_image": e["CANDIDATE_BASE"], "local_image_id": e["CANDIDATE_IMAGE_ID"],
