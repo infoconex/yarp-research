@@ -1,0 +1,36 @@
+name: EXP-06 YARP release candidate
+on:
+  push:
+    branches:
+      - release-engineering/exp-06-release-automation
+    paths:
+      - release-engineering/exp-06/**
+      - release-engineering/exp-05/host/**
+      - release-engineering/exp-05/Dockerfile
+      - .github/workflows/exp-06-yarp-candidate.yml
+  workflow_dispatch:
+    inputs:
+      upstream_commit:
+        description: Full upstream commit SHA
+        required: true
+        default: "5debb6f658cd209b36f5d39db15473644c04fea7"
+      candidate_version:
+        description: Candidate version
+        required: true
+        default: "3.0.0-community.1"
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build and qualify candidate locally
+        shell: bash
+        env:
+          UPSTREAM_COMMIT: ${{ inputs.upstream_commit || '5debb6f658cd209b36f5d39db15473644c04fea7' }}
+          CANDIDATE_VERSION: ${{ inputs.candidate_version || '3.0.0-community.1' }}
+        run: OUTPUT_DIR="$RUNNER_TEMP/candidate" bash release-engineering/exp-06/build-candidate.sh
