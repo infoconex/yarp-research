@@ -12,7 +12,7 @@ out="$(cd "$OUTPUT_DIR" && pwd)"
 root="$(cd "$(dirname "$0")/.." && pwd)"
 work="$(mktemp -d "${RUNNER_TEMP:-/tmp}/yarp-candidate.XXXXXXXX")"
 container="yarp-candidate-$$"
-image="yarp-candidate:$version-$"
+image="yarp-candidate:${version}-$"
 backend_pid=""
 cleanup() {
   docker rm -f "$container" >/dev/null 2>&1 || true
