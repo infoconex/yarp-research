@@ -81,17 +81,36 @@ if reference["version"] != "2.3.0":
 print("Package asset structure: PASS; binary equality is not asserted.", flush=True)
 PY
 report "Stage 2 exit: 0 (package asset shape only)"
+export DOTNET_ROOT="$PWD/.dotnet" PATH="$PWD/.dotnet:$PATH"
 run_test() {
   local label="$1" project="$2" status
   report "Stage $label: $project (net8.0)"
-  if bash ./build.sh --configuration Release --test --projects "$PWD/$project" /p:TestTFMs=net8.0 2>&1 | tee "$work/$label.log"; then
-    report "Stage $label exit: 0; verify actual discovered test counts in log"
-    return 0
+  mkdir -p "$work/results/$label"
+  if ./.dotnet/dotnet test "$PWD/$project" --configuration Release --framework net8.0 \
+    --logger "trx;LogFileName=$label.trx" --results-directory "$work/results/$label" \
+    -p:TestTFMs=net8.0 2>&1 | tee "$work/$label.log"; then
+    :
   else
     status=$?
     report "Stage $label exit: $status"
     return "$status"
   fi
+  python3 - "$work/results/$label/$label.trx" <<'PYTEST'
+import sys
+import xml.etree.ElementTree as ET
+
+root = ET.parse(sys.argv[1]).getroot()
+counters = root.find(".//{*}Counters")
+if counters is None:
+    raise RuntimeError("Test result has no counters")
+values = {key: int(value) for key, value in counters.attrib.items()}
+print("Test counters:", values, flush=True)
+if values.get("total", 0) < 1 or values.get("executed", 0) < 1:
+    raise RuntimeError("No tests executed")
+if any(values.get(key, 0) for key in ("failed", "error", "timeout", "aborted")):
+    raise RuntimeError("Test result contains failures")
+PYTEST
+  report "Stage $label exit: 0 (test counters verified)"
 }
 unit=0
 functional=0
