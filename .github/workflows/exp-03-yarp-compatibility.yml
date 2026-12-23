@@ -1,0 +1,20 @@
+name: EXP-03 YARP package compatibility
+on:
+  push:
+    branches:
+      - release-engineering/exp-03-package-compatibility
+    paths:
+      - release-engineering/exp-03/**
+      - .github/workflows/exp-03-yarp-compatibility.yml
+permissions:
+  contents: read
+jobs:
+  compatibility-linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build and exercise renamed package
+        run: bash release-engineering/exp-03/run-compatibility.sh
