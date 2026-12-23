@@ -1,0 +1,20 @@
+name: EXP-05 YARP container candidate
+on:
+  push:
+    branches:
+      - release-engineering/exp-05-container-candidate
+    paths:
+      - release-engineering/exp-05/**
+      - .github/workflows/exp-05-yarp-container.yml
+permissions:
+  contents: read
+jobs:
+  container-linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build and exercise local container
+        run: bash release-engineering/exp-05/run-container.sh
