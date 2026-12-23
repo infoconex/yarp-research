@@ -1,6 +1,6 @@
 # EXP-01 — YARP 2.3.0 baseline build
 
-**Status:** execution preparation; no successful build or test result claimed.
+**Status:** baseline build and scoped tests passed. See [results](results.md) for evidence and limitations.
 
 ## Objective
 
@@ -38,4 +38,4 @@ No package is pushed to NuGet, GitHub Releases, or container registries. Locally
 
 ## Repository scope
 
-Work stays on `release-engineering/exp-01-baseline-build`. No merge to the exploration branch or main, and no package publication, without separate owner review.
+Experiment work is retained on `release-engineering/exp-01-baseline-build` and may be integrated into the exploration branch. Changes to `main` and public package publication remain subject to owner approval.
